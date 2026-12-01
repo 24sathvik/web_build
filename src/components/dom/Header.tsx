@@ -68,20 +68,17 @@ export function Header() {
           href="/"
           prefetch={false}
           aria-label="ZYXEN Home"
-          className="pointer-events-auto inline-flex items-center gap-2.5 p-1 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]"
+          className="pointer-events-auto inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-1 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]"
         >
           <Image
-            src="/images/logo-top.png"
+            src="/images/logo-z.png"
             alt="ZYXEN Logo"
-            width={48}
-            height={36}
+            width={40}
+            height={45}
             priority
             unoptimized
-            className="h-8 sm:h-9 md:h-10 w-auto object-contain cursor-pointer drop-shadow-[0_0_12px_rgba(0,217,255,0.45)]"
+            className="h-9 sm:h-10 md:h-11 w-auto object-contain cursor-pointer drop-shadow-[0_0_12px_rgba(0,217,255,0.45)]"
           />
-          <span className="text-base sm:text-lg md:text-xl font-bold tracking-tight text-white font-mono drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-            ZYXEN
-          </span>
         </Link>
       </div>
 

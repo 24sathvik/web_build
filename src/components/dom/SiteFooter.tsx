@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { siteContent } from "@/content/site";
 import { CONTACT_EMAIL, SOCIALS } from "@/lib/site";
 import { BackToTopButton } from "@/components/dom/BackToTopButton";
@@ -93,13 +94,30 @@ export function SiteFooter() {
         <div className="mx-auto max-w-[1200px] px-3.5 sm:px-6 md:px-8 py-3.5 sm:py-5 md:py-6">
           {/* Compact Top CTA Strip */}
           <div className="mb-3 sm:mb-4 rounded-xl border border-white/10 bg-gradient-to-r from-[#00D9FF]/[0.07] via-[#6E5BFF]/[0.05] to-white/[0.02] px-3 sm:px-4 py-2 sm:py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-            <div className="max-w-xl">
-              <p className="text-xs sm:text-sm font-semibold text-white tracking-tight">
-                Ready to build your web platform, exam portal, or enterprise software?
-              </p>
-              <p className="text-[11px] text-[#BFC7D5] hidden sm:block">
-                Speak directly with the ZYXEN engineering team in Hyderabad.
-              </p>
+            <div className="flex items-center gap-4 min-w-0">
+              <Link
+                href="/"
+                prefetch={false}
+                aria-label="ZYXEN Home"
+                className="hidden md:inline-flex items-center shrink-0 pr-4 border-r border-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF] rounded"
+              >
+                <Image
+                  src="/images/logo-full.png"
+                  alt="ZYXEN"
+                  width={136}
+                  height={60}
+                  unoptimized
+                  className="h-9 w-auto object-contain drop-shadow-[0_0_10px_rgba(0,217,255,0.25)]"
+                />
+              </Link>
+              <div className="max-w-xl">
+                <p className="text-xs sm:text-sm font-semibold text-white tracking-tight">
+                  Ready to build your web platform, exam portal, or enterprise software?
+                </p>
+                <p className="text-[11px] text-[#BFC7D5] hidden sm:block">
+                  Speak directly with the ZYXEN engineering team in Hyderabad.
+                </p>
+              </div>
             </div>
             <div className="flex items-center gap-2 shrink-0">
               <Link
@@ -122,13 +140,21 @@ export function SiteFooter() {
           {/* Brand & Direct Contact Row (Mobile compact header / Desktop integrated) */}
           <div className="flex flex-col md:hidden pb-2.5 mb-2.5 border-b border-white/10 gap-2">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2.5">
                 <Link
                   href="/"
                   prefetch={false}
-                  className="inline-flex items-center min-h-[40px] min-w-[44px] text-xl font-bold tracking-tighter text-white hover:text-[#00D9FF] transition-colors"
+                  aria-label="ZYXEN Home"
+                  className="inline-flex items-center min-h-[40px] min-w-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF] rounded"
                 >
-                  ZYXEN
+                  <Image
+                    src="/images/logo-full.png"
+                    alt="ZYXEN"
+                    width={118}
+                    height={52}
+                    unoptimized
+                    className="h-7 w-auto object-contain drop-shadow-[0_0_10px_rgba(0,217,255,0.25)]"
+                  />
                 </Link>
                 <span className="text-[10px] font-mono uppercase text-[#BFC7D5]">
                   Hyderabad

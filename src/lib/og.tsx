@@ -18,6 +18,16 @@ function getFontData(): Buffer {
   return cachedFont;
 }
 
+let cachedFullLogoDataUri: string | null = null;
+function getFullLogoDataUri(): string {
+  if (!cachedFullLogoDataUri) {
+    const logoFile = path.join(process.cwd(), "public", "images", "logo-full.png");
+    const base64 = fs.readFileSync(logoFile).toString("base64");
+    cachedFullLogoDataUri = `data:image/png;base64,${base64}`;
+  }
+  return cachedFullLogoDataUri;
+}
+
 interface OgCardOptions {
   title: string;
   category?: string;
@@ -30,6 +40,7 @@ export function generateOgImage({
   description,
 }: OgCardOptions) {
   const fontData = getFontData();
+  const fullLogoSrc = getFullLogoDataUri();
 
   return new ImageResponse(
     (
@@ -83,33 +94,15 @@ export function generateOgImage({
             position: "relative",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-            <div
-              style={{
-                width: "44px",
-                height: "44px",
-                borderRadius: "12px",
-                background: "linear-gradient(135deg, #00D9FF 0%, #6E5BFF 100%)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "#050505",
-                fontWeight: 900,
-                fontSize: "24px",
-              }}
-            >
-              Z
-            </div>
-            <span
-              style={{
-                fontSize: "28px",
-                fontWeight: 800,
-                letterSpacing: "0.15em",
-                color: "#FFFFFF",
-              }}
-            >
-              ZYXEN
-            </span>
+          <div style={{ display: "flex", alignItems: "center" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={fullLogoSrc}
+              alt="ZYXEN"
+              width={168}
+              height={74}
+              style={{ objectFit: "contain" }}
+            />
           </div>
 
           <div

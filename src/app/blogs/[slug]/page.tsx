@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Header } from "@/components/dom/Header";
@@ -308,9 +309,22 @@ export default async function BlogPostPage({ params }: Params) {
             {/* Mobile / Tablet Author Box (lg:hidden) */}
             <section className="lg:hidden mt-12 rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
-                <div className="w-14 h-14 rounded-full bg-gradient-to-tr from-[#00D9FF] to-[#6E5BFF] flex items-center justify-center text-black font-extrabold text-xl shrink-0">
-                  {post.author ? post.author.slice(0, 2).toUpperCase() : "ZY"}
-                </div>
+                {!post.author || post.author.toLowerCase().includes("zyxen") ? (
+                  <div className="w-14 h-14 rounded-full bg-[#0b1224] border border-[#00D9FF]/40 flex items-center justify-center p-2.5 shrink-0 shadow-[0_0_20px_rgba(0,217,255,0.2)]">
+                    <Image
+                      src="/images/logo-z.png"
+                      alt="ZYXEN"
+                      width={32}
+                      height={36}
+                      unoptimized
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                ) : (
+                  <div className="w-14 h-14 rounded-full bg-gradient-to-tr from-[#00D9FF] to-[#6E5BFF] flex items-center justify-center text-black font-extrabold text-xl shrink-0">
+                    {post.author.slice(0, 2).toUpperCase()}
+                  </div>
+                )}
                 <div className="space-y-1.5 flex-1">
                   <div className="flex items-center gap-3">
                     <h3 className="text-base font-bold text-white">
@@ -409,9 +423,22 @@ export default async function BlogPostPage({ params }: Params) {
             {/* 2. Author Box */}
             <section className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 shadow-lg shadow-black/20">
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-[#00D9FF] to-[#6E5BFF] flex items-center justify-center text-black font-extrabold text-sm shrink-0">
-                  {post.author ? post.author.slice(0, 2).toUpperCase() : "ZY"}
-                </div>
+                {!post.author || post.author.toLowerCase().includes("zyxen") ? (
+                  <div className="w-10 h-10 rounded-full bg-[#0b1224] border border-[#00D9FF]/40 flex items-center justify-center p-2 shrink-0 shadow-[0_0_14px_rgba(0,217,255,0.2)]">
+                    <Image
+                      src="/images/logo-z.png"
+                      alt="ZYXEN"
+                      width={24}
+                      height={27}
+                      unoptimized
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                ) : (
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-[#00D9FF] to-[#6E5BFF] flex items-center justify-center text-black font-extrabold text-sm shrink-0">
+                    {post.author.slice(0, 2).toUpperCase()}
+                  </div>
+                )}
                 <div>
                   <h3 className="text-sm font-bold text-white leading-tight">
                     {post.author || "ZYXEN Team"}
