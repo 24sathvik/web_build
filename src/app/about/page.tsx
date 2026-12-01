@@ -2,6 +2,7 @@ import { pageMetadata } from "@/lib/seo";
 import { SEO_KEYWORDS } from "@/content/seo-keywords";
 import { siteContent } from "@/content/site";
 import { SITE_URL } from "@/lib/site";
+import { AboutFoundersSection } from "@/components/dom/about/AboutFoundersSection";
 import About from "./client";
 
 const meta = SEO_KEYWORDS["/about"];
@@ -13,18 +14,31 @@ export const metadata = pageMetadata({
   absoluteTitle: true,
 });
 
-const faqJsonLd = {
+const aboutJsonLd = {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "@id": `${SITE_URL}/about#faq`,
-  mainEntity: siteContent.about.faqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: faq.answer,
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/about#faq`,
+      mainEntity: siteContent.about.faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
     },
-  })),
+    ...siteContent.about.founders.items.map((person) => ({
+      "@type": "Person",
+      "@id": `${SITE_URL}/about#${person.initials.toLowerCase()}`,
+      name: person.name,
+      worksFor: { "@id": `${SITE_URL}/#organization` },
+      ...(person.role ? { jobTitle: person.role } : {}),
+      ...(person.sameAs ? { sameAs: person.sameAs } : {}),
+      ...(person.image ? { image: person.image } : {}),
+    })),
+  ],
 };
 
 export default function Page() {
@@ -32,9 +46,12 @@ export default function Page() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
       />
-      <About />
+      <About
+        about={siteContent.about}
+        foundersSlot={<AboutFoundersSection founders={siteContent.about.founders} />}
+      />
     </>
   );
 }

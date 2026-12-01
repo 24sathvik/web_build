@@ -85,6 +85,13 @@ const jsonLd = {
       url: SITE_URL,
       logo: { "@type": "ImageObject", url: `${SITE_URL}/previews/logo.png` },
       sameAs: SOCIALS,
+      founder: siteContent.about.founders.items.map((person) => ({
+        "@type": "Person",
+        name: person.name,
+        ...(person.role ? { jobTitle: person.role } : {}),
+        ...(person.sameAs ? { sameAs: person.sameAs } : {}),
+        ...(person.image ? { image: person.image } : {}),
+      })),
       telephone: siteContent.contact.phones,
       address: {
         "@type": "PostalAddress",

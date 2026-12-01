@@ -1,12 +1,18 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
-import { siteContent } from "@/content/site";
+import type { SiteContent } from "@/content/site";
 import { Breadcrumbs } from "@/components/dom/Breadcrumbs";
 import { FaqAccordion } from "@/components/dom/FaqAccordion";
 
-export function AboutOverlay() {
+export function AboutOverlay({
+  about,
+  foundersSlot,
+}: {
+  about: SiteContent["about"];
+  foundersSlot?: ReactNode;
+}) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -85,7 +91,6 @@ export function AboutOverlay() {
     "hover:border-[#FFB300]/45 border-white/15",
   ];
   const textColors = ["text-[#00D9FF]", "text-[#6E5BFF]", "text-[#00FFB2]", "text-[#FFB300]"];
-  const { about } = siteContent;
 
   return (
     <div id="overlay-container-about" ref={containerRef} className="w-full relative z-10 pointer-events-none">
@@ -127,6 +132,9 @@ export function AboutOverlay() {
           </blockquote>
         </div>
       </section>
+
+      {/* The Founders Blueprint Interlude */}
+      {foundersSlot}
 
       {/* Section 02: What We Build & For Whom */}
       <section className="about-section content-visibility-auto w-full px-4 sm:px-6 md:px-20 py-16 sm:py-20 flex flex-col items-center">

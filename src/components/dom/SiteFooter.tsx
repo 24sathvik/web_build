@@ -1,7 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
-import { siteContent } from "@/content/site";
-import { CONTACT_EMAIL, SOCIALS } from "@/lib/site";
+import {
+  CONTACT_ADDRESS,
+  CONTACT_EMAIL,
+  CONTACT_PHONES,
+  REGULATOR_CODES,
+  SOCIALS,
+} from "@/lib/site";
 import { BackToTopButton } from "@/components/dom/BackToTopButton";
 
 function getSocialMeta(url: string) {
@@ -198,7 +203,7 @@ export function SiteFooter() {
               >
                 {CONTACT_EMAIL}
               </a>
-              {siteContent.contact.phones.map((phone) => (
+              {CONTACT_PHONES.map((phone) => (
                 <span key={phone} className="inline-flex items-center gap-2">
                   <span className="text-white/20">|</span>
                   <a
@@ -309,7 +314,7 @@ export function SiteFooter() {
                   </a>
                 </div>
                 <div className="flex flex-col gap-0.5">
-                  {siteContent.contact.phones.map((phone) => (
+                  {CONTACT_PHONES.map((phone) => (
                     <a
                       key={phone}
                       href={`tel:${phone.replace(/\s+/g, "")}`}
@@ -320,7 +325,7 @@ export function SiteFooter() {
                   ))}
                 </div>
                 <p className="text-[11px] text-[#BFC7D5] pt-0.5">
-                  {siteContent.contact.address}
+                  {CONTACT_ADDRESS}
                 </p>
               </div>
               {/* Desktop Social Links */}
@@ -362,12 +367,12 @@ export function SiteFooter() {
               <p>&copy; {year} ZYXEN. All rights reserved.</p>
               <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase text-white/60">
                 <span>Standards:</span>
-                {siteContent.regulators.list.map((reg) => (
+                {REGULATOR_CODES.map((code) => (
                   <span
-                    key={reg.name}
+                    key={code}
                     className="rounded border border-white/10 bg-white/[0.02] px-1.5 py-0.5 text-[9px]"
                   >
-                    {reg.name}
+                    {code}
                   </span>
                 ))}
               </div>

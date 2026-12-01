@@ -528,7 +528,19 @@ async function runAudit() {
     if (!types.has("Organization") || (!types.has("ProfessionalService") && !types.has("LocalBusiness"))) {
       logFail(`Missing root layout schema (Organization + ProfessionalService/LocalBusiness)`);
     } else {
-      logPass(`Layout schema verified: Organization, ProfessionalService/LocalBusiness`);
+      const orgNode = schemas
+        .flatMap((s) => (Array.isArray(s?.["@graph"]) ? s["@graph"] : [s]))
+        .find((node) => node?.["@type"] === "Organization");
+      const founders = Array.isArray(orgNode?.founder) ? orgNode.founder : [];
+      const founderNames = founders.map((f) => f?.name);
+      if (
+        founderNames.includes("Nishanth Pallay") &&
+        founderNames.includes("Sathvik Devanapalli")
+      ) {
+        logPass(`Layout schema verified: Organization (with founders), ProfessionalService/LocalBusiness`);
+      } else {
+        logFail(`Organization JSON-LD missing founder entries for Nishanth Pallay & Sathvik Devanapalli`);
+      }
     }
 
     if (parsed.pathname !== "/") {
@@ -544,6 +556,31 @@ async function runAudit() {
         logPass(`Service and FAQPage schemas verified on /services`);
       } else {
         logFail(`Missing Service/FAQPage schemas on /services`);
+      }
+    } else if (parsed.pathname === "/about") {
+      const h2Texts = [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/gi)].map((m) =>
+        stripTagsAndNormalize(m[1])
+      );
+      const hasFoundersH2 = h2Texts.some(
+        (h) => h.includes("Nishanth Pallay") && h.includes("Sathvik Devanapalli")
+      );
+      if (hasFoundersH2) {
+        logPass(`/about <h2> contains both founder names (Nishanth Pallay & Sathvik Devanapalli)`);
+      } else {
+        logFail(`/about missing <h2> containing both Nishanth Pallay and Sathvik Devanapalli`);
+      }
+
+      const personNodes = schemas
+        .flatMap((s) => (Array.isArray(s?.["@graph"]) ? s["@graph"] : [s]))
+        .filter((node) => node?.["@type"] === "Person");
+      const personNames = personNodes.map((p) => p?.name);
+      if (
+        personNames.includes("Nishanth Pallay") &&
+        personNames.includes("Sathvik Devanapalli")
+      ) {
+        logPass(`/about JSON-LD Person schemas verified for both founders`);
+      } else {
+        logFail(`/about JSON-LD missing Person schema entries for both founders`);
       }
     } else if (parsed.pathname === "/aviation-academy-software") {
       if (types.has("Service") && types.has("FAQPage") && types.has("SoftwareApplication")) {

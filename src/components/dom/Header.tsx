@@ -16,7 +16,7 @@ import {
   MoreHorizontal,
   X
 } from "lucide-react";
-import { siteContent } from "@/content/site";
+import { NAV_ITEMS } from "@/lib/site";
 
 const iconMap: Record<string, typeof Home> = {
   "/": Home,
@@ -37,7 +37,7 @@ export function Header() {
     setIsSheetOpen(false);
   }, [pathname]);
 
-  const navItems = siteContent.navItems.map((item) => ({
+  const navItems = NAV_ITEMS.map((item) => ({
     name: item.name,
     path: item.path,
     icon: iconMap[item.path] || Home,

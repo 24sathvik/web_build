@@ -1,8 +1,9 @@
-import { solutionsData, type SolutionPageConfig, type SolutionStatus } from "./solutions";
+import { CONTACT_ADDRESS, CONTACT_EMAIL, CONTACT_PHONES, NAV_ITEMS } from "@/lib/site";
+import { type SolutionPageConfig, type SolutionStatus } from "./solutions";
 import type { FaqItem } from "@/components/dom/FaqAccordion";
 
 export type { SolutionPageConfig, SolutionStatus, FaqItem };
-export const solutions = solutionsData;
+export { solutionsData as solutions } from "./solutions";
 
 export interface NavItem {
   name: string;
@@ -64,6 +65,16 @@ export interface AviationModule {
   subtitle: string;
   description: string;
   features: string[];
+}
+
+export interface FounderProfile {
+  name: string;
+  initials: string;
+  label: string;
+  role?: string;
+  focus?: string;
+  sameAs?: string;
+  image?: string;
 }
 
 export interface SiteContent {
@@ -134,6 +145,19 @@ export interface SiteContent {
     areasBody: string[];
     exclusionsTitle: string;
     exclusionsList: string[];
+    founders: {
+      eyebrow: string;
+      heading: string;
+      vision: string;
+      closingLine: string;
+      coordinatesLabel: string;
+      items: FounderProfile[];
+      principles: {
+        number: string;
+        title: string;
+        description: string;
+      }[];
+    };
     faqs: FaqItem[];
   };
   servicesIntro: {
@@ -204,7 +228,6 @@ export interface SiteContent {
       message: string;
     };
   };
-  solutions: SolutionPageConfig[];
 }
 
 export const siteContent: SiteContent = {
@@ -214,23 +237,15 @@ export const siteContent: SiteContent = {
     location: "Hyderabad, Telangana, India",
   },
   contact: {
-    email: "contact@zyxen.in",
-    phones: ["+91 70135 58465", "+91 98669 42111"],
-    address: "Hyderabad, Telangana, India",
+    email: CONTACT_EMAIL,
+    phones: CONTACT_PHONES,
+    address: CONTACT_ADDRESS,
     city: "Hyderabad",
     state: "Telangana",
     country: "India",
     brandLine: "Intelligence Meets Elegance",
   },
-  navItems: [
-    { name: "Home", path: "/" },
-    { name: "Aviation", path: "/aviation-academy-software" },
-    { name: "About", path: "/about" },
-    { name: "Services", path: "/services" },
-    { name: "Projects", path: "/projects" },
-    { name: "Blogs", path: "/blogs" },
-    { name: "Contact", path: "/contact" },
-  ],
+  navItems: NAV_ITEMS,
   home: {
     hero: {
       headline: "ENGINEERING EXPERIENCES.",
@@ -325,9 +340,8 @@ export const siteContent: SiteContent = {
       "ZYXEN is an independent software and web development company in Hyderabad, Telangana, India. We build dependable websites, custom business software, workflow automation, and specialized aviation academy software for training institutes, manufacturers, and growing teams across India.", // VERIFY: Hyderabad base and agency scope
     whoWeAreTitle: "A Software and Web Development Company in Hyderabad",
     whoWeAreParagraphs: [
-      "ZYXEN is an engineering and design studio focused on turning manual spreadsheets, fragmented forms, and slow templates into unified web software that people actually enjoy using every day.", // VERIFY: Engineering focus on replacing fragmented spreadsheets
-      "Many organisations face an unnecessary divide between visual polish and operational reliability. Off-the-shelf templates look generic and break when custom business logic is introduced, while legacy internal portals feel sluggish and confusing on mobile screens.",
-      "From our base in Hyderabad, we work directly with founders, academy directors, plant supervisors, and operations managers to map real day-to-day workflows before writing a line of software. Instead of handing off communication through layers of non-technical account managers, the team designing and building your platform stays engaged from initial discovery through post-launch support.", // VERIFY: Direct collaboration between clients and builders
+      "ZYXEN turns manual spreadsheets, fragmented forms, and sluggish templates into unified web software that teams enjoy using daily.", // VERIFY: Engineering focus on replacing fragmented spreadsheets
+      "Most off-the-shelf templates break under custom rules, while legacy portals feel slow on mobile. Based in Hyderabad, we map day-to-day workflows directly with founders, academy directors, and plant leads from discovery through post-launch support.", // VERIFY: Direct collaboration between clients and builders
     ],
     audiencesTitle: "What We Build & For Whom",
     audiences: [
@@ -335,7 +349,7 @@ export const siteContent: SiteContent = {
         index: "01",
         title: "Aviation Academies & Flight Schools",
         description:
-          "Pilot mock exam portals configured for DGCA, FAA, and EASA syllabus rules, multi-stage student fee ledgers, faculty payslips, admissions tracking, and academy ERP modules built for pilot training operations.", // VERIFY: Aviation academy modules
+          "Pilot mock exam portals following DGCA, FAA, and EASA patterns, multi-stage student fee ledgers, faculty payslips, admissions tracking, and academy ERP modules.", // VERIFY: Aviation academy modules
         href: "/aviation-academy-software",
         linkLabel: "Explore Aviation Software",
       },
@@ -343,7 +357,7 @@ export const siteContent: SiteContent = {
         index: "02",
         title: "Educational & Coaching Institutes",
         description:
-          "Structured enquiry-to-enrolment pipelines, document verification checklists, fee instalment schedules, classroom timetables, and student assessment tools tailored for colleges and coaching centres.", // VERIFY: Educational institute systems
+          "Enquiry-to-enrolment pipelines, document checklists, fee schedules, classroom timetables, and student assessment tools for colleges and coaching centres.", // VERIFY: Educational institute systems
         href: "/erp-for-educational-institutes",
         linkLabel: "View Institute ERP",
       },
@@ -351,7 +365,7 @@ export const siteContent: SiteContent = {
         index: "03",
         title: "Pharma & Equipment Manufacturers",
         description:
-          "Batch manufacturing records, raw material lot traceability, quarantine holds, yield variance monitoring, and multi-currency equipment quotation generators engineered for plant and sales teams.", // VERIFY: Pharma and manufacturing platforms
+          "Batch manufacturing records, lot traceability, quarantine holds, yield checks, and multi-currency equipment quotation generators for plant and sales teams.", // VERIFY: Pharma and manufacturing platforms
         href: "/production-management-software-pharma",
         linkLabel: "Explore Pharma Systems",
       },
@@ -359,7 +373,7 @@ export const siteContent: SiteContent = {
         index: "04",
         title: "Small & Growing Businesses",
         description:
-          "Custom business websites designed for mobile speed and clear search visibility, interactive product showcases, GST-formatted quotation and invoice tools, and workflow automation boards.", // VERIFY: Small business systems and websites
+          "Fast, mobile-ready business websites built for search visibility, interactive product showcases, GST quotation tools, and workflow automation boards.", // VERIFY: Small business systems and websites
         href: "/web-development-hyderabad",
         linkLabel: "See Web Development",
       },
@@ -440,11 +454,48 @@ export const siteContent: SiteContent = {
     ],
     exclusionsTitle: "What We Do Not Do",
     exclusionsList: [
-      "We do not sell mass-produced, bloated website templates stitched together with dozens of fragile third-party plugins.",
-      "We do not claim regulatory approval or certification from authorities such as DGCA, FAA, EASA, or pharmaceutical regulators—our software is engineered and configured to follow their published patterns and your internal rules.",
-      "We do not make false timeline guarantees, fabricated traffic promises, or vague SEO ranking guarantees before inspecting your project requirements.",
-      "We do not display client names or confidential internal metrics publicly without explicit permission, protecting every partner's competitive privacy.",
+      "We do not sell mass-produced, bloated website templates stitched together with fragile plugins.",
+      "We do not claim regulatory approval from authorities such as DGCA, FAA, EASA, or pharmaceutical regulators—software is configured around their published patterns and your internal rules.",
+      "We do not make false timeline guarantees or vague search-ranking promises before scoping your requirements.",
+      "We do not display client names or private operational data publicly, protecting every partner's confidentiality.",
     ],
+    founders: {
+      eyebrow: "THE FOUNDERS",
+      heading: "Founded by the vision of Nishanth Pallay and Sathvik Devanapalli", // VERIFY: Heading crediting Nishanth Pallay and Sathvik Devanapalli as founders
+      vision:
+        "ZYXEN began with a clear idea: businesses and institutes deserve software as dependable as the work they do. Nishanth Pallay and Sathvik Devanapalli started ZYXEN in Hyderabad to build digital systems that are fast, clear and built around the people who use them every day.", // VERIFY: Founding vision statement and Hyderabad origin
+      closingLine: "Two founders. One standard.", // VERIFY: Two founders editorial closing statement
+      coordinatesLabel: "17.3850° N, 78.4867° E · HYDERABAD", // VERIFY: Hyderabad studio coordinate marker
+      items: [
+        {
+          name: "Nishanth Pallay", // VERIFY: Founder Nishanth Pallay
+          initials: "NP",
+          label: "Founder 01",
+        },
+        {
+          name: "Sathvik Devanapalli", // VERIFY: Founder Sathvik Devanapalli
+          initials: "SD",
+          label: "Founder 02",
+        },
+      ],
+      principles: [
+        {
+          number: "01",
+          title: "Precision",
+          description: "every system is scoped, built and checked with care.", // VERIFY: Founder operating principle Precision
+        },
+        {
+          number: "02",
+          title: "Clarity",
+          description: "plain language, written estimates, no surprises.", // VERIFY: Founder operating principle Clarity
+        },
+        {
+          number: "03",
+          title: "Craft",
+          description: "design that feels good to use and stays fast on every device.", // VERIFY: Founder operating principle Craft
+        },
+      ],
+    },
     faqs: [
       {
         question: "Who is behind ZYXEN and where is the company based?",
@@ -1050,5 +1101,4 @@ export const siteContent: SiteContent = {
       message: "Tell us about your project, workflows, or key requirements...",
     },
   },
-  solutions: solutionsData,
 };
