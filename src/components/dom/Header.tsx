@@ -72,7 +72,7 @@ export function Header() {
         >
           <Image
             src="/images/logo-z.png"
-            alt="ZYXEN Logo"
+            alt="ZYXEN – software development company in Hyderabad"
             width={40}
             height={45}
             priority

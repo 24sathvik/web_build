@@ -1,192 +1,195 @@
 # ZYXEN Product & Capability Claims Review Checklist
 
 > **Purpose:** Internal audit checklist of all capability claims, performance statements, and product feature assertions across the website. Each item corresponds to a `// VERIFY` tag in the codebase.
-> **Total Claims Listed:** 153
+> **Total Claims Listed:** 168
 > **Instructions for Reviewer:** Check (`- [x]`) each claim once verified with the engineering/delivery team or customer contracts. If a claim cannot be verified, delete or hedge it in the source file.
 
-## Home Page (`/`) (2 claims)
+## Contact Page (`/contact`) (58 claims)
 
-- [ ] `src/content/site.ts:234` Custom test-prep engines, timed mock tests, and student enquiry pipelines tailored to institutional rules. — *Verification Target:* Test-prep and enquiry pipelines
-- [ ] `src/content/site.ts:239` Central systems for billing, student fee ledgers, batch inventory, and quotation-to-invoice workflows. — *Verification Target:* Billing, fee ledgers, and inventory systems
-
-## About Page (`/about`) (3 claims)
-
-- [ ] `src/content/site.ts:260` ZYXEN is an independent web development and software engineering agency based in Hyderabad, Telangana. We build custom software, pilot ex... — *Verification Target:* Hyderabad base and agency scope
-- [ ] `src/content/site.ts:263` ZYXEN develops pilot exam portals, fee and finance systems, admissions pipelines, and operations software for aviation academies and inst... — *Verification Target:* What ZYXEN builds and for whom
-- [ ] `src/content/site.ts:283` Direct, ongoing communication with the engineers who built your platform for maintenance, compliance rule adjustments, and feature additi... — *Verification Target:* Ongoing maintenance support
-
-## Services Page (`/services`) (8 claims)
-
-- [ ] `src/content/site.ts:313` Tailored web applications built around your exact operational workflows, team roles, and internal business rules. — *Verification Target:* Custom operational software
-- [ ] `src/content/site.ts:314` highlights: ["Role-based Access", "Authenticated APIs", "Operational Portals", "Custom Dashboards"] — *Verification Target:* Custom operational portals
-- [ ] `src/content/site.ts:323` Practical automation pipelines that connect internal tools, reduce manual data entry, and speed up turnaround times. — *Verification Target:* Automation pipelines
-- [ ] `src/content/site.ts:324` highlights: ["System Integration", "Notification Pipelines", "Reduced Data Entry", "Audit Logging"] — *Verification Target:* System integration and logging
-- [ ] `src/content/site.ts:333` Online test-prep and student intake platforms configured to follow regulatory exam patterns and institutional admissions steps. — *Verification Target:* Pilot mock exam portals and academy admissions deployments
-- [ ] `src/content/site.ts:334` highlights: ["Regulatory Exam Patterns", "Timed Simulations", "Enquiry Pipeline", "Student Performance Logs"] — *Verification Target:* Exam simulation and intake highlights
-- [ ] `src/content/site.ts:343` Centralized systems for fee collection, student billing, quotation generation, inventory sync, and GST-ready invoicing. — *Verification Target:* Academy fee collection and quotation system implementation
-- [ ] `src/content/site.ts:344` highlights: ["Student Fee Ledgers", "GST Invoicing Layouts", "Stock & Inventory", "Audit Trail"] — *Verification Target:* Fee ledgers and invoicing layouts
-
-## Projects Page (`/projects`) (14 claims)
-
-- [ ] `src/content/site.ts:363` tagline: "Mock exam and test-prep engine for pilot-licence training — *Verification Target:* Configured for pilot mock exams at an aviation academy client
-- [ ] `src/content/site.ts:376` tagline: "Fees, quotations, invoices, payslips and student billing for academies — *Verification Target:* Implemented student fee management for an aviation academy client
-- [ ] `src/content/site.ts:384` tagline: "Enquiry-to-enrolment tracking for institutes — *Verification Target:* Deployed for enquiry and enrolment pipeline tracking
-- [ ] `src/content/site.ts:392` tagline: "One system for sales, stock and accounts — *Verification Target:* ERP system for sales and accounts
-- [ ] `src/content/site.ts:399` name: "Pharmaceutical Engineering Quotation System"
-- [ ] `src/content/site.ts:400` tagline: "A digital quotation management platform designed for pharmaceutical engineering equipment businesses, supporting product selection, pricing calculations, multi-currency quotations, branded PDF generation and quotation tracking."
-- [ ] `src/content/site.ts:405` role-based access for sales and admin teams
-- [ ] `src/content/site.ts:406` product catalogue with live totals
-- [ ] `src/content/site.ts:407` branded PDF quotations
-- [ ] `src/content/site.ts:413` tagline: "Sales and operations management — *Verification Target:* ZyOps sales and operations tool
-- [ ] `src/content/site.ts:421` tagline: "Milestone and team execution tracking — *Verification Target:* GoalFlow team execution tracking
-- [ ] `src/content/site.ts:429` tagline: "GST-ready quotes and invoices for SMEs — *Verification Target:* SME quotation and invoice generator
-- [ ] `src/content/site.ts:437` tagline: "Batch tracking and raw-material control for pharma and chemical manufacturing — *Verification Target:* Configured with batch deduction and FEFO logic for small pharma manufacturing
-- [ ] `src/content/site.ts:445` tagline: "High-performance Next.js sites with 3D and motion — *Verification Target:* Interactive 3D and motion web projects
-
-## Aviation Academy Software Page (`/aviation-academy-software`) (17 claims)
-
-- [ ] `src/content/site.ts:457` note: "Configured to follow the exam pattern and rules of DGCA (India), FAA (USA), EASA (Europe), and other authorities on request. — *Verification Target:* Exam portal rule sets configurable per authority
-- [ ] `src/content/site.ts:464` A digital platform designed for pilot training institutes and aviation academies. From test simulations configured to match authority syl... — *Verification Target:* Aviation software suite
-- [ ] `src/content/site.ts:473` Online test engine configured for pilot-licence ground training. Features timed test simulations, authority syllabus mapping, customizabl... — *Verification Target:* Exam portal deployed for an aviation academy client
-- [ ] `src/content/site.ts:486` Fee accounting workflows designed for student payment cycles, flight training quotation generation, instalment receipts, and staff payslips. — *Verification Target:* Fee system deployed for student accounts at an aviation academy client
-- [ ] `src/content/site.ts:499` Structured pipeline managing inbound student enquiries from website visit to document verification, assessment scheduling, and batch allo... — *Verification Target:* Admissions workflow deployed for enquiry tracking
-- [ ] `src/content/site.ts:512` A centralized operations platform uniting student databases, staff records, flying logs, resource allocation, and multi-branch management... — *Verification Target:* ERP operations platform
-- [ ] `src/content/site.ts:542` negativeMarking: "Configurable per authority test standards (e.g. 0.25 penalty or zero penalty) — *Verification Target:* DGCA negative marking configuration
-- [ ] `src/content/site.ts:543` timerPassing: "Timed section timers with 70% passing benchmark — *Verification Target:* DGCA passing benchmark
-- [ ] `src/content/site.ts:560` negativeMarking: "Zero negative marking per standard FAA testing format — *Verification Target:* FAA negative marking format
-- [ ] `src/content/site.ts:561` timerPassing: "Per-subject test timers with 70% passing threshold — *Verification Target:* FAA passing threshold
-- [ ] `src/content/site.ts:579` negativeMarking: "No negative marking per standard EASA ECQB regulations — *Verification Target:* EASA negative marking rules
-- [ ] `src/content/site.ts:580` timerPassing: "Per-subject countdown timers with 75% passing mark — *Verification Target:* EASA passing benchmark
-- [ ] `src/content/site.ts:584` Configured to follow the exam pattern and rules of DGCA (India), FAA (USA), EASA (Europe). Other authorities on request. — *Verification Target:* Regulatory pattern configuration
-- [ ] `src/content/site.ts:588` The same modular software architecture is designed to support digital operations for schools, undergraduate colleges, professional coachi... — *Verification Target:* Modular architecture across institute types
-- [ ] `src/content/site.ts:606` Yes. The exam portal allows academy administrators to configure subject categories, question counts, timers, passing percentages, and neg... — *Verification Target:* Authority rule configuration
-- [ ] `src/content/site.ts:611` The system supports structured payment schedules tailored for pilot training, including multi-stage ground school and flying fee instalme... — *Verification Target:* Aviation fee payment schedules
-- [ ] `src/content/site.ts:616` Yes. The underlying test-prep, admissions, fee ledger, and operations modules are modular and can be adapted for schools, colleges, and c... — *Verification Target:* Modular institute software adaptation
+- [ ] `src/content/site.ts:251` Custom test-prep engines, timed mock tests, and student enquiry pipelines tailored to institutional rules. — *Verification Target:* Test-prep and enquiry pipelines
+- [ ] `src/content/site.ts:256` Central systems for billing, student fee ledgers, batch inventory, and quotation-to-invoice workflows. — *Verification Target:* Billing, fee ledgers, and inventory systems
+- [ ] `src/content/site.ts:321` ZYXEN is an independent software and web development company in Hyderabad, Telangana, India. We build dependable websites, custom busines... — *Verification Target:* Hyderabad base and agency scope
+- [ ] `src/content/site.ts:324` ZYXEN is an engineering and design studio focused on turning manual spreadsheets, fragmented forms, and slow templates into unified web s... — *Verification Target:* Engineering focus on replacing fragmented spreadsheets
+- [ ] `src/content/site.ts:326` From our base in Hyderabad, we work directly with founders, academy directors, plant supervisors, and operations managers to map real day... — *Verification Target:* Direct collaboration between clients and builders
+- [ ] `src/content/site.ts:334` Pilot mock exam portals configured for DGCA, FAA, and EASA syllabus rules, multi-stage student fee ledgers, faculty payslips, admissions ... — *Verification Target:* Aviation academy modules
+- [ ] `src/content/site.ts:342` Structured enquiry-to-enrolment pipelines, document verification checklists, fee instalment schedules, classroom timetables, and student ... — *Verification Target:* Educational institute systems
+- [ ] `src/content/site.ts:350` Batch manufacturing records, raw material lot traceability, quarantine holds, yield variance monitoring, and multi-currency equipment quo... — *Verification Target:* Pharma and manufacturing platforms
+- [ ] `src/content/site.ts:358` Custom business websites designed for mobile speed and clear search visibility, interactive product showcases, GST-formatted quotation an... — *Verification Target:* Small business systems and websites
+- [ ] `src/content/site.ts:365` Every engagement follows six clear phases—from mapping your real business rules and pricing milestones to staged reviews and smooth long-... — *Verification Target:* Six-phase delivery workflow
+- [ ] `src/content/site.ts:377` We organize user roles, screen maps, core modules, data relationships, and a clear written specification along with an itemized written e... — *Verification Target:* Written specification and estimate before build
+- [ ] `src/content/site.ts:389` Software modules are built iteratively in staged previews so your key stakeholders can click through working workflows early, confirm cal... — *Verification Target:* Iterative staged previews
+- [ ] `src/content/site.ts:395` Once verified with sample test data and real scenarios, we migrate initial records, set up live domain routing, verify search indexing an... — *Verification Target:* Data onboarding and staff walkthrough at launch
+- [ ] `src/content/site.ts:401` After launch, the same team remains accessible to update syllabus patterns, refine tax fields, monitor speed, and build additional module... — *Verification Target:* Post-launch maintenance and rule adjustments
+- [ ] `src/content/site.ts:411` Every feature, user permission, and deliverable is documented upfront in plain language so there are zero surprise changes halfway throug... — *Verification Target:* Upfront written project scope
+- [ ] `src/content/site.ts:417` You communicate directly with one dedicated lead connected to the people designing and building your platform—eliminating lost details in... — *Verification Target:* Single point of contact workflow
+- [ ] `src/content/site.ts:423` After our initial requirements discussion, we provide a transparent written cost and milestone estimate in INR tailored to your exact sco... — *Verification Target:* Written estimate in INR after discovery
+- [ ] `src/content/site.ts:429` Unlike commercial subscriptions that charge higher recurring fees as your student count or staff roster grows, our custom systems are bui... — *Verification Target:* No per-student subscription lock-in model
+- [ ] `src/content/site.ts:435` Beyond Telangana, we regularly partner remotely with aviation academies, training centres, and manufacturers across India—as well as inte... — *Verification Target:* Serving Hyderabad, Telangana, India, and remote global clients
+- [ ] `src/content/site.ts:512` Tailored web applications built around your exact operational workflows, department permissions, and internal business rules without rigi... — *Verification Target:* Custom operational software
+- [ ] `src/content/site.ts:513` highlights: ["Role-Based Access", "Operational Portals", "Custom Dashboards", "Structured Reports"] — *Verification Target:* Custom operational portals
+- [ ] `src/content/site.ts:522` Practical business automation workflows that connect quotations, billing, batch records, and notifications to reduce repetitive manual da... — *Verification Target:* Automation pipelines
+- [ ] `src/content/site.ts:523` highlights: ["Quotation Workflows", "Automated Alerts", "Reduced Data Entry", "Activity Logs"] — *Verification Target:* System integration and logging
+- [ ] `src/content/site.ts:532` Online test-prep engines and student admission pipelines configured to follow aviation regulatory exam patterns and institutional documen... — *Verification Target:* Pilot mock exam portals and academy admissions deployments
+- [ ] `src/content/site.ts:533` highlights: ["Regulatory Exam Patterns", "Timed Simulations", "Enquiry Pipeline", "Student Scorecards"] — *Verification Target:* Exam simulation and intake highlights
+- [ ] `src/content/site.ts:542` Centralized platforms for student fee collection, instalment billing, faculty payslip software, quotation generation, inventory sync, and... — *Verification Target:* Academy fee collection and quotation system implementation
+- [ ] `src/content/site.ts:543` highlights: ["Student Fee Ledgers", "GST Invoice Layouts", "Stock & Inventory", "Audit Trail"] — *Verification Target:* Fee ledgers and invoicing layouts
+- [ ] `src/content/site.ts:618` tagline: "Mock exam and test-prep engine for pilot-licence training — *Verification Target:* Configured for pilot mock exams at an aviation academy client
+- [ ] `src/content/site.ts:632` tagline: "Fees, quotations, invoices, payslips and student billing for academies — *Verification Target:* Implemented student fee management for an aviation academy client
+- [ ] `src/content/site.ts:641` tagline: "Enquiry-to-enrolment tracking for institutes — *Verification Target:* Deployed for enquiry and enrolment pipeline tracking
+- [ ] `src/content/site.ts:650` tagline: "One system for sales, stock and accounts — *Verification Target:* ERP system for sales and accounts
+- [ ] `src/content/site.ts:675` tagline: "Sales and operations management — *Verification Target:* ZyOps sales and operations tool
+- [ ] `src/content/site.ts:683` tagline: "Milestone and team execution tracking — *Verification Target:* GoalFlow team execution tracking
+- [ ] `src/content/site.ts:691` tagline: "GST-ready quotes and invoices for SMEs — *Verification Target:* SME quotation and invoice generator
+- [ ] `src/content/site.ts:699` tagline: "Batch tracking and raw-material control for pharma and chemical manufacturing — *Verification Target:* Configured with batch deduction and FEFO logic for small pharma manufacturing
+- [ ] `src/content/site.ts:708` tagline: "High-speed interactive websites with 3D visuals and smooth motion — *Verification Target:* Interactive 3D and motion web projects
+- [ ] `src/content/site.ts:753` note: "Configured to follow the exam pattern and rules of DGCA (India), FAA (USA), EASA (Europe), and other authorities on request. — *Verification Target:* Exam portal rule sets configurable per authority
+- [ ] `src/content/site.ts:760` Dedicated aviation academy software India institutes use to unify student operations. Combining flight school management software with pi... — *Verification Target:* Aviation software suite
+- [ ] `src/content/site.ts:769` Online test engine configured for pilot-licence ground training. Features timed test simulations, authority syllabus mapping, customizabl... — *Verification Target:* Exam portal deployed for an aviation academy client
+- [ ] `src/content/site.ts:782` Fee accounting workflows designed for student payment cycles, flight training quotation generation, instalment receipts, and staff payslips. — *Verification Target:* Fee system deployed for student accounts at an aviation academy client
+- [ ] `src/content/site.ts:795` Structured pipeline managing inbound student enquiries from website visit to document verification, assessment scheduling, and batch allo... — *Verification Target:* Admissions workflow deployed for enquiry tracking
+- [ ] `src/content/site.ts:808` A centralized operations platform uniting student databases, staff records, flying logs, resource allocation, and multi-branch management... — *Verification Target:* ERP operations platform
+- [ ] `src/content/site.ts:838` negativeMarking: "Configurable per authority test standards (e.g. 0.25 penalty or zero penalty) — *Verification Target:* DGCA negative marking configuration
+- [ ] `src/content/site.ts:839` timerPassing: "Timed section timers with 70% passing benchmark — *Verification Target:* DGCA passing benchmark
+- [ ] `src/content/site.ts:856` negativeMarking: "Zero negative marking per standard FAA testing format — *Verification Target:* FAA negative marking format
+- [ ] `src/content/site.ts:857` timerPassing: "Per-subject test timers with 70% passing threshold — *Verification Target:* FAA passing threshold
+- [ ] `src/content/site.ts:875` negativeMarking: "No negative marking per standard EASA ECQB regulations — *Verification Target:* EASA negative marking rules
+- [ ] `src/content/site.ts:876` timerPassing: "Per-subject countdown timers with 75% passing mark — *Verification Target:* EASA passing benchmark
+- [ ] `src/content/site.ts:880` Configured to follow the exam pattern and rules of DGCA (India), FAA (USA), EASA (Europe). Other authorities on request. — *Verification Target:* Regulatory pattern configuration
+- [ ] `src/content/site.ts:884` The same modular pilot training institute software architecture supports digital operations for schools, undergraduate colleges, coaching... — *Verification Target:* Modular architecture across institute types
+- [ ] `src/content/site.ts:902` Yes. The online exam portal allows academy administrators to configure subject categories, question counts, countdown timers, passing thr... — *Verification Target:* Authority rule configuration
+- [ ] `src/content/site.ts:908` The billing module supports structured payment schedules built specifically for pilot training, tracking multi-stage ground school fees, ... — *Verification Target:* Aviation fee payment schedules
+- [ ] `src/content/site.ts:914` Yes. Our modular admissions, student ledger, timetable scheduling, attendance tracking, and mock exam modules adapt cleanly for schools, ... — *Verification Target:* Modular institute software adaptation
+- [ ] `src/content/site.ts:967` You receive a clear written breakdown covering screen deliverables, responsibilities, and an itemized cost estimate in INR before decidin... — *Verification Target:* Written estimate before kickoff
+- [ ] `src/content/site.ts:974` Our engineering lead reviews every message directly and aims to reply within one business day by email or phone to schedule an initial re... — *Verification Target:* One-business-day inquiry response target
+- [ ] `src/content/site.ts:986` Yes. Aviation directors and chief ground instructors can schedule a walkthrough showing how timed mock exams, syllabus mapping, student f... — *Verification Target:* Live walkthrough availability for academy demos
+- [ ] `src/content/site.ts:992` Yes. We treat all shared workflows, pricing formulas, question banks, and factory records as strictly confidential from the first convers... — *Verification Target:* Mutual NDA willingness upon client request
+- [ ] `src/content/site.ts:998` No. Our initial discovery call and the resulting written scope summary and INR estimate carry zero obligation or consultation fee, giving... — *Verification Target:* No charge for initial discovery and written estimate
 
 ## Solution: Aviation Exam Portal Software (`/aviation-exam-portal-software`) (22 claims)
 
-- [ ] `src/content/solutions.ts:69` heroSub: "Purpose-built pilot mock examination systems designed to model DGCA, FAA, and EASA question formats, timer rules, passing crite... — *Verification Target:* Multi-authority rule modeling
-- [ ] `src/content/solutions.ts:72` ZYXEN engineers tailored aviation exam portals for flight training organisations, ground schools, and type-rating centres. Our software g... — *Verification Target:* Multi-authority syllabus configurability
-- [ ] `src/content/solutions.ts:73` Mock tests mirror examination conditions with realistic navigation palettes, flag-for-review tags, and scoring summaries. Instructors gai... — *Verification Target:* Cohort diagnostics and navigation palettes
-- [ ] `src/content/solutions.ts:79` description: "Standard testing software assumes uniform marking rules across all tests. In aviation, exam formats vary: DGCA examinations... — *Verification Target:* Testing parameter variation
-- [ ] `src/content/solutions.ts:91` description: "Generic web forms frequently lose in-progress test data during network drops. Cadets studying from diverse locations lose c... — *Verification Target:* Session monitoring and randomization
-- [ ] `src/content/solutions.ts:98` description: "We configure the underlying scoring algorithms to match DGCA, FAA, and EASA examination logic. Instructors can select the a... — *Verification Target:* Dynamic authority profile selection
-- [ ] `src/content/solutions.ts:102` description: "Our system is designed to support multimedia question authoring. High-resolution en-route navigational charts, weather teph... — *Verification Target:* Multimedia chart zooming and question authoring
-- [ ] `src/content/solutions.ts:106` description: "Cadet scorecards can automatically decompose results into subject sub-disciplines. Instructors and students review accuracy... — *Verification Target:* Sub-discipline scorecard decomposition
-- [ ] `src/content/solutions.ts:110` description: "Student answers are synchronized to the database using optimistic client updates and offline caching patterns. Even if a ca... — *Verification Target:* Offline caching and session persistence
-- [ ] `src/content/solutions.ts:116` description: "Management panel for head ground instructors, question authors, and administrative coordinators to schedule tests, assign b... — *Verification Target:* Role-based exam admin portal
-- [ ] `src/content/solutions.ts:120` description: "Distraction-free examination interface equipped with dynamic question palettes, flag-for-review tags, countdown timers, and... — *Verification Target:* Exam interface tools
-- [ ] `src/content/solutions.ts:124` description: "Ingestion utility capable of importing structured question pools, answer keys, explanations, and diagrams from Excel, CSV, ... — *Verification Target:* Bulk question ingestion
-- [ ] `src/content/solutions.ts:128` description: "Cohort-wide and individual student analytics dashboards providing trend analyses, average time per question, and topic-leve... — *Verification Target:* Cohort analytics views
-- [ ] `src/content/solutions.ts:132` description: "Printable and exportable PDF diagnostic scorecards detailing exam breakdowns, time logs, and readiness indicators. — *Verification Target:* PDF scorecard generation
-- [ ] `src/content/solutions.ts:145` description: "We architect relational data structures designed for fast question retrieval, randomized option shuffling, and organized im... — *Verification Target:* Question schema and shuffling
-- [ ] `src/content/solutions.ts:150` description: "Our frontend team builds the exam workstation following accessible layout standards, designed for smooth navigation between... — *Verification Target:* Exam workstation layout
-- [ ] `src/content/solutions.ts:155` description: "We import a sample of your question bank, execute mock examination runs with your faculty, and verify that scoring calculat... — *Verification Target:* Staging test runs
-- [ ] `src/content/solutions.ts:166` answer: "Yes. The examination engine is architected with configurable authority profiles. Administrators can toggle negative marking rule... — *Verification Target:* Configurable passing thresholds
-- [ ] `src/content/solutions.ts:170` answer: "Question banks are structured hierarchically by subject, chapter, and topic. Administrators can upload batches via structured CS... — *Verification Target:* Hierarchical question bank organization
-- [ ] `src/content/solutions.ts:174` answer: "Yes. Negative marking formulas can be enabled, adjusted, or disabled for each test paper, alongside custom passing percentages t... — *Verification Target:* Per-paper negative marking toggling
-- [ ] `src/content/solutions.ts:178` answer: "Instructors can configure whether cadets receive immediate post-exam feedback with step-by-step explanations, or whether review ... — *Verification Target:* Configurable post-exam review access
-- [ ] `src/content/solutions.ts:182` answer: "Yes. The entire platform is built with responsive web architecture, enabling cadets to practice mock tests on iPads, Android tab... — *Verification Target:* Multi-device tablet support
+- [ ] `src/content/solutions.ts:70` Custom DGCA mock test software alongside FAA and EASA exam practice engines, configured around authority question formats, timers, passin... — *Verification Target:* Multi-authority rule modeling
+- [ ] `src/content/solutions.ts:73` ZYXEN engineers tailored DGCA mock test software and multi-authority practice engines for flight training organisations, ground schools, ... — *Verification Target:* Multi-authority syllabus configurability
+- [ ] `src/content/solutions.ts:74` Mock tests replicate official assessment flow with clear question navigation palettes, flag-for-review markers, and immediate subject-wis... — *Verification Target:* Cohort diagnostics and navigation palettes
+- [ ] `src/content/solutions.ts:81` Standard quiz apps apply one fixed marking formula across every paper. Aviation licences differ widely: DGCA exams apply distinct negativ... — *Verification Target:* Testing parameter variation
+- [ ] `src/content/solutions.ts:96` Simple online forms lose active answers when a cadet's connection flickers mid-test, forcing students to restart timed practice sittings ... — *Verification Target:* Session monitoring and randomization
+- [ ] `src/content/solutions.ts:104` Administrators select the regulatory exam pattern per paper—setting exact question counts, countdown duration, optional negative marking ... — *Verification Target:* Dynamic authority profile selection
+- [ ] `src/content/solutions.ts:109` Instructors attach crisp navigational charts, weather tephigrams, performance curves, and schematic diagrams with smooth pinch and zoom c... — *Verification Target:* Multimedia chart zooming and question authoring
+- [ ] `src/content/solutions.ts:114` Cadet scorecards decompose test attempts by subject and chapter so students and faculty spot recurring weak domains prior to official exa... — *Verification Target:* Sub-discipline scorecard decomposition
+- [ ] `src/content/solutions.ts:119` Selected options and elapsed countdown states sync continuously during each sitting so brief local Wi-Fi interruptions do not erase answe... — *Verification Target:* Offline caching and session persistence
+- [ ] `src/content/solutions.ts:126` Control panel for chief instructors and coordinators to schedule mock sittings, assign batches, and inspect performance trends. — *Verification Target:* Role-based exam admin portal
+- [ ] `src/content/solutions.ts:131` Clean assessment interface with numbered question palettes, review flags, countdown timers, and configurable post-test explanations. — *Verification Target:* Exam interface tools
+- [ ] `src/content/solutions.ts:136` Import utility accepting organized spreadsheets of questions, answer keys, rationale notes, and reference diagram assets. — *Verification Target:* Bulk question ingestion
+- [ ] `src/content/solutions.ts:141` Summary views highlighting batch pass percentages, average response pace, and challenging syllabus topics. — *Verification Target:* Cohort analytics views
+- [ ] `src/content/solutions.ts:146` Formatted exam summary sheets showing subject breakdowns, time tracking, and review history for faculty files. — *Verification Target:* PDF scorecard generation
+- [ ] `src/content/solutions.ts:161` We organize clean data structures for rapid question retrieval, randomized option ordering, and neat diagram attachment. — *Verification Target:* Question schema and shuffling
+- [ ] `src/content/solutions.ts:167` We craft the cadet test interface around clear readability, fast keyboard and touch navigation, and zero visual clutter. — *Verification Target:* Exam workstation layout
+- [ ] `src/content/solutions.ts:173` We load sample tests with your ground instructors to verify scoring accuracy, timer limits, and explanation visibility. — *Verification Target:* Staging test runs
+- [ ] `src/content/solutions.ts:186` Yes. Our DGCA mock test software and assessment profiles allow administrators to configure subject categories, question counts, timers, p... — *Verification Target:* Configurable passing thresholds
+- [ ] `src/content/solutions.ts:198` Question pools are organized hierarchically by authority, subject, chapter, and topic. Instructors can import large batches cleanly using... — *Verification Target:* Hierarchical question bank organization
+- [ ] `src/content/solutions.ts:204` Yes. Negative deduction formulas—such as quarter-mark or third-mark penalties—can be enabled, modified, or turned off completely for each... — *Verification Target:* Per-paper negative marking toggling
+- [ ] `src/content/solutions.ts:210` Instructors control feedback timing per exam—choosing immediate explanation reviews right after submission, score-only release until a ba... — *Verification Target:* Configurable post-exam review access
+- [ ] `src/content/solutions.ts:216` Yes. Every assessment screen adapts cleanly to tablets, laptops, and desktop workstations with responsive zoomable diagrams, clear palett... — *Verification Target:* Multi-device tablet support
 
-## Solution: Fee & Finance Software for Academies (`/fee-and-finance-software-for-academies`) (22 claims)
+## Solution: Fee & Finance Software for Academies (`/fee-and-finance-software-for-academies`) (23 claims)
 
-- [ ] `src/content/solutions.ts:206` metaDescription: "Custom student fee management and instalment ledger software for aviation ground schools, pilot academies, and training... — *Verification Target:* Academy fee software
-- [ ] `src/content/solutions.ts:208` heroSub: "Designed to reduce spreadsheet discrepancies with dedicated student fee ledgers, multi-stage instalment schedules, GST-formatte... — *Verification Target:* Fee ledgers and invoicing layouts
-- [ ] `src/content/solutions.ts:211` ZYXEN develops tailored academy fee and finance systems engineered specifically around the operational realities of training institutes. ... — *Verification Target:* Accounting workflow automation
-- [ ] `src/content/solutions.ts:212` By replacing fragmented spreadsheet records with a relational finance system, academy directors and finance officers gain visibility into... — *Verification Target:* Role-based financial permissions
-- [ ] `src/content/solutions.ts:218` description: "Cadet pilot courses rarely follow simple monthly subscriptions. Flying hours and simulator phases are paid in phased milest... — *Verification Target:* Phased milestone billing
-- [ ] `src/content/solutions.ts:222` description: "Training institutes in India need invoices that present standard tax fields, including SAC codes, serial numbering, and sta... — *Verification Target:* GST code automation
-- [ ] `src/content/solutions.ts:237` description: "A structured financial ledger for every cadet detailing initial agreed course fees, discounts, recorded instalments, pendin... — *Verification Target:* Cadet financial ledgers
-- [ ] `src/content/solutions.ts:241` description: "Instantly create professional, numbered invoice layouts and digital payment receipts with automatic CGST, SGST, and IGST br... — *Verification Target:* GST-formatted invoice generation
-- [ ] `src/content/solutions.ts:245` description: "Configure customized milestone triggers (such as ground school completion, first solo flight, or instrument rating phase) t... — *Verification Target:* Milestone payment triggers
-- [ ] `src/content/solutions.ts:249` description: "Finance managers, cashiers, and academy directors operate with differentiated access levels. Payment entries, discount appr... — *Verification Target:* Administrative audit logs
-- [ ] `src/content/solutions.ts:255` description: "Unified financial dashboard displaying cumulative course fees, total collected funds, current receivables, and chronologica... — *Verification Target:* Student ledger dashboard
-- [ ] `src/content/solutions.ts:259` description: "Custom-branded PDF generation tool producing invoice layouts, debit notes, and payment receipts matching your academy ident... — *Verification Target:* PDF invoice generation
-- [ ] `src/content/solutions.ts:263` description: "Flexible milestone scheduler supporting fixed date, stage-based, or flying-hour linked payment instalments. — *Verification Target:* Instalment scheduler
-- [ ] `src/content/solutions.ts:267` description: "Management dashboard filtering overdue payments, upcoming due dates, and batch-wise recovery percentages. — *Verification Target:* Overdue payment dashboard
-- [ ] `src/content/solutions.ts:271` description: "Export utility formatting journal entries for standard import into Tally, Zoho Books, or custom accounting systems. — *Verification Target:* Accounting data exports
-- [ ] `src/content/solutions.ts:284` description: "We configure PostgreSQL relational models to manage student ledgers, invoice numbering sequences, and tax computation formu... — *Verification Target:* PostgreSQL ledger setup
-- [ ] `src/content/solutions.ts:289` description: "Our engineers import historical student fee records and balance sheets from spreadsheets, checking opening balances against... — *Verification Target:* Fee data migration
-- [ ] `src/content/solutions.ts:305` answer: "The platform allows administrators to define custom payment structures for each student. Course fees can be partitioned into dis... — *Verification Target:* Multi-stage fee partitioning
-- [ ] `src/content/solutions.ts:309` answer: "The invoice layout is set up with standard fields used on GST invoices (such as SAC codes, serial numbering, and CGST/SGST/IGST ... — *Verification Target:* GST invoice layout fields
-- [ ] `src/content/solutions.ts:313` answer: "Yes. The accounts dashboard offers filtering to view outstanding balances by individual cadet, batch year, course type, or overd... — *Verification Target:* Balance filtering by cadet and batch
-- [ ] `src/content/solutions.ts:317` answer: "We can integrate payment gateways (such as Razorpay or Cashfree) so cadets or sponsors can settle instalments through payment li... — *Verification Target:* Gateway integrations
-- [ ] `src/content/solutions.ts:321` answer: "Yes. Financial transactions, tax summaries, and ledger entries can be exported into standard Excel or CSV formats configured for... — *Verification Target:* Excel/CSV ledger exports
+- [ ] `src/content/solutions.ts:248` Custom fee management software for aviation academies: student billing software, multi-stage instalments, GST invoice layouts, and facult... — *Verification Target:* Academy fee software
+- [ ] `src/content/solutions.ts:251` Dedicated student billing software replacing error-prone spreadsheets with multi-stage instalment ledgers, GST-formatted invoice layouts,... — *Verification Target:* Fee ledgers and invoicing layouts
+- [ ] `src/content/solutions.ts:254` ZYXEN builds tailored student billing software and faculty payslip software shaped around training institute finance operations. Each stu... — *Verification Target:* Accounting workflow automation
+- [ ] `src/content/solutions.ts:255` Academy directors and accounts officers share transparent visibility into batch recoveries, pending dues, scholarship concessions, fee re... — *Verification Target:* Role-based financial permissions
+- [ ] `src/content/solutions.ts:262` Cadet training fees span multiple stages—ground modules, simulator sessions, and flying milestones—making rigid fixed-date billing templa... — *Verification Target:* Phased milestone billing
+- [ ] `src/content/solutions.ts:267` Preparing numbered invoices with SAC codes and CGST, SGST, or IGST breakdowns manually introduces calculation mistakes and slows student ... — *Verification Target:* GST code automation
+- [ ] `src/content/solutions.ts:285` One chronological account view per student displaying agreed course fees, instalments paid, pending dues, payment modes, and printable in... — *Verification Target:* Cadet financial ledgers
+- [ ] `src/content/solutions.ts:290` Generate branded, serially numbered PDF invoices and receipts presenting CGST, SGST, or IGST tax splits ready for student and sponsor dow... — *Verification Target:* GST-formatted invoice generation
+- [ ] `src/content/solutions.ts:295` Track instructor ground-lecture allocations, monthly retainers, deductions, and generate consistent staff payslips within the same financ... — *Verification Target:* Faculty payslip calculation and generation
+- [ ] `src/content/solutions.ts:300` Separate access roles for cashiers, finance managers, and directors record discounts, approvals, and ledger updates cleanly with user tim... — *Verification Target:* Administrative audit logs
+- [ ] `src/content/solutions.ts:307` Clear receivables console displaying collected fees, upcoming milestones, and overdue summaries per batch. — *Verification Target:* Student ledger dashboard
+- [ ] `src/content/solutions.ts:312` Clean PDF layouts matching academy branding for fee receipts, tax invoices, credit notes, and monthly staff payslips. — *Verification Target:* PDF invoice generation
+- [ ] `src/content/solutions.ts:317` Flexible due-date scheduling tied to calendar milestones, ground completion, or practical flight phases. — *Verification Target:* Instalment scheduler
+- [ ] `src/content/solutions.ts:322` Filterable receivable lists helping accounts staff prioritize 30, 60, and 90-day pending balances promptly. — *Verification Target:* Overdue payment dashboard
+- [ ] `src/content/solutions.ts:327` Clean spreadsheet and CSV exports structured for smooth import into Tally, Zoho Books, or audit files. — *Verification Target:* Accounting data exports
+- [ ] `src/content/solutions.ts:342` We design clean ledger relationships handling invoice numbering sequences, instalment milestones, tax splits, and payslip templates. — *Verification Target:* Structured ledger configuration
+- [ ] `src/content/solutions.ts:348` Our engineers help import existing active student rosters and opening balance figures carefully, cross-checking totals with accounts staff. — *Verification Target:* Fee data migration
+- [ ] `src/content/solutions.ts:367` Administrators can define tailored instalment plans for each cadet—splitting ground classes, simulator modules, and flying hour blocks wi... — *Verification Target:* Multi-stage fee partitioning
+- [ ] `src/content/solutions.ts:379` The invoice layout includes standard GST fields such as SAC codes, sequential serial numbering, academy tax IDs, and CGST, SGST, or IGST ... — *Verification Target:* GST invoice layout fields
+- [ ] `src/content/solutions.ts:385` Yes. Our module includes faculty payslip software covering base retainers, per-lecture or per-hour allowances, deductions, and downloadab... — *Verification Target:* Faculty payslip feature coverage
+- [ ] `src/content/solutions.ts:391` Yes. Finance managers can filter pending dues by individual student, admission batch, course track, or aging window such as 30, 60, and 9... — *Verification Target:* Balance filtering by cadet and batch
+- [ ] `src/content/solutions.ts:397` Yes. We can connect standard Indian payment gateways such as Razorpay or Cashfree so cadets or sponsors pay instalments directly via paym... — *Verification Target:* Gateway integrations
+- [ ] `src/content/solutions.ts:403` Yes. Receipt registers, monthly GST tax summaries, overdue balances, and student ledger extracts export cleanly into structured spreadshe... — *Verification Target:* Excel/CSV ledger exports
 
 ## Solution: Admission Management Software (`/admission-management-software`) (21 claims)
 
-- [ ] `src/content/solutions.ts:345` metaDescription: "Streamline student applications, document verification, and enrollment pipelines with custom admission management softw... — *Verification Target:* Admissions software
-- [ ] `src/content/solutions.ts:347` heroSub: "Manage prospective inquiries and enrolled students through structured applicant pipelines, digital document verification workfl... — *Verification Target:* Admissions pipelines
-- [ ] `src/content/solutions.ts:350` ZYXEN engineers custom admission management platforms that provide admissions directors and counselors with clear operational command ove... — *Verification Target:* Branded applicant portal and inquiry intake
-- [ ] `src/content/solutions.ts:351` For your admissions team, our platform functions as a focused admissions CRM. Counselors can record conversation notes, set automated fol... — *Verification Target:* Admissions CRM and offer letters
-- [ ] `src/content/solutions.ts:376` description: "A visual admissions workflow categorizing prospective students into clear stages: New Lead, Document Review, Aptitude Asses... — *Verification Target:* Visual applicant pipeline stages
-- [ ] `src/content/solutions.ts:380` description: "Dedicated applicant file repository where prospective cadets upload medical certificates, school marks, and passport copies... — *Verification Target:* Document upload repository
-- [ ] `src/content/solutions.ts:384` description: "Branded mobile-friendly portal allowing applicants to track their verification checklist, review interview schedules, and d... — *Verification Target:* Applicant tracking portal
-- [ ] `src/content/solutions.ts:388` description: "Instant PDF generation of formal admission offers, course terms, and enrolment agreements populated directly from verified ... — *Verification Target:* PDF offer letter generation
-- [ ] `src/content/solutions.ts:394` description: "Dedicated workspace for counselors to log communications, assign lead priority tags, schedule follow-ups, and review applic... — *Verification Target:* Counselor dashboard
-- [ ] `src/content/solutions.ts:398` description: "Web interface for candidates to submit personal information, upload required documents, and track application milestones. — *Verification Target:* Applicant portal
-- [ ] `src/content/solutions.ts:402` description: "Administrative review tool with document previewing, status flags (Approved, Resubmit, Pending), and automated rejection no... — *Verification Target:* Document review tools
-- [ ] `src/content/solutions.ts:406` description: "Integrated email notification setup sending welcome packets, interview reminders, and document completion alerts. — *Verification Target:* Notification triggers
-- [ ] `src/content/solutions.ts:410` description: "One-click conversion mechanism transferring enrolled cadet profiles directly into the academy fee ledger and student databa... — *Verification Target:* Enrollment handover to fee ledger
-- [ ] `src/content/solutions.ts:423` description: "We configure PostgreSQL databases and configured cloud storage buckets to store applicant files and communication records. — *Verification Target:* Storage bucket and relational DB setup
-- [ ] `src/content/solutions.ts:428` description: "We build the applicant intake portal and counselor dashboard with responsive interfaces matching your academy brand. — *Verification Target:* Portal development
-- [ ] `src/content/solutions.ts:433` description: "We connect the new admission pipeline directly to your public website inquiry forms to capture prospective student interest. — *Verification Target:* Web form integration
-- [ ] `src/content/solutions.ts:444` answer: "Yes. The applicant portal features a dedicated document checklist supporting PDF and image uploads with file size validation and... — *Verification Target:* Document upload checklist
-- [ ] `src/content/solutions.ts:448` answer: "Counselors have access to an intuitive dashboard showing newly received inquiries, overdue follow-up tasks, scheduled interviews... — *Verification Target:* Counselor lead management
-- [ ] `src/content/solutions.ts:452` answer: "Yes. The pipeline stages are fully configurable. Whether your process involves aptitude tests, medical vetting, or executive com... — *Verification Target:* Configurable pipeline stages
-- [ ] `src/content/solutions.ts:456` answer: "Applicant data and uploaded documents are stored in cloud environments with role-restricted permissions, so access is limited to... — *Verification Target:* Role-restricted applicant data storage
-- [ ] `src/content/solutions.ts:460` answer: "Yes. When an applicant is marked as enrolled, their complete profile can automatically synchronize with the student fee ledger s... — *Verification Target:* Admission to fee ledger transition
+- [ ] `src/content/solutions.ts:429` Custom admission management software for institutes: student enquiry management, applicant tracking portal, document checks, and enrolmen... — *Verification Target:* Admissions software
+- [ ] `src/content/solutions.ts:432` Focused student enquiry management, digital document verification workflows, counselor tracking boards, and seamless enrolment handover b... — *Verification Target:* Admissions pipelines
+- [ ] `src/content/solutions.ts:435` ZYXEN builds tailored student enquiry management platforms and branded applicant portals suited to specialized academies. From the moment... — *Verification Target:* Branded applicant portal and inquiry intake
+- [ ] `src/content/solutions.ts:436` Counselors log conversation notes, schedule interview slots, approve verified documents, and issue clean PDF admission offers—transferrin... — *Verification Target:* Admissions CRM and offer letters
+- [ ] `src/content/solutions.ts:466` Visual pipeline organizing candidates clearly across New Enquiry, Document Review, Assessment, Interview Scheduled, Offer Issued, and Enr... — *Verification Target:* Visual applicant pipeline stages
+- [ ] `src/content/solutions.ts:471` Structured upload portal where candidates submit medical clearances, academic marks, and IDs with instant Approve or Resubmit status flags. — *Verification Target:* Document upload repository
+- [ ] `src/content/solutions.ts:476` Clean candidate dashboard displaying pending document items, interview dates, and downloadable provisional offer notices. — *Verification Target:* Applicant tracking portal
+- [ ] `src/content/solutions.ts:481` Generate branded PDF admission offers directly from verified applicant details and hand over enrolled profiles straight into your fee sys... — *Verification Target:* PDF offer letter generation
+- [ ] `src/content/solutions.ts:488` Organized lead queue for logging notes, setting priority tags, and tracking scheduled candidate interviews. — *Verification Target:* Counselor dashboard
+- [ ] `src/content/solutions.ts:493` Responsive applicant portal for submitting profile fields, attaching required clearances, and monitoring review progress. — *Verification Target:* Applicant portal
+- [ ] `src/content/solutions.ts:498` Side-by-side preview controls allowing staff to approve files or request clearer scans with a clear reason note. — *Verification Target:* Document review tools
+- [ ] `src/content/solutions.ts:503` Timely alert messages confirming submitted forms, interview times, and document approval updates. — *Verification Target:* Notification triggers
+- [ ] `src/content/solutions.ts:508` Seamless conversion moving confirmed students directly into active batches and fee instalment ledgers. — *Verification Target:* Enrollment handover to fee ledger
+- [ ] `src/content/solutions.ts:523` We configure structured candidate profiles, role permissions, and secure file upload storage tailored to your workflow. — *Verification Target:* Storage and structured database setup
+- [ ] `src/content/solutions.ts:529` We design fast, intuitive interfaces for both applicants on mobile phones and counselors managing daily follow-ups. — *Verification Target:* Portal development
+- [ ] `src/content/solutions.ts:535` We connect public website enquiry forms directly into the admissions board so incoming leads appear instantly. — *Verification Target:* Web form integration
+- [ ] `src/content/solutions.ts:548` Yes. Prospective candidates use a structured document checklist inside the applicant portal to upload PDFs or scanned photos—such as Clas... — *Verification Target:* Document upload checklist
+- [ ] `src/content/solutions.ts:560` Counselors log into one clean queue showing fresh inquiries, upcoming follow-up reminders, interview slots, and call notes so promising c... — *Verification Target:* Counselor lead management
+- [ ] `src/content/solutions.ts:566` Yes. Every stage name, required document rule, and approval sequence is configured to reflect your academy's exact selection workflow—whe... — *Verification Target:* Configurable pipeline stages
+- [ ] `src/content/solutions.ts:572` Yes. Uploaded personal identification records, medical certificates, and counselor notes stay behind authenticated, role-restricted acces... — *Verification Target:* Role-restricted applicant data storage
+- [ ] `src/content/solutions.ts:578` Yes. Once an applicant accepts an admission offer and is marked enrolled, their verified details move straight into the student billing l... — *Verification Target:* Admission to fee ledger transition
 
 ## Solution: ERP for Educational Institutes (`/erp-for-educational-institutes`) (21 claims)
 
-- [ ] `src/content/solutions.ts:484` metaDescription: "Unified institute ERP software connecting student admissions, exam scheduling, attendance, fee ledgers, and faculty man... — *Verification Target:* Institute ERP
-- [ ] `src/content/solutions.ts:486` heroSub: "Consolidate admissions, fee management, student records, batch schedules, and faculty operations into a responsive, modular web... — *Verification Target:* Academy ERP
-- [ ] `src/content/solutions.ts:489` ZYXEN develops modular, enterprise-grade Enterprise Resource Planning (ERP) systems tailored to the exact operating structure of your edu... — *Verification Target:* Tailored educational ERP modules
-- [ ] `src/content/solutions.ts:490` Engineered on modern Next.js and relational cloud architecture, our ERP platforms are designed to deliver responsive page loads across de... — *Verification Target:* Role-based ERP permissions
-- [ ] `src/content/solutions.ts:504` description: "Flight schools, maritime academies, and technical institutes have unique operational units like simulator sessions, flight ... — *Verification Target:* Practical training units
-- [ ] `src/content/solutions.ts:515` description: "We construct only the modules your institute genuinely requires: Admissions CRM, Student Roster, Timetable Scheduler, Fee L... — *Verification Target:* Module configuration
-- [ ] `src/content/solutions.ts:519` description: "ZYXEN delivers custom software deployed on your designated cloud or server infrastructure, eliminating perpetual per-studen... — *Verification Target:* Custom deployment model
-- [ ] `src/content/solutions.ts:523` description: "Whether tracking ground school theory batches, flight simulator rosters, or technical workshops, the system models your exa... — *Verification Target:* Operational pattern modeling
-- [ ] `src/content/solutions.ts:527` description: "Responsive web architecture designed to allow faculty to record attendance from smartphones and students to check schedules... — *Verification Target:* Responsive mobile access
-- [ ] `src/content/solutions.ts:533` description: "High-level visual reporting for academy directors tracking overall enrollment counts, monthly fee recoveries, batch progres... — *Verification Target:* ERP executive dashboard
-- [ ] `src/content/solutions.ts:537` description: "Scheduling engine to assign classrooms, instructors, and student batches across morning and evening lecture sessions withou... — *Verification Target:* Timetable scheduling tool
-- [ ] `src/content/solutions.ts:541` description: "Complete institutional record for each cadet containing demographic data, contact records, academic performance, and attend... — *Verification Target:* Student roster system
-- [ ] `src/content/solutions.ts:545` description: "Instructor hub for viewing allocated classes, recording daily attendance, entering internal test grades, and issuing batch ... — *Verification Target:* Faculty portal
-- [ ] `src/content/solutions.ts:549` description: "Granular access control ensuring that finance data, student grades, and administrative tools are accessible strictly to aut... — *Verification Target:* Role-based permissions
-- [ ] `src/content/solutions.ts:562` description: "We architect clean, normalized relational databases designed for high concurrency, fast reporting, and reliable data integr... — *Verification Target:* Relational database schema design
-- [ ] `src/content/solutions.ts:572` description: "Our engineers import existing student histories, faculty profiles, and fee ledgers, verifying imported records for consiste... — *Verification Target:* Data migration verification
-- [ ] `src/content/solutions.ts:583` answer: "Off-the-shelf software forces your academy into rigid, generic templates with high recurring fees. ZYXEN builds tailored systems... — *Verification Target:* Custom vs off-the-shelf ERP
-- [ ] `src/content/solutions.ts:587` answer: "Yes. Our modular architecture allows phased deployment. Many institutions start with Admissions and Fee Ledgers, then progressiv... — *Verification Target:* Phased ERP module rollout
-- [ ] `src/content/solutions.ts:591` answer: "Yes. Every user is assigned a specific role (e.g., Director, Accountant, Chief Instructor, Faculty Member, Student) with granula... — *Verification Target:* Role assignment
-- [ ] `src/content/solutions.ts:595` answer: "Your platform can be hosted on your designated cloud infrastructure (such as AWS, Vercel, or custom servers in India) with sched... — *Verification Target:* Cloud hosting options
-- [ ] `src/content/solutions.ts:599` answer: "Yes. Our systems are built with clean RESTful APIs, allowing bi-directional integration with your marketing website, student mob... — *Verification Target:* REST API integrations
+- [ ] `src/content/solutions.ts:610` Modular ERP for educational institutes India: institute management software uniting admissions, fee ledgers, timetables, attendance, and ... — *Verification Target:* Institute ERP
+- [ ] `src/content/solutions.ts:613` Tailored institute management software uniting student admissions, fee ledgers, batch timetables, faculty rosters, and assessment logs in... — *Verification Target:* Academy ERP
+- [ ] `src/content/solutions.ts:616` ZYXEN builds modular institute management software tailored around your real academic calendar and administrative roles. Rather than forc... — *Verification Target:* Tailored educational ERP modules
+- [ ] `src/content/solutions.ts:617` Built for crisp speed across office desktops and faculty smartphones, granular access permissions keep directors, accountants, instructor... — *Verification Target:* Role-based ERP permissions
+- [ ] `src/content/solutions.ts:634` Aviation ground schools, simulator hubs, and technical academies track practical hours and specialist rosters that standard school softwa... — *Verification Target:* Practical training units
+- [ ] `src/content/solutions.ts:647` Deploy focused tools covering Admissions CRM, Student Roster, Timetable Scheduling, Fee Ledgers, Attendance, and Faculty Portals. — *Verification Target:* Module configuration
+- [ ] `src/content/solutions.ts:652` ZYXEN delivers custom systems scoped transparently upfront rather than taxing every additional student enrolment forever. — *Verification Target:* Custom deployment model
+- [ ] `src/content/solutions.ts:657` Model classroom theory batches, lab sessions, simulator slots, and instructor allocations cleanly around your curriculum. — *Verification Target:* Operational pattern modeling
+- [ ] `src/content/solutions.ts:662` Clean responsive screens allow instructors to mark attendance on mobile while directors monitor fee recovery and batch progress from anyw... — *Verification Target:* Responsive mobile access
+- [ ] `src/content/solutions.ts:669` High-level visibility tracking total active enrolments, monthly fee collections, batch progress, and pending follow-ups. — *Verification Target:* ERP executive dashboard
+- [ ] `src/content/solutions.ts:674` Conflict-checked scheduling across classrooms, instructors, and theory or practical batches. — *Verification Target:* Timetable scheduling tool
+- [ ] `src/content/solutions.ts:679` Centralized cadet records connecting contact details, uploaded clearances, attendance history, and internal assessment scores. — *Verification Target:* Student roster system
+- [ ] `src/content/solutions.ts:684` Instructor hub for checking assigned lectures, recording daily attendance, posting batch notices, and logging internal marks. — *Verification Target:* Faculty portal
+- [ ] `src/content/solutions.ts:689` Strict access separation ensuring finance ledgers, exam pools, and administrative settings remain restricted by staff role. — *Verification Target:* Role-based permissions
+- [ ] `src/content/solutions.ts:704` We structure clean relationships connecting student records, timetables, fee instalments, and attendance permissions. — *Verification Target:* Structured relational design
+- [ ] `src/content/solutions.ts:716` Our team imports current student rosters, batch allocations, and fee balances carefully while checking record accuracy. — *Verification Target:* Data migration verification
+- [ ] `src/content/solutions.ts:729` Off-the-shelf packages force institutes into generic school templates with recurring per-student charges. ZYXEN builds modular institute ... — *Verification Target:* Custom vs off-the-shelf ERP
+- [ ] `src/content/solutions.ts:741` Yes. Many academies start with Admissions and Student Fee Ledgers to stabilize revenue and intake first, then layer in Mock Exam Portals ... — *Verification Target:* Phased ERP module rollout
+- [ ] `src/content/solutions.ts:750` Yes. Every user logs in under a designated role—such as Director, Finance Officer, Chief Instructor, Faculty Member, or Student—with clea... — *Verification Target:* Role assignment
+- [ ] `src/content/solutions.ts:756` Platforms are hosted on reliable cloud environments aligned cleanly with your institutional policies, featuring encrypted connections, st... — *Verification Target:* Cloud hosting options
+- [ ] `src/content/solutions.ts:762` Yes. Website inquiry forms can route prospects directly into the admissions board, and internal test engines can sync attendance and scor... — *Verification Target:* Website and exam sync
 
 ## Solution: Pharma Production Management Software (`/production-management-software-pharma`) (22 claims)
 
-- [ ] `src/content/solutions.ts:762` metaDescription: "Custom production management and raw material batch tracking software for pharmaceutical and bulk drug manufacturers. L... — *Verification Target:* Pharma production software
-- [ ] `src/content/solutions.ts:764` heroSub: "Digitize paper batch manufacturing records, establish raw material lot traceability, and track multi-stage production yields wi... — *Verification Target:* Pharma batch records
-- [ ] `src/content/solutions.ts:767` ZYXEN engineers custom production management and batch tracking software specifically tailored for pharmaceutical manufacturing plants an... — *Verification Target:* Floor workflow digitization
-- [ ] `src/content/solutions.ts:768` Designed for deployment on configured private servers or controlled cloud instances, our production software provides structured change l... — *Verification Target:* Yield variance metrics and reactor batch monitoring
-- [ ] `src/content/solutions.ts:793` description: "Structured digital workflows guiding operators step-by-step through dispensing, blending, reaction monitoring, and in-proce... — *Verification Target:* Digital batch record lifecycle
-- [ ] `src/content/solutions.ts:797` description: "Trace capability designed to link finished batches back to constituent raw material lot numbers, testing reports, suppliers... — *Verification Target:* Bi-directional lot traceability
-- [ ] `src/content/solutions.ts:801` description: "Automatic calculation of theoretical versus recorded yield at key production stages, alerting plant managers to abnormal pr... — *Verification Target:* Yield variance monitoring
-- [ ] `src/content/solutions.ts:805` description: "Operator logins, parameter entries, supervisor sign-offs, and status changes are recorded in chronological system logs with... — *Verification Target:* Chronological audit trails
-- [ ] `src/content/solutions.ts:811` description: "Floor interface for recording process parameters, operating conditions, equipment IDs, and stage completion sign-offs. — *Verification Target:* Batch execution module
-- [ ] `src/content/solutions.ts:815` description: "Inventory tracker managing raw goods receipt, QC sampling status (Quarantine, Approved, Rejected), and lot allocations. — *Verification Target:* Raw material inventory tracker
-- [ ] `src/content/solutions.ts:819` description: "Digital dispensing ledger designed to verify correct lot allocation and weight recording before materials are released to t... — *Verification Target:* Dispensing ledger
-- [ ] `src/content/solutions.ts:823` description: "Visual executive dashboard displaying real-time reactor status, active batch progress, monthly output metrics, and yield av... — *Verification Target:* Plant dashboard
-- [ ] `src/content/solutions.ts:827` description: "Automated generation of formatted PDF batch summary records ready for internal quality assurance reviews and technical docu... — *Verification Target:* PDF batch summaries
-- [ ] `src/content/solutions.ts:840` description: "We construct relational database models reflecting your equipment IDs, material codes, lot numbering conventions, and opera... — *Verification Target:* Equipment and lot database models
-- [ ] `src/content/solutions.ts:845` description: "We develop high-contrast, touch-friendly interfaces tailored for tablet and workstation use in production suites and dispen... — *Verification Target:* Touch-friendly floor interfaces
-- [ ] `src/content/solutions.ts:850` description: "We execute parallel digital logging alongside paper records for pilot batches, validating yield calculations and traceabili... — *Verification Target:* Pilot batch testing
-- [ ] `src/content/solutions.ts:855` description: "We deploy the system to your designated on-premises or cloud environment, train plant supervisors and operators, and establ... — *Verification Target:* Plant rollout and training
-- [ ] `src/content/solutions.ts:861` answer: "When raw materials arrive, they can be assigned a unique lot identifier and placed in quarantine until quality approval. During ... — *Verification Target:* Lot tracking across dispensing
-- [ ] `src/content/solutions.ts:865` answer: "Yes. The web application is engineered with high-contrast, touch-friendly interfaces suitable for tablets and workstations used ... — *Verification Target:* Floor tablet usage
-- [ ] `src/content/solutions.ts:869` answer: "Yes. The software calculates stage-wise and overall batch yields by comparing theoretical input quantities with recorded output ... — *Verification Target:* Yield variance calculation logic
-- [ ] `src/content/solutions.ts:873` answer: "Yes. Authorized quality assurance personnel can export batch records, chronological parameter logs, and lot traceability summari... — *Verification Target:* PDF batch log exports
-- [ ] `src/content/solutions.ts:877` answer: "Yes. The system architecture is customized to reflect your specific synthesis routes, reaction parameters, holding stages, and p... — *Verification Target:* Custom synthesis route configuration
+- [ ] `src/content/solutions.ts:975` Custom production management software for pharma: digital batch tracking software, raw material tracking, quarantine states, and stage yi... — *Verification Target:* Pharma production software
+- [ ] `src/content/solutions.ts:978` Tailored batch tracking software and raw material tracking workflows replacing fragile paper batch logs with clear lot traceability and y... — *Verification Target:* Pharma batch records
+- [ ] `src/content/solutions.ts:981` ZYXEN builds custom batch tracking software shaped directly around plant floor workflows. From incoming raw goods receipt and quality-che... — *Verification Target:* Floor workflow digitization
+- [ ] `src/content/solutions.ts:982` Deployable on private company servers or controlled cloud infrastructure, our systems compute theoretical versus actual yields automatica... — *Verification Target:* Yield variance metrics and reactor batch monitoring
+- [ ] `src/content/solutions.ts:1012` Guided floor screens prompt operators cleanly through dispensing, synthesis checks, equipment IDs, and supervisor sign-offs. — *Verification Target:* Digital batch record lifecycle
+- [ ] `src/content/solutions.ts:1017` Connect finished batch numbers directly back to incoming raw material tracking lots, supplier receipts, and QC approval states. — *Verification Target:* Bi-directional lot traceability
+- [ ] `src/content/solutions.ts:1022` Compare expected versus recorded output weights at each step automatically, flagging abnormal variances promptly. — *Verification Target:* Yield variance monitoring
+- [ ] `src/content/solutions.ts:1027` Every operator login, weight entry, status change, and supervisor approval records an immutable timestamped user trail. — *Verification Target:* Chronological audit trails
+- [ ] `src/content/solutions.ts:1034` Touch-friendly tablet and workstation screens for logging parameters, equipment references, and step completions. — *Verification Target:* Batch execution module
+- [ ] `src/content/solutions.ts:1039` Track incoming deliveries, sampling statuses (Quarantine, Approved, Rejected), FEFO priority, and lot allocations. — *Verification Target:* Raw material inventory tracker
+- [ ] `src/content/solutions.ts:1044` Verify exact lot assignments and net dispensed weights prior to releasing raw materials into production suites. — *Verification Target:* Dispensing ledger
+- [ ] `src/content/solutions.ts:1049` Supervisor console summarizing active batches, stock alerts, stage throughput, and monthly yield averages. — *Verification Target:* Plant dashboard
+- [ ] `src/content/solutions.ts:1054` Cleanly formatted downloadable batch summaries ready for internal QA reviews and technical archiving. — *Verification Target:* PDF batch summaries
+- [ ] `src/content/solutions.ts:1069` We structure clear data rules reflecting your reactor IDs, FEFO deduction logic, batch numbering patterns, and staff access levels. — *Verification Target:* Equipment and lot database models
+- [ ] `src/content/solutions.ts:1075` We design high-contrast screens suited to gloved tablet entry in dispensing booths and production suites. — *Verification Target:* Touch-friendly floor interfaces
+- [ ] `src/content/solutions.ts:1081` We run shadow digital logging beside existing paper records for sample batches to verify yield calculations and traceability lookups. — *Verification Target:* Pilot batch testing
+- [ ] `src/content/solutions.ts:1087` We launch on your designated server environment, train floor operators and QA staff, and set automated backup routines. — *Verification Target:* Plant rollout and training
+- [ ] `src/content/solutions.ts:1094` Upon receipt, each raw material delivery receives a distinct lot record held in quarantine until quality release. During dispensing, oper... — *Verification Target:* Lot tracking across dispensing
+- [ ] `src/content/solutions.ts:1106` Yes. Floor interfaces are designed with high-contrast typography, large touch buttons, offline tolerance, and step-by-step input validati... — *Verification Target:* Floor tablet usage
+- [ ] `src/content/solutions.ts:1112` Yes. The platform computes stage-wise and overall batch yields automatically by comparing theoretical formula inputs against recorded out... — *Verification Target:* Yield variance calculation logic
+- [ ] `src/content/solutions.ts:1118` Yes. Authorized quality assurance managers can export complete batch logs, chronological parameter timelines, dispensing records, and bi-... — *Verification Target:* PDF batch log exports
+- [ ] `src/content/solutions.ts:1130` Yes. Whether modeling multi-step chemical synthesis routes, FEFO raw-material controls, or multi-currency pharmaceutical engineering equi... — *Verification Target:* Custom synthesis route configuration
 
 ## Blog Post Template CTA (`/blogs/[slug]`) (1 claims)
 
-- [ ] `src/app/blogs/[slug]/page.tsx:65` title: "Digitize batch records, lot traceability & quality tracking — *Verification Target:* claim
+- [ ] `src/app/blogs/[slug]/page.tsx:76` title: "Digitize batch records, lot traceability & quality tracking — *Verification Target:* claim
 

@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import { siteContent } from "@/content/site";
+import { FaqAccordion } from "@/components/dom/FaqAccordion";
 
 const ContactForm = dynamic(() => import("./ContactForm").then((m) => m.ContactForm), {
   ssr: false,
@@ -198,12 +199,12 @@ export function Overlay() {
               </div>
               <div className="border-t border-white/10 pt-4">
                 <div className="flex flex-wrap gap-1.5 mb-5">
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-white/80 border border-white/10">Next.js Edge</span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-white/80 border border-white/10">PostgreSQL</span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-white/80 border border-white/10">Zero Downtime</span>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-white/80 border border-white/10">Fast Page Speeds</span>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-white/80 border border-white/10">Automated Backups</span>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-white/80 border border-white/10">High Availability</span>
                 </div>
                 <a href="/services" className="precision-link inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#00D9FF] hover:text-white transition-colors">
-                  <span>Explore Cloud Stack</span>
+                  <span>Explore Web Services</span>
                   <span className="link-arrow">&rarr;</span>
                 </a>
               </div>
@@ -259,6 +260,18 @@ export function Overlay() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Chapter 4.5: Frequently Asked Questions */}
+      <section className="content-visibility-auto w-full py-20 px-6 md:px-16 flex flex-col items-center justify-center">
+        <div className="max-w-4xl w-full pointer-events-auto">
+          <FaqAccordion
+            faqs={siteContent.home.faqs}
+            eyebrow="Buyer Questions"
+            heading="Frequently Asked Questions"
+            subtitle="Straight answers about how ZYXEN plans, quotes, and builds web platforms and custom business systems from Hyderabad."
+          />
         </div>
       </section>
 

@@ -3,9 +3,9 @@ import { getAllPosts } from "@/lib/blog";
 import Blogs from "./client";
 
 export const metadata = pageMetadata({
-  title: "The Discourse | Zyxen Blog",
+  title: "Engineering & Systems Insights | ZYXEN Blog",
   description:
-    "Exploring the intersection of neural intelligence, human elegance, and digital engineering.",
+    "Practical guides from ZYXEN on custom software engineering, website speed, aviation academy software, and manufacturing tracking systems.",
   path: "/blogs",
   absoluteTitle: true,
 });

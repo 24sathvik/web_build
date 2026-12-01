@@ -35,7 +35,7 @@ export function BlogsOverlay({ posts }: { posts: BlogCard[] }) {
           LATEST IN <span className="text-[#6E5BFF]">INTELLIGENCE</span>
         </h1>
         <p className="hero-entrance-delay-2 text-base md:text-xl text-[#BFC7D5] max-w-2xl font-light pointer-events-auto leading-relaxed mb-8">
-          Exploring the intersection of neural intelligence, software engineering, and high-performance digital architecture.
+          Practical guides from ZYXEN on custom software engineering, fast website architecture, and operational systems.
         </p>
         <div className="hero-entrance-delay-2 flex flex-wrap gap-4 justify-center pointer-events-auto">
           <a

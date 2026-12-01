@@ -3,6 +3,7 @@ import { Header } from "@/components/dom/Header";
 import { CustomCursor } from "@/components/dom/CustomCursor";
 import { SiteFooter } from "@/components/dom/SiteFooter";
 import { Breadcrumbs } from "@/components/dom/Breadcrumbs";
+import { FaqAccordion } from "@/components/dom/FaqAccordion";
 import { SITE_URL } from "@/lib/site";
 import type { SolutionPageConfig } from "@/content/solutions";
 import { getAllPosts } from "@/lib/blog";
@@ -101,7 +102,7 @@ export function SolutionPageLayout({ solution }: SolutionPageLayoutProps) {
         <Breadcrumbs
           items={[
             { label: "Solutions", href: "/services" },
-            { label: solution.title },
+            { label: solution.badge },
           ]}
           className="mb-8"
         />
@@ -277,35 +278,14 @@ export function SolutionPageLayout({ solution }: SolutionPageLayoutProps) {
           </div>
         </section>
 
-        {/* 5-Question Visible FAQ Section */}
-        <section className="mt-16 border-t border-white/10 pt-14">
-          <p className="text-xs font-mono uppercase tracking-[0.25em] text-[#00D9FF]">
-            Frequently Asked Questions
-          </p>
-          <h2 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-white">
-            Common Questions From Institutional Buyers
-          </h2>
-
-          <div className="mt-8 space-y-4">
-            {solution.faqs.map((faq, idx) => (
-              <div
-                key={idx}
-                data-spotlight="true"
-                className="precision-card p-6 space-y-2.5"
-              >
-                <h3 className="text-base sm:text-lg font-bold text-white flex items-start gap-3">
-                  <span className="font-mono text-xs text-[#00D9FF] border border-[#00D9FF]/40 rounded px-1.5 py-0.5 mt-0.5">
-                    Q{idx + 1}
-                  </span>
-                  <span>{faq.question}</span>
-                </h3>
-                <p className="text-sm sm:text-base text-[#BFC7D5] leading-relaxed pl-8">
-                  {faq.answer}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
+        {/* 7-Question Visible FAQ Accordion Section */}
+        <div className="mt-16 border-t border-white/10 pt-14">
+          <FaqAccordion
+            faqs={solution.faqs}
+            eyebrow="Frequently Asked Questions"
+            heading="Common Questions From Institutional Buyers"
+          />
+        </div>
 
         {/* Internal Navigation Links (5+ Internal Links) */}
         <section className="mt-16 border-t border-white/10 pt-10">

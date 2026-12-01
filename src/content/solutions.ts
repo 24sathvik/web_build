@@ -1,3 +1,5 @@
+import type { FaqItem } from "@/components/dom/FaqAccordion";
+
 export type SolutionStatus = "draft" | "live";
 
 export interface SolutionProblem {
@@ -21,10 +23,7 @@ export interface SolutionStep {
   description: string;
 }
 
-export interface SolutionFAQ {
-  question: string;
-  answer: string;
-}
+export type SolutionFAQ = FaqItem;
 
 export interface SolutionLink {
   label: string;
@@ -62,124 +61,166 @@ export const solutionsData: SolutionPageConfig[] = [
     path: "/aviation-exam-portal-software",
     status: "draft",
     badge: "Aviation Assessment Engine",
-    title: "Aviation Exam Portal Software",
-    metaTitle: "Aviation Exam Portal Software | Pilot Mock Test Systems | ZYXEN",
-    metaDescription: "Custom pilot mock exam portal software configured for DGCA, FAA, and EASA syllabus patterns. Timed simulations, negative marking, and performance analytics.",
-    heroHeadline: "Aviation Exam Portal Software Configured for Flight Academies",
-    heroSub: "Purpose-built pilot mock examination systems designed to model DGCA, FAA, and EASA question formats, timer rules, passing criteria, and detailed subject analytics.", // VERIFY: Multi-authority rule modeling
+    title: "Online Exam Portal for Aviation Academies",
+    metaTitle: "Online Exam Portal for Aviation Academies | ZYXEN",
+    metaDescription:
+      "Custom online exam portal for aviation academies: DGCA mock test software, FAA and EASA exam practice, timed simulation, and instant diagnostics.",
+    heroHeadline: "Online Exam Portal for Aviation Academies & Pilot Ground Schools",
+    heroSub:
+      "Custom DGCA mock test software alongside FAA and EASA exam practice engines, configured around authority question formats, timers, passing marks, and subject analytics.", // VERIFY: Multi-authority rule modeling
     overview: [
-      "Aviation ground schools encounter severe friction when preparing student pilots for theoretical licence examinations. Generic testing tools fail to simulate the rigorous examination environments enforced by civil aviation regulators, lacking authority-specific subject tagging, flexible negative marking, and the authentic countdown pressure found in official testing centres.",
-      "ZYXEN engineers tailored aviation exam portals for flight training organisations, ground schools, and type-rating centres. Our software gives chief flight instructors architectural control over question banks, examination modes, countdown timers, and performance analytics. Whether training commercial pilots under DGCA (India), FAA (USA), or EASA (Europe) syllabus rules, our engine can be configured to adapt to your authority criteria without awkward workarounds.", // VERIFY: Multi-authority syllabus configurability
-      "Mock tests mirror examination conditions with realistic navigation palettes, flag-for-review tags, and scoring summaries. Instructors gain granular visibility into cohort diagnostics, highlighting struggling cadets and weak syllabus domains prior to official licence sittings." // VERIFY: Cohort diagnostics and navigation palettes
+      "An effective online exam portal for aviation academies helps pilot candidates master complex ground subjects under realistic countdown pressure before official sittings. Generic testing tools rarely model the strict rules enforced by civil aviation authorities, missing authority-specific subject tagging, flexible negative marking, and clear chart zoom controls.",
+      "ZYXEN engineers tailored DGCA mock test software and multi-authority practice engines for flight training organisations, ground schools, and type-rating centres. Chief flight instructors gain direct administrative control over question pools, examination modes, timers, and cohort scorecards. Whether preparing cadets under DGCA (India) or delivering structured FAA and EASA exam practice, our system models your academy syllabus rules cleanly.", // VERIFY: Multi-authority syllabus configurability
+      "Mock tests replicate official assessment flow with clear question navigation palettes, flag-for-review markers, and immediate subject-wise diagnostics so instructors identify struggling students early." // VERIFY: Cohort diagnostics and navigation palettes
     ],
-    problemSummary: "Why generic testing tools fail aviation ground schools and commercial pilot training organisations.",
+    problemSummary: "Why generic quiz builders fail pilot training academies and ground schools.",
     problems: [
       {
-        title: "Rigid Examination Parameters",
-        description: "Standard testing software assumes uniform marking rules across all tests. In aviation, exam formats vary: DGCA examinations enforce specific negative marking penalties or zero negative marking across distinct license papers, whereas FAA knowledge exams operate under percentage thresholds without negative penalties. Generic platforms often cannot toggle these rule sets between simultaneous batches." // VERIFY: Testing parameter variation
+        title: "Rigid Marking & Scoring Rules",
+        description:
+          "Standard quiz apps apply one fixed marking formula across every paper. Aviation licences differ widely: DGCA exams apply distinct negative penalties or zero penalty depending on paper type, whereas FAA and EASA papers use structured percentage cutoffs. Generic tools struggle to switch rule sets between batches." // VERIFY: Testing parameter variation
       },
       {
-        title: "Unstructured Question Bank Ingestion",
-        description: "Ground schools maintain proprietary question pools containing thousands of navigation, meteorology, air law, and aircraft technical questions. Uploading these via rigid CSV templates into generic software frequently corrupts diagram attachments, mathematical equations, and chart references vital for pilot evaluation."
+        title: "Fragile Question & Diagram Uploads",
+        description:
+          "Ground schools maintain thousands of navigation, meteorology, air regulations, and aircraft systems questions. Importing pools into generic platforms frequently strips away high-resolution en-route charts, weather plots, and mathematical formulas essential for cadet preparation."
       },
       {
-        title: "Lack of Deep Subject Analytics",
-        description: "Standard scoring engines produce a simple pass-or-fail percentage. Flight instructors require categorical drill-downs indicating whether a cadet pilot encountered difficulties in radio navigation principles, altimetry calculations, or air regulations interpretation."
+        title: "Surface-Level Score Summaries",
+        description:
+          "Basic test engines output a single pass or fail score. Flight instructors need granular breakdowns showing whether a cadet lost marks in radio navigation principles, altimetry math, or flight planning procedures."
       },
       {
-        title: "Vulnerability to Session Drops",
-        description: "Generic web forms frequently lose in-progress test data during network drops. Cadets studying from diverse locations lose completed answers, and academies lack session monitoring, tab-switch detection, and randomized question distribution." // VERIFY: Session monitoring and randomization
+        title: "Lost Progress During Network Drops",
+        description:
+          "Simple online forms lose active answers when a cadet's connection flickers mid-test, forcing students to restart timed practice sittings from zero." // VERIFY: Session monitoring and randomization
       }
     ],
-    solutionSummary: "How ZYXEN engineers reliable, authority-aligned aviation mock test platforms.",
+    solutionSummary: "How our online exam portal supports realistic DGCA, FAA, and EASA exam practice.",
     solutions: [
       {
-        title: "Authority-Pattern Engine Architecture",
-        description: "We configure the underlying scoring algorithms to match DGCA, FAA, and EASA examination logic. Instructors can select the authority pattern per examination, applying the designated question count, total duration, negative deduction formula, and passing mark percentage." // VERIFY: Dynamic authority profile selection
+        title: "Configurable Authority Profiles",
+        description:
+          "Administrators select the regulatory exam pattern per paper—setting exact question counts, countdown duration, optional negative marking penalties, and passing percentage thresholds." // VERIFY: Dynamic authority profile selection
       },
       {
-        title: "High-Res Diagram & Chart Question Bank",
-        description: "Our system is designed to support multimedia question authoring. High-resolution en-route navigational charts, weather tephigrams, performance graphs, and system schematics can be presented with responsive zoom capabilities on both desktop workstations and tablets." // VERIFY: Multimedia chart zooming and question authoring
+        title: "High-Clarity Chart & Diagram Viewer",
+        description:
+          "Instructors attach crisp navigational charts, weather tephigrams, performance curves, and schematic diagrams with smooth pinch and zoom controls across desktop and tablet displays." // VERIFY: Multimedia chart zooming and question authoring
       },
       {
-        title: "Granular Topic & Sub-Topic Diagnostics",
-        description: "Cadet scorecards can automatically decompose results into subject sub-disciplines. Instructors and students review accuracy percentages in specific domains like Radio Aids, Altimetry, Flight Planning, and Aerodynamics." // VERIFY: Sub-discipline scorecard decomposition
+        title: "Topic & Sub-Topic Diagnostics",
+        description:
+          "Cadet scorecards decompose test attempts by subject and chapter so students and faculty spot recurring weak domains prior to official examinations." // VERIFY: Sub-discipline scorecard decomposition
       },
       {
-        title: "Fault-Tolerant Session Persistence",
-        description: "Student answers are synchronized to the database using optimistic client updates and offline caching patterns. Even if a cadet experiences a temporary Wi-Fi interruption, session state and timer progression are designed to stay preserved." // VERIFY: Offline caching and session persistence
+        title: "Resilient Session Auto-Saving",
+        description:
+          "Selected options and elapsed countdown states sync continuously during each sitting so brief local Wi-Fi interruptions do not erase answered questions." // VERIFY: Offline caching and session persistence
       }
     ],
     inclusions: [
       {
-        title: "Role-Based Administrative Portal",
-        description: "Management panel for head ground instructors, question authors, and administrative coordinators to schedule tests, assign batches, and inspect global performance." // VERIFY: Role-based exam admin portal
+        title: "Instructor & Admin Workspace",
+        description:
+          "Control panel for chief instructors and coordinators to schedule mock sittings, assign batches, and inspect performance trends." // VERIFY: Role-based exam admin portal
       },
       {
-        title: "Cadet Practice & Mock Examination Workspace",
-        description: "Distraction-free examination interface equipped with dynamic question palettes, flag-for-review tags, countdown timers, and instant answer reviews." // VERIFY: Exam interface tools
+        title: "Distraction-Free Cadet Exam Screen",
+        description:
+          "Clean assessment interface with numbered question palettes, review flags, countdown timers, and configurable post-test explanations." // VERIFY: Exam interface tools
       },
       {
-        title: "Bulk Question Importer & Formatter",
-        description: "Ingestion utility capable of importing structured question pools, answer keys, explanations, and diagrams from Excel, CSV, or database formats." // VERIFY: Bulk question ingestion
+        title: "Structured Question Bank Importer",
+        description:
+          "Import utility accepting organized spreadsheets of questions, answer keys, rationale notes, and reference diagram assets." // VERIFY: Bulk question ingestion
       },
       {
-        title: "Performance Diagnostic Engine",
-        description: "Cohort-wide and individual student analytics dashboards providing trend analyses, average time per question, and topic-level mastery scoring." // VERIFY: Cohort analytics views
+        title: "Cohort Analytics & Readiness Views",
+        description:
+          "Summary views highlighting batch pass percentages, average response pace, and challenging syllabus topics." // VERIFY: Cohort analytics views
       },
       {
-        title: "Automated Certificate & Score Generation",
-        description: "Printable and exportable PDF diagnostic scorecards detailing exam breakdowns, time logs, and readiness indicators." // VERIFY: PDF scorecard generation
+        title: "Downloadable PDF Scorecards",
+        description:
+          "Formatted exam summary sheets showing subject breakdowns, time tracking, and review history for faculty files." // VERIFY: PDF scorecard generation
       }
     ],
-    processSummary: "Our structured engineering process from syllabus mapping to academy deployment.",
+    processSummary: "Our step-by-step rollout from syllabus rules to live mock assessments.",
     process: [
       {
         step: "01",
         title: "Syllabus & Marking Rule Mapping",
-        description: "We consult directly with your ground school team to document your exact licence categories (such as CPL, ATPL, or PPL), question categorisation, timing constraints, and negative marking formulas."
+        description:
+          "We document your ground courses, licence categories (such as CPL, ATPL, or PPL), subject splits, timing rules, and negative marking formulas."
       },
       {
         step: "02",
-        title: "Database Schema & Question Pipeline Design",
-        description: "We architect relational data structures designed for fast question retrieval, randomized option shuffling, and organized image and chart storage." // VERIFY: Question schema and shuffling
+        title: "Question Bank Structure & Organization",
+        description:
+          "We organize clean data structures for rapid question retrieval, randomized option ordering, and neat diagram attachment." // VERIFY: Question schema and shuffling
       },
       {
         step: "03",
-        title: "Custom Exam Interface Development",
-        description: "Our frontend team builds the exam workstation following accessible layout standards, designed for smooth navigation between test questions." // VERIFY: Exam workstation layout
+        title: "Custom Assessment Workspace Design",
+        description:
+          "We craft the cadet test interface around clear readability, fast keyboard and touch navigation, and zero visual clutter." // VERIFY: Exam workstation layout
       },
       {
         step: "04",
-        title: "Pilot Ingestion & Staging Validation",
-        description: "We import a sample of your question bank, execute mock examination runs with your faculty, and verify that scoring calculations and time limits reflect configured rules." // VERIFY: Staging test runs
+        title: "Sample Bank Staging Validation",
+        description:
+          "We load sample tests with your ground instructors to verify scoring accuracy, timer limits, and explanation visibility." // VERIFY: Staging test runs
       },
       {
         step: "05",
-        title: "Production Deployment & Faculty Handover",
-        description: "We set up the platform on configured cloud infrastructure, train your administrators and instructors, and establish scheduled database backups."
+        title: "Academy Launch & Faculty Walkthrough",
+        description:
+          "We deploy your custom portal, connect institutional access, train staff on test publishing, and maintain regular data backups."
       }
     ],
     faqs: [
       {
         question: "Can the exam portal configure rules for DGCA, FAA, and EASA tests?",
-        answer: "Yes. The examination engine is architected with configurable authority profiles. Administrators can toggle negative marking rules (such as 0.25 or 0.33 deduction), total time limits, question quantities, and passing thresholds (such as 70% for DGCA or 75% for EASA) per exam." // VERIFY: Configurable passing thresholds
+        answer:
+          "Yes. Our DGCA mock test software and assessment profiles allow administrators to configure subject categories, question counts, timers, passing marks such as 70% or 75%, and optional negative marking rules per authority pattern. Explore how it fits alongside full academy operations on our aviation academy software overview.", // VERIFY: Configurable passing thresholds
+        links: [{ label: "aviation academy software overview", href: "/aviation-academy-software" }],
+      },
+      {
+        question: "How much does a custom aviation exam portal cost?",
+        answer:
+          "Cost depends on scope—such as supported licence tracks, bulk import tooling, analytics depth, and integration with your student ledger or admissions system. After a focused requirements call, we prepare an itemized written estimate in INR with clear milestones. Visit our contact page to request a tailored quote.",
+        links: [{ label: "contact page", href: "/contact" }],
       },
       {
         question: "How are question banks uploaded and organized into subject categories?",
-        answer: "Question banks are structured hierarchically by subject, chapter, and topic. Administrators can upload batches via structured CSV or Excel import utilities, or compose questions directly inside the portal editor with support for formatted text and chart images." // VERIFY: Hierarchical question bank organization
+        answer:
+          "Question pools are organized hierarchically by authority, subject, chapter, and topic. Instructors can import large batches cleanly using structured spreadsheets or create and edit individual questions, explanations, and reference diagrams directly inside the administration workspace. Check related academic tools on our institute ERP page.", // VERIFY: Hierarchical question bank organization
+        links: [{ label: "institute ERP page", href: "/erp-for-educational-institutes" }],
       },
       {
         question: "Does the system support negative marking and custom passing percentages?",
-        answer: "Yes. Negative marking formulas can be enabled, adjusted, or disabled for each test paper, alongside custom passing percentages that reflect specified regulatory criteria." // VERIFY: Per-paper negative marking toggling
+        answer:
+          "Yes. Negative deduction formulas—such as quarter-mark or third-mark penalties—can be enabled, modified, or turned off completely for each examination template alongside custom passing thresholds reflecting each paper's regulatory standard. See our complete assessment and web capabilities on the services page.", // VERIFY: Per-paper negative marking toggling
+        links: [{ label: "services page", href: "/services" }],
       },
       {
         question: "Can students review their mock test attempts and explanations?",
-        answer: "Instructors can configure whether cadets receive immediate post-exam feedback with step-by-step explanations, or whether review access is held until the entire batch has completed the assessment." // VERIFY: Configurable post-exam review access
+        answer:
+          "Instructors control feedback timing per exam—choosing immediate explanation reviews right after submission, score-only release until a batch window closes, or supervised classroom walkthroughs using exported PDF scorecards. You can compare this module with our wider work on the software projects page.", // VERIFY: Configurable post-exam review access
+        links: [{ label: "software projects page", href: "/projects" }],
       },
       {
-        question: "Can the exam portal operate on mobile devices and tablets?",
-        answer: "Yes. The entire platform is built with responsive web architecture, enabling cadets to practice mock tests on iPads, Android tablets, laptops, and desktop computers without losing formatting or speed." // VERIFY: Multi-device tablet support
+        question: "Can the exam portal operate smoothly on mobile devices and tablets?",
+        answer:
+          "Yes. Every assessment screen adapts cleanly to tablets, laptops, and desktop workstations with responsive zoomable diagrams, clear palette indicators, and accessible button controls so cadets practice mock tests comfortably anywhere without cramped layouts. Learn more about how we design usability across screens on our about page.", // VERIFY: Multi-device tablet support
+        links: [{ label: "about page", href: "/about" }],
+      },
+      {
+        question: "Can test access be linked to student fee clearance or enrolled batches?",
+        answer:
+          "Yes. When paired with our billing and admissions modules, cadet access to scheduled mock tests, syllabus banks, and timed practice sittings can align automatically with active batch enrolments and confirmed fee clearance status across cohorts. Explore our connected billing features on the fee management software page.",
+        links: [{ label: "fee management software page", href: "/fee-and-finance-software-for-academies" }],
       }
     ],
     relatedBlogSlugs: [
@@ -187,7 +228,7 @@ export const solutionsData: SolutionPageConfig[] = [
       "why-performance-first-web-architecture-matters-in-2025"
     ],
     internalLinks: [
-      { label: "Aviation Academy Systems", href: "/aviation-academy-software" },
+      { label: "Aviation Academy Software India", href: "/aviation-academy-software" },
       { label: "Fee & Finance Software", href: "/fee-and-finance-software-for-academies" },
       { label: "Admission Management Software", href: "/admission-management-software" },
       { label: "Institute ERP Platform", href: "/erp-for-educational-institutes" },
@@ -201,132 +242,174 @@ export const solutionsData: SolutionPageConfig[] = [
     path: "/fee-and-finance-software-for-academies",
     status: "draft",
     badge: "Academy Finance & Ledgers",
-    title: "Fee and Finance Software for Academies",
-    metaTitle: "Fee & Finance Software for Academies | Student Ledger Systems | ZYXEN",
-    metaDescription: "Custom student fee management and instalment ledger software for aviation ground schools, pilot academies, and training institutes. GST-formatted invoicing and balance tracking.", // VERIFY: Academy fee software
-    heroHeadline: "Specialised Fee & Finance Software for Aviation & Training Academies",
-    heroSub: "Designed to reduce spreadsheet discrepancies with dedicated student fee ledgers, multi-stage instalment schedules, GST-formatted invoicing layouts, and revenue tracking.", // VERIFY: Fee ledgers and invoicing layouts
+    title: "Fee Management Software for Aviation Academies",
+    metaTitle: "Fee Management Software for Aviation Academies | ZYXEN",
+    metaDescription:
+      "Custom fee management software for aviation academies: student billing software, multi-stage instalments, GST invoice layouts, and faculty payslip software.", // VERIFY: Academy fee software
+    heroHeadline: "Fee Management Software for Aviation Academies & Flight Institutes",
+    heroSub:
+      "Dedicated student billing software replacing error-prone spreadsheets with multi-stage instalment ledgers, GST-formatted invoice layouts, and integrated faculty payslip software.", // VERIFY: Fee ledgers and invoicing layouts
     overview: [
-      "Aviation academies, flight training organisations, and specialized technical institutes operate under complex commercial billing structures that traditional accounting software can struggle to manage. Pilot training courses frequently span twelve to twenty-four months and entail multi-phase payment schedules: initial ground school tuition, simulator training packages, flying hour instalments, fuel adjustments, regulatory examination fees, and accommodation levies. Managing these intertwined financial streams using generic spreadsheets can lead to uncollected balances, invoicing discrepancies, delayed student payment receipts, and reconciliation bottlenecks.",
-      "ZYXEN develops tailored academy fee and finance systems engineered specifically around the operational realities of training institutes. Our platforms create a centralized financial ledger for every registered student. When a cadet enrolls, administrators establish tailored instalment structures matching their course timeline. As payments are recorded via bank transfer, cheque, or payment gateway integration, the platform automatically recalculates remaining balances, issues GST-formatted invoices, records payment confirmations, and updates student ledger accounts.", // VERIFY: Accounting workflow automation
-      "By replacing fragmented spreadsheet records with a relational finance system, academy directors and finance officers gain visibility into fee collections, projected cash inflows, and overdue instalments across active batches. The system implements role-based financial permissions, restricting ledger edits to designated staff while supplying accountants with exportable reports for tax and audit preparation." // VERIFY: Role-based financial permissions
+      "Reliable fee management software for aviation academies eliminates the billing headaches that arise from multi-phase pilot training schedules. Unlike uniform monthly tuition, flight schools bill across ground school classes, simulator blocks, flying hour top-ups, and examination fees. Handling these staged payments in generic spreadsheets causes missed follow-ups, disputed balances, and slow reconciliation.",
+      "ZYXEN builds tailored student billing software and faculty payslip software shaped around training institute finance operations. Each student profile maintains a clear financial ledger showing total course agreement fees, scholarships or adjustments, paid instalments, GST-formatted invoice receipts, and upcoming due milestones.", // VERIFY: Accounting workflow automation
+      "Academy directors and accounts officers share transparent visibility into batch recoveries, pending dues, scholarship concessions, fee receipts, and staff payroll summaries with strict role-restricted edit permissions and downloadable accounting reports." // VERIFY: Role-based financial permissions
     ],
-    problemSummary: "Why manual spreadsheets and generic billing tools fail modern training academies.",
+    problemSummary: "Why manual spreadsheets and generic accounting tools fail training academies.",
     problems: [
       {
-        title: "Multi-Phase Instalment Tracking",
-        description: "Cadet pilot courses rarely follow simple monthly subscriptions. Flying hours and simulator phases are paid in phased milestones, leading to lost revenue when spreadsheet rows fail to record milestone completion." // VERIFY: Phased milestone billing
+        title: "Complex Phased Instalment Schedules",
+        description:
+          "Cadet training fees span multiple stages—ground modules, simulator sessions, and flying milestones—making rigid fixed-date billing templates ineffective." // VERIFY: Phased milestone billing
       },
       {
-        title: "GST Invoicing Workflow Friction",
-        description: "Training institutes in India need invoices that present standard tax fields, including SAC codes, serial numbering, and state tax breakdowns (CGST/SGST/IGST). Manual invoice preparation frequently introduces typographical and calculation errors." // VERIFY: GST code automation
+        title: "Manual GST Invoice Formatting",
+        description:
+          "Preparing numbered invoices with SAC codes and CGST, SGST, or IGST breakdowns manually introduces calculation mistakes and slows student receipt delivery." // VERIFY: GST code automation
       },
       {
-        title: "Lack of Student Financial Visibility",
-        description: "When students or their sponsors inquire about outstanding balances, administrative staff often spend considerable time searching through email threads, bank statements, and multiple Excel sheets to reconstruct payment histories."
+        title: "Fragmented Fee & Payslip Tracking",
+        description:
+          "Accounts teams waste hours cross-checking bank transfers, WhatsApp payment screenshots, instructor ground-hour payouts, and scattered files just to answer one balance question."
       },
       {
-        title: "Audit Record Vulnerabilities",
-        description: "Spreadsheets lack formal change logs. Figures can be accidentally overwritten or deleted without accountability, creating friction during periodic financial reviews."
+        title: "Missing Change History on Financial Edits",
+        description:
+          "Standard spreadsheets allow numbers or discount notes to be overwritten silently without recording who modified a ledger entry or when."
       }
     ],
-    solutionSummary: "How ZYXEN organizes student instalment ledgers and GST invoice layouts.",
+    solutionSummary: "How ZYXEN streamlines student fee ledgers, invoicing, and faculty payslips.",
     solutions: [
       {
-        title: "Individual Student Balance Ledgers",
-        description: "A structured financial ledger for every cadet detailing initial agreed course fees, discounts, recorded instalments, pending balances, and downloadable tax invoices." // VERIFY: Cadet financial ledgers
+        title: "Structured Cadet Financial Ledgers",
+        description:
+          "One chronological account view per student displaying agreed course fees, instalments paid, pending dues, payment modes, and printable invoices." // VERIFY: Cadet financial ledgers
       },
       {
-        title: "GST-Formatted Invoice & Receipt Generation",
-        description: "Instantly create professional, numbered invoice layouts and digital payment receipts with automatic CGST, SGST, and IGST breakdowns, ready for download or email dispatch." // VERIFY: GST-formatted invoice generation
+        title: "GST-Formatted Invoice & Receipt Layouts",
+        description:
+          "Generate branded, serially numbered PDF invoices and receipts presenting CGST, SGST, or IGST tax splits ready for student and sponsor download." // VERIFY: GST-formatted invoice generation
       },
       {
-        title: "Milestone-Based Payment Schedules",
-        description: "Configure customized milestone triggers (such as ground school completion, first solo flight, or instrument rating phase) that help accounts teams notify students of upcoming due dates." // VERIFY: Milestone payment triggers
+        title: "Faculty & Instructor Payslip Software",
+        description:
+          "Track instructor ground-lecture allocations, monthly retainers, deductions, and generate consistent staff payslips within the same finance hub." // VERIFY: Faculty payslip calculation and generation
       },
       {
-        title: "Role-Based Financial Access Controls",
-        description: "Finance managers, cashiers, and academy directors operate with differentiated access levels. Payment entries, discount approvals, and ledger edits are recorded in administrative audit logs." // VERIFY: Administrative audit logs
+        title: "Audit-Logged Role Permissions",
+        description:
+          "Separate access roles for cashiers, finance managers, and directors record discounts, approvals, and ledger updates cleanly with user timestamps." // VERIFY: Administrative audit logs
       }
     ],
     inclusions: [
       {
-        title: "Student Ledger & Account Profile",
-        description: "Unified financial dashboard displaying cumulative course fees, total collected funds, current receivables, and chronological transaction logs." // VERIFY: Student ledger dashboard
+        title: "Student Billing & Balance Dashboard",
+        description:
+          "Clear receivables console displaying collected fees, upcoming milestones, and overdue summaries per batch." // VERIFY: Student ledger dashboard
       },
       {
-        title: "GST Invoice & Receipt Layout Generator",
-        description: "Custom-branded PDF generation tool producing invoice layouts, debit notes, and payment receipts matching your academy identity." // VERIFY: PDF invoice generation
+        title: "Branded PDF Invoice & Payslip Engine",
+        description:
+          "Clean PDF layouts matching academy branding for fee receipts, tax invoices, credit notes, and monthly staff payslips." // VERIFY: PDF invoice generation
       },
       {
-        title: "Instalment Scheduling Engine",
-        description: "Flexible milestone scheduler supporting fixed date, stage-based, or flying-hour linked payment instalments." // VERIFY: Instalment scheduler
+        title: "Stage-Linked Instalment Scheduler",
+        description:
+          "Flexible due-date scheduling tied to calendar milestones, ground completion, or practical flight phases." // VERIFY: Instalment scheduler
       },
       {
-        title: "Accounts Receivable & Overdue Reports",
-        description: "Management dashboard filtering overdue payments, upcoming due dates, and batch-wise recovery percentages." // VERIFY: Overdue payment dashboard
+        title: "Overdue Recovery & Follow-Up Views",
+        description:
+          "Filterable receivable lists helping accounts staff prioritize 30, 60, and 90-day pending balances promptly." // VERIFY: Overdue payment dashboard
       },
       {
-        title: "Accounting Export Integrations",
-        description: "Export utility formatting journal entries for standard import into Tally, Zoho Books, or custom accounting systems." // VERIFY: Accounting data exports
+        title: "Tally & Spreadsheet Export Formatting",
+        description:
+          "Clean spreadsheet and CSV exports structured for smooth import into Tally, Zoho Books, or audit files." // VERIFY: Accounting data exports
       }
     ],
-    processSummary: "From fee structure analysis to complete institutional finance migration.",
+    processSummary: "From mapping academy fee schedules to live accounts rollout.",
     process: [
       {
         step: "01",
-        title: "Fee Structure & Milestone Analysis",
-        description: "We review your academy's prospectus, course pricing tiers, payment milestones, and billing categories to map your custom fee logic."
+        title: "Fee & Payroll Structure Discovery",
+        description:
+          "We review your course fee brochures, instalment tiers, refund rules, GST categories, and faculty compensation sheets."
       },
       {
         step: "02",
-        title: "Database Ledger & Invoicing Setup",
-        description: "We configure PostgreSQL relational models to manage student ledgers, invoice numbering sequences, and tax computation formulas." // VERIFY: PostgreSQL ledger setup
+        title: "Ledger & Invoice Rule Configuration",
+        description:
+          "We design clean ledger relationships handling invoice numbering sequences, instalment milestones, tax splits, and payslip templates." // VERIFY: Structured ledger configuration
       },
       {
         step: "03",
-        title: "Historical Data Ingestion",
-        description: "Our engineers import historical student fee records and balance sheets from spreadsheets, checking opening balances against bank records." // VERIFY: Fee data migration
+        title: "Opening Balance Data Migration",
+        description:
+          "Our engineers help import existing active student rosters and opening balance figures carefully, cross-checking totals with accounts staff." // VERIFY: Fee data migration
       },
       {
         step: "04",
-        title: "Staff Workflow Simulation & Testing",
-        description: "We run test cycles with your accounts team, generating sample invoices, reviewing tax field calculations, and testing receipt workflows."
+        title: "Parallel Invoice & Receipt Testing",
+        description:
+          "Your finance team tests sample transactions, invoice downloads, and overdue filters against real ledger scenarios before live switch-over."
       },
       {
         step: "05",
-        title: "Live Deployment & Staff Onboarding",
-        description: "We transition the platform to live operations, establish daily automated cloud backups, and provide full documentation for finance staff."
+        title: "Accounts Handover & Ongoing Support",
+        description:
+          "We launch the billing portal, conduct staff training sessions, and remain available for tax layout updates and module extensions."
       }
     ],
     faqs: [
       {
         question: "How does the system handle multi-stage flight and ground school fees?",
-        answer: "The platform allows administrators to define custom payment structures for each student. Course fees can be partitioned into distinct phases (ground school, simulator hours, flight training) with custom due dates and milestone conditions." // VERIFY: Multi-stage fee partitioning
+        answer:
+          "Administrators can define tailored instalment plans for each cadet—splitting ground classes, simulator modules, and flying hour blocks with custom dates and stage conditions. When fees are logged, remaining dues recalculate instantly. See how billing connects with testing on our aviation academy software page.", // VERIFY: Multi-stage fee partitioning
+        links: [{ label: "aviation academy software page", href: "/aviation-academy-software" }],
+      },
+      {
+        question: "How much does custom fee management software cost for an academy?",
+        answer:
+          "Pricing varies with scope—such as payment gateway connections, GST invoice templates, faculty payslip complexity, and spreadsheet balance migration volume. After reviewing your fee prospectus in a short call, we send an itemized written estimate in INR. Visit our contact page to request a detailed software quote.",
+        links: [{ label: "contact page", href: "/contact" }],
       },
       {
         question: "Are generated invoices and receipts compliant with GST requirements in India?",
-        answer: "The invoice layout is set up with standard fields used on GST invoices (such as SAC codes, serial numbering, and CGST/SGST/IGST breakdowns). Specific tax categorization, rates, and compliance should be reviewed and confirmed with the academy's accountant." // VERIFY: GST invoice layout fields
+        answer:
+          "The invoice layout includes standard GST fields such as SAC codes, sequential serial numbering, academy tax IDs, and CGST, SGST, or IGST breakdowns. Specific tax categories and compliance treatments should always be reviewed and confirmed by your chartered accountant. Review broader academy operations on our institute ERP page.", // VERIFY: GST invoice layout fields
+        links: [{ label: "institute ERP page", href: "/erp-for-educational-institutes" }],
+      },
+      {
+        question: "Does the finance system also generate faculty and instructor payslips?",
+        answer:
+          "Yes. Our module includes faculty payslip software covering base retainers, per-lecture or per-hour allowances, deductions, and downloadable PDF payslips per month so accounts teams handle both student billing and instructor payouts centrally. Check all custom offerings on our services page.", // VERIFY: Faculty payslip feature coverage
+        links: [{ label: "services page", href: "/services" }],
       },
       {
         question: "Can administrative staff track outstanding balances per student or batch?",
-        answer: "Yes. The accounts dashboard offers filtering to view outstanding balances by individual cadet, batch year, course type, or overdue timeline (such as 30, 60, or 90 days)." // VERIFY: Balance filtering by cadet and batch
+        answer:
+          "Yes. Finance managers can filter pending dues by individual student, admission batch, course track, or aging window such as 30, 60, and 90 days overdue, making payment follow-ups structured rather than manual guesswork. View related intake workflows on our admission management software page.", // VERIFY: Balance filtering by cadet and batch
+        links: [{ label: "admission management software page", href: "/admission-management-software" }],
       },
       {
         question: "Does the software integrate with online payment gateways?",
-        answer: "We can integrate payment gateways (such as Razorpay or Cashfree) so cadets or sponsors can settle instalments through payment links with automated ledger updates." // VERIFY: Gateway integrations
+        answer:
+          "Yes. We can connect standard Indian payment gateways such as Razorpay or Cashfree so cadets or sponsors pay instalments directly via payment links with clean ledger reconciliation. See live examples of our custom operational platforms on our software projects page.", // VERIFY: Gateway integrations
+        links: [{ label: "software projects page", href: "/projects" }],
       },
       {
         question: "Can financial reports be exported to Excel or accounting software?",
-        answer: "Yes. Financial transactions, tax summaries, and ledger entries can be exported into standard Excel or CSV formats configured for direct import into Tally or Zoho Books." // VERIFY: Excel/CSV ledger exports
+        answer:
+          "Yes. Receipt registers, monthly GST tax summaries, overdue balances, and student ledger extracts export cleanly into structured spreadsheet and CSV formats arranged for Tally, Zoho Books, or annual statutory audits without manually retyping accounting figures. Learn how we protect data ownership on our about page.", // VERIFY: Excel/CSV ledger exports
+        links: [{ label: "about page", href: "/about" }],
       }
     ],
     relatedBlogSlugs: [
       "designing-scalable-systems-for-modern-startups",
-      "website-development-cost-in-india-2026-guide"
+      "website-development-cost-india-2026"
     ],
     internalLinks: [
-      { label: "Aviation Academy Systems", href: "/aviation-academy-software" },
+      { label: "Aviation Academy Software India", href: "/aviation-academy-software" },
       { label: "Aviation Exam Portal", href: "/aviation-exam-portal-software" },
       { label: "Admission Management Software", href: "/admission-management-software" },
       { label: "Institute ERP Platform", href: "/erp-for-educational-institutes" },
@@ -340,132 +423,174 @@ export const solutionsData: SolutionPageConfig[] = [
     path: "/admission-management-software",
     status: "draft",
     badge: "Admissions & Enrollment CRM",
-    title: "Admission Management Software",
-    metaTitle: "Admission Management Software for Training Institutes | ZYXEN",
-    metaDescription: "Streamline student applications, document verification, and enrollment pipelines with custom admission management software built by ZYXEN.", // VERIFY: Admissions software
-    heroHeadline: "Admission Management Software Built for High-Value Training Institutes",
-    heroSub: "Manage prospective inquiries and enrolled students through structured applicant pipelines, digital document verification workflows, and admission tracking.", // VERIFY: Admissions pipelines
+    title: "Admission Management Software for Institutes",
+    metaTitle: "Admission Management Software for Institutes | ZYXEN",
+    metaDescription:
+      "Custom admission management software for institutes: student enquiry management, applicant tracking portal, document checks, and enrolment conversion.", // VERIFY: Admissions software
+    heroHeadline: "Admission Management Software for Institutes & Training Academies",
+    heroSub:
+      "Focused student enquiry management, digital document verification workflows, counselor tracking boards, and seamless enrolment handover built around your intake steps.", // VERIFY: Admissions pipelines
     overview: [
-      "Attracting and enrolling high-caliber students into specialized training academies, aviation ground schools, and professional institutes requires a refined admissions journey. Unlike mass-market university admissions, specialized academies evaluate candidates through multi-phase criteria: academic prerequisites, Class 2 or Class 1 medical fitness certificates, background security verifications, entrance aptitude tests, and personal counselling interviews. When admissions teams attempt to juggle candidate inquiries across chat messages, unorganized email inboxes, and paper folders, high-intent prospective students frequently experience delays or slip through the cracks.",
-      "ZYXEN engineers custom admission management platforms that provide admissions directors and counselors with clear operational command over the enrollment lifecycle. From the moment an applicant submits an initial inquiry form on your website, a digital candidate profile is automatically established. Prospective students can log into a branded applicant portal to complete personal details, upload identity and medical documents, schedule campus visits or interview slots, and track their application review status.", // VERIFY: Branded applicant portal and inquiry intake
-      "For your admissions team, our platform functions as a focused admissions CRM. Counselors can record conversation notes, set automated follow-up reminders, verify uploaded credentials, and issue provisional admission offers with one click. By removing administrative friction and standardizing the enrollment pipeline, academies improve inquiry conversion rates while maintaining organized applicant records." // VERIFY: Admissions CRM and offer letters
+      "Modern admission management software for institutes turns scattered prospective inquiries into an organized, trackable admissions funnel. Training academies, flight schools, and technical institutes evaluate candidates through multiple stages: eligibility checks, medical clearances, entrance assessments, and counselling interviews. Managing inquiries across paper registers, WhatsApp threads, and disconnected spreadsheets causes costly follow-up delays.",
+      "ZYXEN builds tailored student enquiry management platforms and branded applicant portals suited to specialized academies. From the moment an inquiry arrives from your website, counselors have a complete candidate profile while applicants upload required transcripts and medical records online.", // VERIFY: Branded applicant portal and inquiry intake
+      "Counselors log conversation notes, schedule interview slots, approve verified documents, and issue clean PDF admission offers—transferring enrolled candidates straight into your student ledger without duplicate entry." // VERIFY: Admissions CRM and offer letters
     ],
-    problemSummary: "Common enrollment breakdowns that cost professional academies qualified students.",
+    problemSummary: "Common admissions bottlenecks that cause qualified applicants to drop off.",
     problems: [
       {
-        title: "Lost Inquiries Across Disjointed Channels",
-        description: "Prospects inquiring via website forms, social ads, and phone calls are scattered across disparate spreadsheets. Admissions counselors lack a single source of truth, resulting in delayed responses and missed opportunities."
+        title: "Scattered Student Enquiries",
+        description:
+          "Website leads, phone enquiries, and walk-in sheets end up in separate files, leaving admissions counselors without a clear follow-up queue."
       },
       {
-        title: "Chaotic Document Collection & Verification",
-        description: "Collecting medical certificates, educational transcripts, and identification proofs via email attachments leads to missing files, verification delays, and disorganized file handling."
+        title: "Disorganized Document Collection",
+        description:
+          "Collecting medical certificates, transcripts, and passport scans via email chains wastes administrative time and causes missing paperwork."
       },
       {
-        title: "Zero Transparency for Anxious Applicants",
-        description: "Prospective students and their parents are left waiting in the dark regarding their application status, resulting in repetitive phone calls to administrative desks."
+        title: "Unclear Application Status for Families",
+        description:
+          "Prospective cadets and parents repeatedly call front desks because they have no portal showing which verification steps remain pending."
       },
       {
-        title: "Manual Offer Letter & Agreement Drafting",
-        description: "Drafting admission letters, fee commitment sheets, and enrollment agreements manually in word processors wastes valuable counselor hours and invites typographical mistakes."
+        title: "Manual Admission Letter Preparation",
+        description:
+          "Typing individual offer letters and enrolment agreements manually slows final sign-off and introduces avoidable formatting errors."
       }
     ],
-    solutionSummary: "How ZYXEN streamlines applicant intake, verification, and conversion.",
+    solutionSummary: "How ZYXEN streamlines student enquiry management and enrolment conversion.",
     solutions: [
       {
-        title: "Centralized Applicant Pipeline",
-        description: "A visual admissions workflow categorizing prospective students into clear stages: New Lead, Document Review, Aptitude Assessment, Interview Scheduled, Offer Extended, and Enrolled." // VERIFY: Visual applicant pipeline stages
+        title: "Stage-by-Stage Admissions Funnel",
+        description:
+          "Visual pipeline organizing candidates clearly across New Enquiry, Document Review, Assessment, Interview Scheduled, Offer Issued, and Enrolled." // VERIFY: Visual applicant pipeline stages
       },
       {
-        title: "Digital Document Upload & Verification Vault",
-        description: "Dedicated applicant file repository where prospective cadets upload medical certificates, school marks, and passport copies with one-click verification and rejection workflows." // VERIFY: Document upload repository
+        title: "Verified Document Upload Checklist",
+        description:
+          "Structured upload portal where candidates submit medical clearances, academic marks, and IDs with instant Approve or Resubmit status flags." // VERIFY: Document upload repository
       },
       {
-        title: "Applicant Tracking Portal",
-        description: "Branded mobile-friendly portal allowing applicants to track their verification checklist, review interview schedules, and download provisional admission notices." // VERIFY: Applicant tracking portal
+        title: "Mobile-Friendly Applicant Status Portal",
+        description:
+          "Clean candidate dashboard displaying pending document items, interview dates, and downloadable provisional offer notices." // VERIFY: Applicant tracking portal
       },
       {
-        title: "Automated Offer Letter Generation",
-        description: "Instant PDF generation of formal admission offers, course terms, and enrolment agreements populated directly from verified candidate profile data." // VERIFY: PDF offer letter generation
+        title: "One-Click Offer Generation & Enrolment",
+        description:
+          "Generate branded PDF admission offers directly from verified applicant details and hand over enrolled profiles straight into your fee system." // VERIFY: PDF offer letter generation
       }
     ],
     inclusions: [
       {
-        title: "Admissions Counselor Dashboard",
-        description: "Dedicated workspace for counselors to log communications, assign lead priority tags, schedule follow-ups, and review applicant files." // VERIFY: Counselor dashboard
+        title: "Admissions Counselor Workspace",
+        description:
+          "Organized lead queue for logging notes, setting priority tags, and tracking scheduled candidate interviews." // VERIFY: Counselor dashboard
       },
       {
-        title: "Applicant Onboarding Portal",
-        description: "Web interface for candidates to submit personal information, upload required documents, and track application milestones." // VERIFY: Applicant portal
+        title: "Branded Candidate Intake Portal",
+        description:
+          "Responsive applicant portal for submitting profile fields, attaching required clearances, and monitoring review progress." // VERIFY: Applicant portal
       },
       {
-        title: "Document Verification Workflow",
-        description: "Administrative review tool with document previewing, status flags (Approved, Resubmit, Pending), and automated rejection notification emails." // VERIFY: Document review tools
+        title: "Document Review & Flagging Tools",
+        description:
+          "Side-by-side preview controls allowing staff to approve files or request clearer scans with a clear reason note." // VERIFY: Document review tools
       },
       {
-        title: "Automated Communication Engine",
-        description: "Integrated email notification setup sending welcome packets, interview reminders, and document completion alerts." // VERIFY: Notification triggers
+        title: "Automated Status Notification Emails",
+        description:
+          "Timely alert messages confirming submitted forms, interview times, and document approval updates." // VERIFY: Notification triggers
       },
       {
-        title: "Seamless Enrolment Handover",
-        description: "One-click conversion mechanism transferring enrolled cadet profiles directly into the academy fee ledger and student database upon admission." // VERIFY: Enrollment handover to fee ledger
+        title: "Direct Fee Ledger Handover",
+        description:
+          "Seamless conversion moving confirmed students directly into active batches and fee instalment ledgers." // VERIFY: Enrollment handover to fee ledger
       }
     ],
-    processSummary: "How we design and deploy your custom admission management system.",
+    processSummary: "How we tailor and launch your institute admissions pipeline.",
     process: [
       {
         step: "01",
-        title: "Admissions Lifecycle Discovery",
-        description: "We map your current inquiry sources, required candidate eligibility documents, interview milestones, and approval hierarchies."
+        title: "Intake Stage & Eligibility Review",
+        description:
+          "We document your enquiry channels, document checklist requirements, screening steps, and counselor approval responsibilities."
       },
       {
         step: "02",
-        title: "Pipeline & Data Architecture",
-        description: "We configure PostgreSQL databases and configured cloud storage buckets to store applicant files and communication records." // VERIFY: Storage bucket and relational DB setup
+        title: "Pipeline & Role Architecture",
+        description:
+          "We configure structured candidate profiles, role permissions, and secure file upload storage tailored to your workflow." // VERIFY: Storage and structured database setup
       },
       {
         step: "03",
-        title: "Portal & Workflow Development",
-        description: "We build the applicant intake portal and counselor dashboard with responsive interfaces matching your academy brand." // VERIFY: Portal development
+        title: "Portal & Counselor Screen Build",
+        description:
+          "We design fast, intuitive interfaces for both applicants on mobile phones and counselors managing daily follow-ups." // VERIFY: Portal development
       },
       {
         step: "04",
-        title: "Integration with Website & Forms",
-        description: "We connect the new admission pipeline directly to your public website inquiry forms to capture prospective student interest." // VERIFY: Web form integration
+        title: "Website Lead Form Connection",
+        description:
+          "We connect public website enquiry forms directly into the admissions board so incoming leads appear instantly." // VERIFY: Web form integration
       },
       {
         step: "05",
-        title: "Counselor Training & Launch",
-        description: "We conduct hands-on training sessions with your admissions personnel, ensuring effortless lead tracking from day one."
+        title: "Counselor Onboarding & Go-Live",
+        description:
+          "We walk your admissions staff through daily lead management, offer generation, and batch handover before launch."
       }
     ],
     faqs: [
       {
         question: "Can applicants upload documents like medical clearances and ID proofs?",
-        answer: "Yes. The applicant portal features a dedicated document checklist supporting PDF and image uploads with file size validation and administrator review tools." // VERIFY: Document upload checklist
+        answer:
+          "Yes. Prospective candidates use a structured document checklist inside the applicant portal to upload PDFs or scanned photos—such as Class 1 or Class 2 medical records, academic marks, and identification proofs—with clear file validation and review statuses. Explore related academic modules on our aviation academy software page.", // VERIFY: Document upload checklist
+        links: [{ label: "aviation academy software page", href: "/aviation-academy-software" }],
+      },
+      {
+        question: "How much does custom admission management software cost?",
+        answer:
+          "Project cost depends on scope—including custom pipeline stages, offer letter PDF automation, website inquiry integrations, and handover links to billing or ERP modules. After discussing your intake workflow, we provide a clear written estimate in INR before work starts. Visit our contact page to get an estimate.",
+        links: [{ label: "contact page", href: "/contact" }],
       },
       {
         question: "How does the software help counselors manage prospective student leads?",
-        answer: "Counselors have access to an intuitive dashboard showing newly received inquiries, overdue follow-up tasks, scheduled interviews, and candidate notes, designed to keep inquiries organized." // VERIFY: Counselor lead management
+        answer:
+          "Counselors log into one clean queue showing fresh inquiries, upcoming follow-up reminders, interview slots, and call notes so promising candidates never wait days for a response. Source tags also clarify which website pages drive real enrolments. See how this connects with our website development services.", // VERIFY: Counselor lead management
+        links: [{ label: "website development services", href: "/web-development-hyderabad" }],
       },
       {
-        question: "Can we customize the admission stages for our specific academy?",
-        answer: "Yes. The pipeline stages are fully configurable. Whether your process involves aptitude tests, medical vetting, or executive committee interviews, the workflow adapts to your requirements." // VERIFY: Configurable pipeline stages
+        question: "Can we customize the admission stages for our specific institute?",
+        answer:
+          "Yes. Every stage name, required document rule, and approval sequence is configured to reflect your academy's exact selection workflow—whether you run entrance mock tests, medical screening, or panel interviews. Compare how our platform supports multi-department teams on the institute ERP page.", // VERIFY: Configurable pipeline stages
+        links: [{ label: "institute ERP page", href: "/erp-for-educational-institutes" }],
       },
       {
-        question: "Is applicant data kept confidential and secure?",
-        answer: "Applicant data and uploaded documents are stored in cloud environments with role-restricted permissions, so access is limited to designated administrative staff." // VERIFY: Role-restricted applicant data storage
+        question: "Is applicant data kept confidential and restricted by staff role?",
+        answer:
+          "Yes. Uploaded personal identification records, medical certificates, and counselor notes stay behind authenticated, role-restricted access controls so sensitive candidate information is viewed strictly by authorized admissions coordinators and institutional leadership staff. You can review our straightforward approach to system security and boundaries on the about page.", // VERIFY: Role-restricted applicant data storage
+        links: [{ label: "about page", href: "/about" }],
       },
       {
         question: "Can the admission system link directly to our fee ledger upon enrollment?",
-        answer: "Yes. When an applicant is marked as enrolled, their complete profile can automatically synchronize with the student fee ledger system, establishing their opening balance and initial invoice." // VERIFY: Admission to fee ledger transition
+        answer:
+          "Yes. Once an applicant accepts an admission offer and is marked enrolled, their verified details move straight into the student billing ledger with zero duplicate typing, ready for batch assignment and initial instalment invoicing. Learn more about connected billing workflows on our fee management software page.", // VERIFY: Admission to fee ledger transition
+        links: [{ label: "fee management software page", href: "/fee-and-finance-software-for-academies" }],
+      },
+      {
+        question: "Can our admissions portal integrate with an online aptitude or entrance test?",
+        answer:
+          "Yes. Candidate profiles inside the admissions pipeline can connect smoothly with scheduled online entrance or aptitude assessments so completed test scores, completion timestamps, and subject breakdowns flow straight onto each applicant's review card before final interviews. Explore our testing capabilities on the online exam portal page.",
+        links: [{ label: "online exam portal page", href: "/aviation-exam-portal-software" }],
       }
     ],
     relatedBlogSlugs: [
-      "5-signs-your-business-website-is-losing-you-customers",
+      "signs-website-losing-customers",
       "designing-scalable-systems-for-modern-startups"
     ],
     internalLinks: [
-      { label: "Aviation Academy Systems", href: "/aviation-academy-software" },
+      { label: "Aviation Academy Software India", href: "/aviation-academy-software" },
       { label: "Fee & Finance Software", href: "/fee-and-finance-software-for-academies" },
       { label: "Aviation Exam Portal", href: "/aviation-exam-portal-software" },
       { label: "Institute ERP Platform", href: "/erp-for-educational-institutes" },
@@ -479,124 +604,169 @@ export const solutionsData: SolutionPageConfig[] = [
     path: "/erp-for-educational-institutes",
     status: "draft",
     badge: "Enterprise Institute ERP",
-    title: "ERP for Educational Institutes",
-    metaTitle: "ERP for Educational Institutes & Training Academies | ZYXEN",
-    metaDescription: "Unified institute ERP software connecting student admissions, exam scheduling, attendance, fee ledgers, and faculty management in a modular system.", // VERIFY: Institute ERP
-    heroHeadline: "Unified ERP Software Built for Educational Institutes & Academies",
-    heroSub: "Consolidate admissions, fee management, student records, batch schedules, and faculty operations into a responsive, modular web platform.", // VERIFY: Academy ERP
+    title: "ERP for Educational Institutes India",
+    metaTitle: "ERP for Educational Institutes India | ZYXEN",
+    metaDescription:
+      "Modular ERP for educational institutes India: institute management software uniting admissions, fee ledgers, timetables, attendance, and faculty tools.", // VERIFY: Institute ERP
+    heroHeadline: "ERP for Educational Institutes India & Training Academies",
+    heroSub:
+      "Tailored institute management software uniting student admissions, fee ledgers, batch timetables, faculty rosters, and assessment logs in one fast workspace.", // VERIFY: Academy ERP
     overview: [
-      "Educational institutions and professional academies are frequently burdened by fragmented software systems. A typical academy might utilize one software tool for student attendance, another third-party app for mock test assessments, an external service for fee tracking, and spreadsheets for instructor timetables. This operational fragmentation creates administrative friction: staff spend time manually transferring records across disparate tools, student files become de-synchronized, and institutional leaders lack a consolidated overview of academy health.",
-      "ZYXEN develops modular, enterprise-grade Enterprise Resource Planning (ERP) systems tailored to the exact operating structure of your educational institute. Instead of forcing your faculty into bloated off-the-shelf software designed for generic schools, we build a streamlined platform focused strictly on your critical workflows. Our system integrates student lifecycle management from initial admission onwards, batch scheduling, classroom attendance, faculty assignments, mock exam integrations, and financial ledgers into one cohesive database.", // VERIFY: Tailored educational ERP modules
-      "Engineered on modern Next.js and relational cloud architecture, our ERP platforms are designed to deliver responsive page loads across desktop and mobile devices. Role-based permissions ensure that institute directors, department heads, instructors, administrative clerks, and students access only the tools and data relevant to their responsibilities." // VERIFY: Role-based ERP permissions
+      "Adopting a purpose-built ERP for educational institutes India wide removes the daily friction of juggling disconnected apps. Many training academies rely on one tool for attendance, spreadsheets for schedules, separate forms for student admissions, and isolated documents for fee tracking—creating duplicate work and conflicting figures.",
+      "ZYXEN builds modular institute management software tailored around your real academic calendar and administrative roles. Rather than forcing faculty into cluttered commercial school packages packed with irrelevant modules, we connect admissions pipelines, student profiles, class timetables, fee ledgers, and mock testing cleanly inside one consistent system.", // VERIFY: Tailored educational ERP modules
+      "Built for crisp speed across office desktops and faculty smartphones, granular access permissions keep directors, accountants, instructors, and cadets focused strictly on their own tools and records." // VERIFY: Role-based ERP permissions
     ],
-    problemSummary: "Why generic commercial ERP software fails specialized educational institutes.",
+    problemSummary: "Why generic commercial ERPs frustrate specialized institutes and academies.",
     problems: [
       {
-        title: "Excessive Complexity & Feature Bloat",
-        description: "Mass-market educational ERP platforms are overcrowded with hundreds of generic features that academies never use, making simple tasks like logging attendance or printing receipts cumbersome."
+        title: "Cluttered Screens & Unused Features",
+        description:
+          "Mass-market school ERPs pack dozens of rigid, unrelated menus that slow down everyday tasks like marking batch attendance or issuing a receipt."
       },
       {
-        title: "Recurring Per-User Licensing Surcharges",
-        description: "Commercial software vendors charge expensive recurring per-student subscription fees that escalate aggressively as your institute expands, adding ongoing operational overhead."
+        title: "Escalating Per-Student Subscription Fees",
+        description:
+          "Generic vendors charge recurring per-cadet monthly fees that rise automatically every time an academy enrols a new cohort."
       },
       {
-        title: "Inflexible Workflows for Practical Academies",
-        description: "Flight schools, maritime academies, and technical institutes have unique operational units like simulator sessions, flight hours, or lab tests that generic ERPs rarely model." // VERIFY: Practical training units
+        title: "Poor Fit for Practical Training Units",
+        description:
+          "Aviation ground schools, simulator hubs, and technical academies track practical hours and specialist rosters that standard school software cannot model." // VERIFY: Practical training units
       },
       {
-        title: "Sluggish Mobile Experiences in Legacy Systems",
-        description: "Legacy ERP systems built a decade ago offer sluggish mobile portals that frustrate students and cause faculty to avoid logging records during classes."
+        title: "Slow Mobile Portals for Instructors",
+        description:
+          "Outdated portals feel clunky on mobile phones, causing faculty to delay recording attendance and internal test marks."
       }
     ],
-    solutionSummary: "How ZYXEN unifies academy operations into a single modular ERP.",
+    solutionSummary: "How ZYXEN unites academic, administrative, and financial workflows cleanly.",
     solutions: [
       {
-        title: "Modular Custom Architecture",
-        description: "We construct only the modules your institute genuinely requires: Admissions CRM, Student Roster, Timetable Scheduler, Fee Ledger, and Faculty Portal." // VERIFY: Module configuration
+        title: "Only the Modules Your Institute Uses",
+        description:
+          "Deploy focused tools covering Admissions CRM, Student Roster, Timetable Scheduling, Fee Ledgers, Attendance, and Faculty Portals." // VERIFY: Module configuration
       },
       {
-        title: "No Per-Student Licensing Surcharges",
-        description: "ZYXEN delivers custom software deployed on your designated cloud or server infrastructure, eliminating perpetual per-student license penalties as your student body scales." // VERIFY: Custom deployment model
+        title: "No Ongoing Per-Student License Tax",
+        description:
+          "ZYXEN delivers custom systems scoped transparently upfront rather than taxing every additional student enrolment forever." // VERIFY: Custom deployment model
       },
       {
-        title: "Tailored to Academy Operational Patterns",
-        description: "Whether tracking ground school theory batches, flight simulator rosters, or technical workshops, the system models your exact instructional workflows." // VERIFY: Operational pattern modeling
+        title: "Aligned With Ground & Practical Rosters",
+        description:
+          "Model classroom theory batches, lab sessions, simulator slots, and instructor allocations cleanly around your curriculum." // VERIFY: Operational pattern modeling
       },
       {
-        title: "Responsive Mobile-First Engineering",
-        description: "Responsive web architecture designed to allow faculty to record attendance from smartphones and students to check schedules and fee ledgers on any device." // VERIFY: Responsive mobile access
+        title: "Fast Access on Phone or Desktop",
+        description:
+          "Clean responsive screens allow instructors to mark attendance on mobile while directors monitor fee recovery and batch progress from anywhere." // VERIFY: Responsive mobile access
       }
     ],
     inclusions: [
       {
-        title: "Executive Management Dashboard",
-        description: "High-level visual reporting for academy directors tracking overall enrollment counts, monthly fee recoveries, batch progress, and operational alerts." // VERIFY: ERP executive dashboard
+        title: "Director Overview Dashboard",
+        description:
+          "High-level visibility tracking total active enrolments, monthly fee collections, batch progress, and pending follow-ups." // VERIFY: ERP executive dashboard
       },
       {
-        title: "Batch & Timetable Management",
-        description: "Scheduling engine to assign classrooms, instructors, and student batches across morning and evening lecture sessions without scheduling conflicts." // VERIFY: Timetable scheduling tool
+        title: "Batch & Timetable Scheduler",
+        description:
+          "Conflict-checked scheduling across classrooms, instructors, and theory or practical batches." // VERIFY: Timetable scheduling tool
       },
       {
-        title: "Student Profile & Roster System",
-        description: "Complete institutional record for each cadet containing demographic data, contact records, academic performance, and attendance records." // VERIFY: Student roster system
+        title: "Unified Student Roster Profiles",
+        description:
+          "Centralized cadet records connecting contact details, uploaded clearances, attendance history, and internal assessment scores." // VERIFY: Student roster system
       },
       {
-        title: "Faculty & Staff Assignment Portal",
-        description: "Instructor hub for viewing allocated classes, recording daily attendance, entering internal test grades, and issuing batch announcements." // VERIFY: Faculty portal
+        title: "Faculty Teaching Workspace",
+        description:
+          "Instructor hub for checking assigned lectures, recording daily attendance, posting batch notices, and logging internal marks." // VERIFY: Faculty portal
       },
       {
-        title: "Role-Based Access & Permissions",
-        description: "Granular access control ensuring that finance data, student grades, and administrative tools are accessible strictly to authorized roles." // VERIFY: Role-based permissions
+        title: "Granular Role Permissions",
+        description:
+          "Strict access separation ensuring finance ledgers, exam pools, and administrative settings remain restricted by staff role." // VERIFY: Role-based permissions
       }
     ],
-    processSummary: "Our phased blueprint for seamless institute-wide ERP transition.",
+    processSummary: "Our phased path to unifying institute operations cleanly.",
     process: [
       {
         step: "01",
-        title: "Institutional Workflow Mapping",
-        description: "We evaluate your academy departments, role definitions, course structures, and operational handoffs between faculty and administration."
+        title: "Department & Workflow Mapping",
+        description:
+          "We review how admissions, instructors, coordinators, and accounts currently pass information between batches and terms."
       },
       {
         step: "02",
-        title: "Modular Architecture & Schema Design",
-        description: "We architect clean, normalized relational databases designed for high concurrency, fast reporting, and reliable data integrity." // VERIFY: Relational database schema design
+        title: "Modular Schema & Role Design",
+        description:
+          "We structure clean relationships connecting student records, timetables, fee instalments, and attendance permissions." // VERIFY: Structured relational design
       },
       {
         step: "03",
-        title: "Iterative Module Development",
-        description: "We build and deliver core modules in manageable iterations, allowing your staff to test and validate workflows in staging environments."
+        title: "Phased Feature Build & Previews",
+        description:
+          "We build core modules in clear milestones so faculty and administrators verify workflows in staging previews early."
       },
       {
         step: "04",
-        title: "Legacy Data Migration & Verification",
-        description: "Our engineers import existing student histories, faculty profiles, and fee ledgers, verifying imported records for consistency." // VERIFY: Data migration verification
+        title: "Existing Student & Fee Data Import",
+        description:
+          "Our team imports current student rosters, batch allocations, and fee balances carefully while checking record accuracy." // VERIFY: Data migration verification
       },
       {
         step: "05",
-        title: "Faculty Onboarding & Go-Live",
-        description: "We conduct hands-on training sessions with all administrative personnel and faculty, followed by guided rollout for live academic operations."
+        title: "Staff Onboarding & Live Support",
+        description:
+          "We conduct practical staff walkthroughs across departments and remain on hand for ongoing module refinements."
       }
     ],
     faqs: [
       {
         question: "How is ZYXEN's custom institute ERP different from off-the-shelf software?",
-        answer: "Off-the-shelf software forces your academy into rigid, generic templates with high recurring fees. ZYXEN builds tailored systems designed around your exact curriculum, fee structures, and batch models, avoiding recurring per-user licensing costs." // VERIFY: Custom vs off-the-shelf ERP
+        answer:
+          "Off-the-shelf packages force institutes into generic school templates with recurring per-student charges. ZYXEN builds modular institute management software tailored around your exact curriculum, instalment patterns, and faculty roles without charging ongoing per-cadet license fees. Compare all aviation capabilities on our aviation academy software page.", // VERIFY: Custom vs off-the-shelf ERP
+        links: [{ label: "aviation academy software page", href: "/aviation-academy-software" }],
+      },
+      {
+        question: "How much does an ERP for an educational institute cost?",
+        answer:
+          "Cost depends on which modules you launch first—such as admissions and fee management versus full timetabling, faculty portals, and exam integration—plus historical data migration scope. After reviewing your institute operations, we provide a transparent written estimate in INR. Contact our team via the contact page for a tailored quote.",
+        links: [{ label: "contact page", href: "/contact" }],
       },
       {
         question: "Can the ERP be deployed in modules rather than all at once?",
-        answer: "Yes. Our modular architecture allows phased deployment. Many institutions start with Admissions and Fee Ledgers, then progressively activate Exam Portals and Timetabling modules." // VERIFY: Phased ERP module rollout
+        answer:
+          "Yes. Many academies start with Admissions and Student Fee Ledgers to stabilize revenue and intake first, then layer in Mock Exam Portals and Timetable Scheduling smoothly over subsequent phases. Explore individual modules on our fee management and admission software pages.", // VERIFY: Phased ERP module rollout
+        links: [
+          { label: "fee management", href: "/fee-and-finance-software-for-academies" },
+          { label: "admission software", href: "/admission-management-software" },
+        ],
       },
       {
         question: "Does the system support role-based permissions for faculty, staff, and students?",
-        answer: "Yes. Every user is assigned a specific role (e.g., Director, Accountant, Chief Instructor, Faculty Member, Student) with granular read and write permissions enforcing data privacy." // VERIFY: Role assignment
+        answer:
+          "Yes. Every user logs in under a designated role—such as Director, Finance Officer, Chief Instructor, Faculty Member, or Student—with clear read and edit boundaries protecting financial records and academic data. Learn how we structure security and clarity on our about page.", // VERIFY: Role assignment
+        links: [{ label: "about page", href: "/about" }],
       },
       {
-        question: "Where is institutional data hosted and how is it backed up?",
-        answer: "Your platform can be hosted on your designated cloud infrastructure (such as AWS, Vercel, or custom servers in India) with scheduled snapshot backups and SSL encryption." // VERIFY: Cloud hosting options
+        question: "Where is institutional data hosted and how are backups handled?",
+        answer:
+          "Platforms are hosted on reliable cloud environments aligned cleanly with your institutional policies, featuring encrypted connections, strict user access boundaries, daily automated snapshot backups, and verified restore routines so student histories remain recoverable and safe. Explore our full project principles on the software projects page.", // VERIFY: Cloud hosting options
+        links: [{ label: "software projects page", href: "/projects" }],
       },
       {
         question: "Can the ERP connect with our existing website or exam portal?",
-        answer: "Yes. Our systems are built with clean RESTful APIs, allowing bi-directional integration with your marketing website, student mobile apps, or external assessment engines." // VERIFY: REST API integrations
+        answer:
+          "Yes. Website inquiry forms can route prospects directly into the admissions board, and internal test engines can sync attendance and scores straight onto student profile records without manual CSV imports. Check out our website capabilities on our Hyderabad website development page.", // VERIFY: Website and exam sync
+        links: [{ label: "Hyderabad website development page", href: "/web-development-hyderabad" }],
+      },
+      {
+        question: "Do you handle migrating student records from our existing Excel sheets?",
+        answer:
+          "Yes. During onboarding, we help format and import active student rosters, instructor details, and opening fee balances from your existing spreadsheets, verifying sample totals alongside your administrative staff before going live. Review our full service scope on the services page.",
+        links: [{ label: "services page", href: "/services" }],
       }
     ],
     relatedBlogSlugs: [
@@ -604,7 +774,7 @@ export const solutionsData: SolutionPageConfig[] = [
       "why-performance-first-web-architecture-matters-in-2025"
     ],
     internalLinks: [
-      { label: "Aviation Academy Systems", href: "/aviation-academy-software" },
+      { label: "Aviation Academy Software India", href: "/aviation-academy-software" },
       { label: "Aviation Exam Portal", href: "/aviation-exam-portal-software" },
       { label: "Fee & Finance Software", href: "/fee-and-finance-software-for-academies" },
       { label: "Admission Management Software", href: "/admission-management-software" },
@@ -617,137 +787,179 @@ export const solutionsData: SolutionPageConfig[] = [
     slug: "web-development-hyderabad",
     path: "/web-development-hyderabad",
     status: "draft",
-    badge: "Hyderabad Engineering Agency",
-    title: "Web Development Company in Hyderabad",
-    metaTitle: "Web Development Company in Hyderabad | Custom Engineering | ZYXEN",
-    metaDescription: "Web development company based in Hyderabad, India. Custom Next.js platforms, fast web apps, and digital product engineering built for performance.",
-    heroHeadline: "Web Development & Engineering Company in Hyderabad",
-    heroSub: "We build modern web applications, high-converting corporate platforms, and custom business systems engineered with Next.js, TypeScript, and Tailwind CSS.",
+    badge: "Hyderabad Web Agency",
+    title: "Website Development Company in Hyderabad",
+    metaTitle: "Website Development Company in Hyderabad | ZYXEN",
+    metaDescription:
+      "A website development company in Hyderabad focused on fast page loads, clear search visibility, smooth mobile usability, and easy team content updates.",
+    heroHeadline: "Website Development Company in Hyderabad Focused on Speed & Enquiries",
+    heroSub:
+      "Bespoke business websites in Hyderabad engineered for fast page loading, strong search visibility, smooth mobile browsing, and simple team updates.",
     overview: [
-      "In Hyderabad's dynamic corporate and technology ecosystem, having a sluggish, generic website built on bloated WordPress templates is an active business liability. Modern buyers, institutional partners, and technical clients evaluate your credibility within seconds. Websites that suffer from slow load times, shifting layouts, uncompressed assets, and poor mobile responsiveness cause immediate visitor abandonment and harm search visibility. Generic web development agencies frequently deliver brittle, pre-packaged themes loaded with thirty third-party plugins that fail under peak traffic.",
-      "ZYXEN is a web development and creative engineering agency headquartered in Hyderabad, India. We do not build disposable template sites. We engineer web products, enterprise platforms, and digital applications utilizing modern, production-tested technologies: Next.js, React, TypeScript, and modern edge cloud delivery. Every web platform we deploy is constructed with a focus on fast load times, strong Core Web Vitals targets, accessible semantic markup, and verified search engine visibility.",
-      "When you work with ZYXEN in Hyderabad, you collaborate directly with the software engineers and UI/UX designers building your application. We prioritize transparent architectural communication, clean maintainable codebases, and relentless optimization. From ambitious tech startups in HITEC City and Gachibowli to established pharmaceutical manufacturers and educational academies across Telangana, we deliver websites that drive measurable business outcomes."
+      "Choosing the right website development company in Hyderabad comes down to measurable business outcomes rather than generic visual promises. When prospective buyers visit a slow site filled with shifting layouts and confusing menus on mobile data, they leave within seconds. Many businesses end up trapped with sluggish pre-made templates bloated by dozens of conflicting plugins that break after routine updates.",
+      "ZYXEN designs and builds custom business websites in Hyderabad, India, centered squarely on outcomes: quick page loading across mobile networks, clear search visibility from day one, effortless smartphone navigation, and straightforward content updates that your own marketing team can manage without needing a developer for every headline edit.",
+      "Working directly with teams across HITEC City, Gachibowli, Madhapur, and industrial corridors across Telangana, we pair sharp custom visual design—including optional interactive 3D product showcases—with structured page copy and direct enquiry funnels built to convert visitors into conversations."
     ],
-    problemSummary: "Why standard website design agencies fail ambitious businesses in Hyderabad.",
+    problemSummary: "Why template websites hold back growing Hyderabad businesses.",
     problems: [
       {
-        title: "Bloated WordPress Themes & Plugin Dependency",
-        description: "Traditional agencies assemble pre-built templates bundled with dozens of overlapping plugins. This results in heavy JavaScript payloads, slow database queries, and persistent maintenance friction."
+        title: "Slow Mobile Loading & High Bounce Rates",
+        description:
+          "Heavy off-the-shelf themes carry bloated code and oversized scripts that stall on mobile connections, pushing impatient buyers straight to competitors."
       },
       {
-        title: "Poor Core Web Vitals & Low PageSpeed",
-        description: "Template websites routinely score poorly on Google PageSpeed Insights, suffering from excessive layout shifts (CLS), delayed first paints (LCP), and sluggish interactivity (INP)."
+        title: "Hidden Structural SEO Gaps",
+        description:
+          "Generic themes ship with duplicate headings, missing schema metadata, messy URL structures, and weak mobile hierarchy that bury valuable services in search results."
       },
       {
-        title: "Lack of Custom Business Logic",
-        description: "Businesses with complex requirements—like instant quotation calculators, custom student portals, or interactive catalogues—find template sites incapable of supporting bespoke workflows."
+        title: "Frustrating Updates & Fragile Plugins",
+        description:
+          "Teams hesitate to publish new blogs or edit service pricing because fragile third-party extensions clash and break page formatting unexpectedly."
       },
       {
-        title: "Vanishing Agencies & Zero Support",
-        description: "Many agencies outsource development offshore, leaving Hyderabad business owners stranded without technical support when critical updates, bug fixes, or scale demands arise."
+        title: "Disconnect Between Builders & Owners",
+        description:
+          "Outsourcing through multi-layer agencies leaves local business owners waiting weeks for simple layout fixes or technical explanations."
       }
     ],
-    solutionSummary: "How ZYXEN engineers high-performance web platforms for Hyderabad businesses.",
+    solutionSummary: "Business outcomes delivered by our Hyderabad website engineering approach.",
     solutions: [
       {
-        title: "Next.js & Edge-Rendered Architecture",
-        description: "We architect web platforms utilizing Next.js server components and static generation, delivering fast initial page loads and edge responses across global CDNs."
+        title: "Fast Speeds & Smooth Visual Stability",
+        description:
+          "Pages pre-render clean content with properly sized modern images and lean assets so headlines appear immediately with zero annoying layout jumps."
       },
       {
-        title: "Bespoke UI/UX & Semantic Engineering",
-        description: "Zero pre-packaged templates. Every layout, typography scale, and interactive element is designed uniquely for your brand with clean semantic HTML, keyboard accessibility, and refined micro-interactions."
+        title: "Search Visibility Built Into Every Page",
+        description:
+          "Clean heading structure, unique page titles and descriptions, self-referencing canonicals, XML sitemaps, breadcrumbs, and structured schemas help search engines understand your exact services."
       },
       {
-        title: "Performance & Technical SEO Auditing",
-        description: "Every build undergoes automated auditing for Core Web Vitals targets, structured schema data, Open Graph previews, and mobile viewport optimizations to maximize search visibility."
+        title: "Effortless Mobile Experience",
+        description:
+          "Every menu, card, readable paragraph, and contact button is sized and spaced for effortless one-handed smartphone browsing as well as crisp widescreen desktops."
       },
       {
-        title: "Direct Local Engineering Collaboration",
-        description: "Based in Hyderabad, our engineers work directly alongside your executive team, ensuring clear technical communication, swift iterations, and dependable long-term support."
+        title: "Simple Content Updates for Your Team",
+        description:
+          "Publish new articles, swap service descriptions, and manage blog posts through a clear editorial interface without editing source files or breaking design consistency."
       }
     ],
     inclusions: [
       {
-        title: "Full-Stack Custom Web Application",
-        description: "End-to-end engineered web platform with custom frontend design, server-side data fetching, authenticated API routes, and optimized database queries."
+        title: "Custom Branded Design & Layout",
+        description:
+          "Unique visual layouts, typography pairings, and interactive highlights crafted cleanly for your company rather than recycled store themes."
       },
       {
-        title: "Headless Content Management Integration",
-        description: "User-friendly, git-backed or headless CMS setup allowing your marketing team to publish blog posts, case studies, and page edits without touching source code."
+        title: "Built-In Technical Search Readiness",
+        description:
+          "Structured data schemas, clean internal linking, descriptive image alt text, RSS feeds, and social preview cards wired into every route."
       },
       {
-        title: "Comprehensive Technical SEO Package",
-        description: "Complete implementation of canonical tags, dynamic sitemaps, structured JSON-LD schemas, breadcrumb trails, and Open Graph social sharing cards."
+        title: "High-Converting Enquiry & Quote Forms",
+        description:
+          "Fast, spam-protected contact flows delivering leads cleanly to your inbox alongside direct click-to-call and email links."
       },
       {
-        title: "Mobile-First Responsive Engineering",
-        description: "Rigorous testing and fluid styling focused on clean usability, crisp typography, and touch-optimized navigation across smartphones, tablets, and 4K displays."
+        title: "Easy Editorial Publishing Setup",
+        description:
+          "Clean content management panel enabling your staff to draft, preview, and publish blog guides or updates independently."
       },
       {
-        title: "Automated Deployment & Cloud Hosting Setup",
-        description: "Continuous integration and deployment pipelines configured on edge infrastructure (such as Vercel) with SSL certificates, edge platform-level network protection, and monitoring."
+        title: "Multi-Device Verification & Launch",
+        description:
+          "Thorough visual checks across smartphones, tablets, and desktops before going live, plus transparent analytics verification and backup routing."
       }
     ],
-    processSummary: "Our engineering sprint methodology from initial concept to launch.",
+    processSummary: "Our step-by-step workflow from website planning to launch.",
     process: [
       {
         step: "01",
-        title: "Discovery & Architectural Sprint",
-        description: "We analyze your target market, competitors, business conversion goals, and technical requirements to define the ideal system architecture and sitemap."
+        title: "Audience, Keywords & Sitemap Plan",
+        description:
+          "We study what your buyers actually search for, organize clean page topics so pages do not compete, and map key conversion paths."
       },
       {
         step: "02",
-        title: "Component Design & UX Prototyping",
-        description: "Our design team crafts bespoke visual components, responsive wireframes, typography systems, and interaction patterns aligned with your brand identity."
+        title: "Visual Design & Copy Structure",
+        description:
+          "We design custom page layouts alongside clear, jargon-free copy structured for quick skimming and confident buying decisions."
       },
       {
         step: "03",
-        title: "Full-Stack Development Sprints",
-        description: "We build your platform using Next.js and TypeScript, applying clean code standards, modular component architecture, and authenticated API integrations."
+        title: "Speed-Focused Build & Interactivity",
+        description:
+          "We assemble pages for crisp responsiveness, fast initial loading, and optional interactive 3D visuals that stay lightweight on phones."
       },
       {
         step: "04",
-        title: "Speed, SEO & Accessibility Verification",
-        description: "We run automated performance audits, testing against strong Core Web Vitals targets, accessible semantic markup, and complete structured schema validation."
+        title: "Search Hygiene & Usability Checks",
+        description:
+          "We verify link health, single headings, structured schemas, mobile tap spacing, and form delivery before opening public traffic."
       },
       {
         step: "05",
-        title: "Production Launch & Ongoing Maintenance",
-        description: "We deploy the application to edge networks, connect DNS records, configure analytics telemetry, and provide ongoing maintenance support."
+        title: "Smooth Launch & Ongoing Care",
+        description:
+          "We handle domain routing, live SSL security, sitemap submission, and direct post-launch engineering support whenever your business evolves."
       }
     ],
     faqs: [
       {
-        question: "Why choose custom Next.js web engineering over off-the-shelf website builders?",
-        answer: "Off-the-shelf website builders (like standard WordPress or Wix) rely on bloated code and vulnerable plugins that degrade load speed and search engine rankings. Custom Next.js engineering gives you fast initial page responses, modern development standards, and complete design freedom tailored to your business."
+        question: "Why choose a custom website over standard template site builders?",
+        answer:
+          "Generic template builders bundle heavy, unnecessary code and fragile plugins that slow mobile loading and restrict design clarity. A custom site engineered around outcomes delivers fast initial speed, structured search visibility, clean mobile usability, and an editing workflow tailored cleanly to your team. Compare all capabilities on our services page.",
+        links: [{ label: "services page", href: "/services" }],
       },
       {
-        question: "Where is your web engineering team located in Hyderabad?",
-        answer: "Our core engineering and creative team is based in Hyderabad, Telangana. We work closely with companies across Hyderabad (including HITEC City, Gachibowli, Madhapur, and industrial manufacturing zones) and serve clients across India."
+        question: "How much does a custom business website cost in Hyderabad?",
+        answer:
+          "Website cost depends on the number of custom pages, interactive 3D features, blog setup, and integrations such as custom calculators or inquiry CRMs. After reviewing your goals and sitemap in an initial call, we provide an itemized written estimate in INR. Visit our contact page to request a tailored quote.",
+        links: [{ label: "contact page", href: "/contact" }],
       },
       {
-        question: "How do you optimize websites for Core Web Vitals and Google PageSpeed?",
-        answer: "We optimize web performance through static pre-rendering, AVIF/WebP image pipelines with strict sizing, code splitting, deferred non-critical script loading, local font hosting, and edge CDN caching."
+        question: "Where is your website team located in Hyderabad?",
+        answer:
+          "Our engineering and design studio operates from Hyderabad, Telangana. We collaborate directly in person or remotely with companies across HITEC City, Gachibowli, Madhapur, Secunderabad, and industrial estates across India. Read more about how our Hyderabad studio works on the about page.",
+        links: [{ label: "about page", href: "/about" }],
       },
       {
-        question: "Can you migrate an existing website to a modern tech stack?",
-        answer: "Yes. We frequently migrate legacy WordPress, PHP, or outdated CMS websites to modern Next.js architectures, preserving existing SEO rankings, backlink structures, and URL paths while noticeably improving performance."
+        question: "How do you make websites load fast and perform well in search?",
+        answer:
+          "We prioritize crisp content loading, properly compressed modern images, lean scripts, clean semantic headings, unique page descriptions, structured schemas, and strong mobile tap ergonomics so both visitors and search engines navigate effortlessly. You can also explore our interactive showcase on the software projects page.",
+        links: [{ label: "software projects page", href: "/projects" }],
       },
       {
-        question: "Do you provide ongoing maintenance and technical support after launch?",
-        answer: "Yes. We offer continuous engineering support, security updates, performance monitoring, and iterative feature development so your platform continues to evolve alongside your business."
+        question: "Will our team be able to update text and publish blog posts easily?",
+        answer:
+          "Yes. Every content-driven site includes a straightforward editorial workspace where your team can write new articles, swap photos, and refine headlines safely without touching code or worrying about breaking page layouts. Browse our existing articles on the blogs page for examples.",
+        links: [{ label: "blogs page", href: "/blogs" }],
+      },
+      {
+        question: "Can you redesign an existing slow website without losing existing search links?",
+        answer:
+          "Yes. When upgrading an outdated company website, we map existing page addresses carefully, set clean permanent redirects where URLs improve, preserve vital metadata, and upgrade speed and mobile layout seamlessly. Reach out via our contact page to discuss your current site.",
+        links: [{ label: "contact page", href: "/contact" }],
+      },
+      {
+        question: "Can custom business tools like quotation calculators sit inside the website?",
+        answer:
+          "Yes. Unlike basic brochure sites limited to static pages, your custom website can include customer login areas, instant PDF quotation workflows, student enquiry tracking pipelines, or interactive 3D showcases seamlessly under one consistent brand domain. See our aviation academy software for an example of connected web portals.",
+        links: [{ label: "aviation academy software", href: "/aviation-academy-software" }],
       }
     ],
     relatedBlogSlugs: [
-      "website-development-cost-in-india-2026-guide",
-      "5-signs-your-business-website-is-losing-you-customers"
+      "website-development-cost-india-2026",
+      "signs-website-losing-customers"
     ],
     internalLinks: [
       { label: "Engineering Services", href: "/services" },
       { label: "Selected Projects", href: "/projects" },
-      { label: "Web & Software Services", href: "/services" },
       { label: "About ZYXEN", href: "/about" },
-      { label: "Aviation Academy Systems", href: "/aviation-academy-software" },
+      { label: "Aviation Academy Software India", href: "/aviation-academy-software" },
+      { label: "Pharma Production Software", href: "/production-management-software-pharma" },
       { label: "Contact Engineering Team", href: "/contact" }
     ]
   },
@@ -757,124 +969,166 @@ export const solutionsData: SolutionPageConfig[] = [
     path: "/production-management-software-pharma",
     status: "draft",
     badge: "Pharma Manufacturing Systems",
-    title: "Pharma Production Management Software",
-    metaTitle: "Pharma Production Management Software | Batch Tracking | ZYXEN",
-    metaDescription: "Custom production management and raw material batch tracking software for pharmaceutical and bulk drug manufacturers. Lot traceability and yield logging.", // VERIFY: Pharma production software
-    heroHeadline: "Production Management & Batch Tracking Software for Pharma Manufacturers",
-    heroSub: "Digitize paper batch manufacturing records, establish raw material lot traceability, and track multi-stage production yields with custom pharma software.", // VERIFY: Pharma batch records
+    title: "Production Management Software for Pharma",
+    metaTitle: "Production Management Software for Pharma | ZYXEN",
+    metaDescription:
+      "Custom production management software for pharma: digital batch tracking software, raw material tracking, quarantine states, and stage yield logging.", // VERIFY: Pharma production software
+    heroHeadline: "Production Management Software for Pharma & Bulk Drug Plants",
+    heroSub:
+      "Tailored batch tracking software and raw material tracking workflows replacing fragile paper batch logs with clear lot traceability and yield monitoring.", // VERIFY: Pharma batch records
     overview: [
-      "Pharmaceutical, bulk active pharmaceutical ingredient (API), and formulation manufacturers operate in heavily scrutinized industrial environments where manufacturing precision, material reconciliation, and data integrity are essential. Yet dozens of manufacturing facilities in industrial hubs like Hyderabad, Telangana, continue to manage multi-step batch synthesis, dispensing, and inventory across physical paper batch records and disconnected spreadsheets. Manual records invite transcription errors, delay batch release decisions, obscure material losses, and turn routine quality audits into stressful document reviews.",
-      "ZYXEN engineers custom production management and batch tracking software specifically tailored for pharmaceutical manufacturing plants and chemical process industries. Our software models your exact floor operations: raw material receipt, quarantine holds, quality testing approvals, staged dispensary dispensing, reactor synthesis or formulation blending, yield calculations, and packaging dispatch. By digitizing the batch record lifecycle into an intuitive, role-restricted web platform, factory heads and quality teams achieve end-to-end lot traceability more efficiently.", // VERIFY: Floor workflow digitization
-      "Designed for deployment on configured private servers or controlled cloud instances, our production software provides structured change logging for every recorded measurement, temperature reading, and supervisor sign-off. Plant directors gain real-time visibility into active reactor batches, inventory consumption variances, and batch yield metrics without waiting for end-of-month manual tallying." // VERIFY: Yield variance metrics and reactor batch monitoring
+      "Modern production management software for pharma helps API, formulation, and specialty chemical plants maintain clarity across multi-stage batches without drowning operators in paperwork. Across manufacturing hubs like Hyderabad and Telangana, teams still track raw material tracking, quarantine approvals, dispensing weights, and yields in binders or spreadsheets—inviting transcription mistakes and slow batch reviews.",
+      "ZYXEN builds custom batch tracking software shaped directly around plant floor workflows. From incoming raw goods receipt and quality-check status holds through staged dispensing, reaction tracking, blending, and packaging dispatch, every stage records clear timestamps and operator accountability.", // VERIFY: Floor workflow digitization
+      "Deployable on private company servers or controlled cloud infrastructure, our systems compute theoretical versus actual yields automatically so plant supervisors catch process variances early." // VERIFY: Yield variance metrics and reactor batch monitoring
     ],
-    problemSummary: "Why paper records and generic spreadsheets jeopardize pharmaceutical manufacturing.",
+    problemSummary: "Why paper logbooks and spreadsheets slow down pharmaceutical production.",
     problems: [
       {
-        title: "Vulnerable Paper Batch Manufacturing Records",
-        description: "Paper logbooks on factory floors are subject to physical damage, illegible handwriting, missed operator sign-offs, and delayed post-production review by quality assurance officers."
+        title: "Fragile Paper Batch Logs",
+        description:
+          "Physical logbooks suffer from smudges, unreadable handwriting, skipped operator initials, and slow post-batch reviews by quality teams."
       },
       {
-        title: "Time-Consuming Raw Material Lot Traceability",
-        description: "When an audit or investigation requires tracking which specific raw material drum lot was consumed across thirty finished product batches, paper searching takes days rather than minutes."
+        title: "Slow Raw Material Lot Traceability",
+        description:
+          "Tracing which supplier drum lot entered dozens of intermediate or finished batches through paper files can take days instead of moments."
       },
       {
-        title: "Undetected Material Wastage & Yield Discrepancies",
-        description: "Without automated stage-wise yield computations, unexpected process loss during crystallization, drying, or packaging remains hidden until full batch closure."
+        title: "Hidden Yield Losses Between Stages",
+        description:
+          "Without instant stage-wise yield checks during dispensing, drying, or milling, abnormal material losses often go unnoticed until month-end closing."
       },
       {
-        title: "Weak Access Controls & Unrecorded Changes",
-        description: "Spreadsheet inventory trackers lack structured change logs. Formulas can be modified, entries deleted, and batch numbers duplicated without supervisory detection."
+        title: "Uncontrolled Spreadsheet Edits",
+        description:
+          "Shared spreadsheets allow accidental formula overrides or deletions without a reliable supervisory record of who changed figures."
       }
     ],
-    solutionSummary: "How ZYXEN digitizes batch tracking and lot traceability for manufacturers.",
+    solutionSummary: "How ZYXEN improves batch tracking and raw material control.",
     solutions: [
       {
-        title: "Digital Batch Record Lifecycle",
-        description: "Structured digital workflows guiding operators step-by-step through dispensing, blending, reaction monitoring, and in-process quality parameters." // VERIFY: Digital batch record lifecycle
+        title: "Step-by-Step Digital Batch Logs",
+        description:
+          "Guided floor screens prompt operators cleanly through dispensing, synthesis checks, equipment IDs, and supervisor sign-offs." // VERIFY: Digital batch record lifecycle
       },
       {
         title: "Bi-Directional Lot Traceability",
-        description: "Trace capability designed to link finished batches back to constituent raw material lot numbers, testing reports, suppliers, and dispensing timestamps." // VERIFY: Bi-directional lot traceability
+        description:
+          "Connect finished batch numbers directly back to incoming raw material tracking lots, supplier receipts, and QC approval states." // VERIFY: Bi-directional lot traceability
       },
       {
-        title: "Stage-Wise Yield Variance Monitoring",
-        description: "Automatic calculation of theoretical versus recorded yield at key production stages, alerting plant managers to abnormal process loss." // VERIFY: Yield variance monitoring
+        title: "Automatic Stage Yield Calculation",
+        description:
+          "Compare expected versus recorded output weights at each step automatically, flagging abnormal variances promptly." // VERIFY: Yield variance monitoring
       },
       {
-        title: "Chronological Administrative Audit Trails",
-        description: "Operator logins, parameter entries, supervisor sign-offs, and status changes are recorded in chronological system logs with precise timestamps and user identifiers." // VERIFY: Chronological audit trails
+        title: "Chronological Activity Audit Logs",
+        description:
+          "Every operator login, weight entry, status change, and supervisor approval records an immutable timestamped user trail." // VERIFY: Chronological audit trails
       }
     ],
     inclusions: [
       {
-        title: "Batch Execution & Monitoring Module",
-        description: "Floor interface for recording process parameters, operating conditions, equipment IDs, and stage completion sign-offs." // VERIFY: Batch execution module
+        title: "Batch Execution Floor Interface",
+        description:
+          "Touch-friendly tablet and workstation screens for logging parameters, equipment references, and step completions." // VERIFY: Batch execution module
       },
       {
-        title: "Raw Material & Quarantine Inventory Vault",
-        description: "Inventory tracker managing raw goods receipt, QC sampling status (Quarantine, Approved, Rejected), and lot allocations." // VERIFY: Raw material inventory tracker
+        title: "Raw Material & Quarantine Inventory",
+        description:
+          "Track incoming deliveries, sampling statuses (Quarantine, Approved, Rejected), FEFO priority, and lot allocations." // VERIFY: Raw material inventory tracker
       },
       {
-        title: "Stage-Wise Dispensing & Reconciliation Log",
-        description: "Digital dispensing ledger designed to verify correct lot allocation and weight recording before materials are released to the production floor." // VERIFY: Dispensing ledger
+        title: "Dispensing & Reconciliation Ledger",
+        description:
+          "Verify exact lot assignments and net dispensed weights prior to releasing raw materials into production suites." // VERIFY: Dispensing ledger
       },
       {
-        title: "Plant Overview & Yield Dashboard",
-        description: "Visual executive dashboard displaying real-time reactor status, active batch progress, monthly output metrics, and yield averages." // VERIFY: Plant dashboard
+        title: "Plant Status & Yield Overview",
+        description:
+          "Supervisor console summarizing active batches, stock alerts, stage throughput, and monthly yield averages." // VERIFY: Plant dashboard
       },
       {
-        title: "Exportable Batch & Release Summaries",
-        description: "Automated generation of formatted PDF batch summary records ready for internal quality assurance reviews and technical documentation." // VERIFY: PDF batch summaries
+        title: "PDF Batch Summary Exports",
+        description:
+          "Cleanly formatted downloadable batch summaries ready for internal QA reviews and technical archiving." // VERIFY: PDF batch summaries
       }
     ],
-    processSummary: "Our structured methodology for factory floor system implementation.",
+    processSummary: "How we implement custom batch tracking around your plant SOPs.",
     process: [
       {
         step: "01",
-        title: "Plant Operations & Flowchart Review",
-        description: "We walk your manufacturing facility, analyzing your standard operating procedures, stage transitions, dispensing steps, and quality sign-off checkpoints."
+        title: "SOP & Floor Process Review",
+        description:
+          "We review your synthesis flowcharts, raw material codes, dispensing checkpoints, and quality approval hierarchies."
       },
       {
         step: "02",
-        title: "Custom Data Schema & Role Hierarchy",
-        description: "We construct relational database models reflecting your equipment IDs, material codes, lot numbering conventions, and operator hierarchies." // VERIFY: Equipment and lot database models
+        title: "Lot, Equipment & Role Modeling",
+        description:
+          "We structure clear data rules reflecting your reactor IDs, FEFO deduction logic, batch numbering patterns, and staff access levels." // VERIFY: Equipment and lot database models
       },
       {
         step: "03",
-        title: "Floor-Ready Interface Engineering",
-        description: "We develop high-contrast, touch-friendly interfaces tailored for tablet and workstation use in production suites and dispensary areas." // VERIFY: Touch-friendly floor interfaces
+        title: "Floor Tablet Interface Design",
+        description:
+          "We design high-contrast screens suited to gloved tablet entry in dispensing booths and production suites." // VERIFY: Touch-friendly floor interfaces
       },
       {
         step: "04",
-        title: "Pilot Batch Validation & Verification",
-        description: "We execute parallel digital logging alongside paper records for pilot batches, validating yield calculations and traceability queries." // VERIFY: Pilot batch testing
+        title: "Parallel Pilot Batch Validation",
+        description:
+          "We run shadow digital logging beside existing paper records for sample batches to verify yield calculations and traceability lookups." // VERIFY: Pilot batch testing
       },
       {
         step: "05",
-        title: "Plant Rollout & Operator Training",
-        description: "We deploy the system to your designated on-premises or cloud environment, train plant supervisors and operators, and establish data backups." // VERIFY: Plant rollout and training
+        title: "Plant Rollout & Supervisor Training",
+        description:
+          "We launch on your designated server environment, train floor operators and QA staff, and set automated backup routines." // VERIFY: Plant rollout and training
       }
     ],
     faqs: [
       {
         question: "How does the software track raw material lot numbers across production stages?",
-        answer: "When raw materials arrive, they can be assigned a unique lot identifier and placed in quarantine until quality approval. During dispensing, operators select and record the approved lot, creating a digital record linking that lot to the specific production batch." // VERIFY: Lot tracking across dispensing
+        answer:
+          "Upon receipt, each raw material delivery receives a distinct lot record held in quarantine until quality release. During dispensing, operators select approved lots by FEFO order and record net weights, automatically linking raw material tracking history straight through to every finished batch. See related modules on our software projects page.", // VERIFY: Lot tracking across dispensing
+        links: [{ label: "software projects page", href: "/projects" }],
+      },
+      {
+        question: "How much does custom pharma production management software cost?",
+        answer:
+          "Project investment depends on the number of manufacturing stages, custom equipment checklists, approval sign-offs, and existing inventory spreadsheets to migrate. After reviewing your plant SOPs in an initial call, we provide an itemized written estimate in INR before work starts. Visit our contact page to request a tailored quote.",
+        links: [{ label: "contact page", href: "/contact" }],
       },
       {
         question: "Can line operators log batch records from tablets on the production floor?",
-        answer: "Yes. The web application is engineered with high-contrast, touch-friendly interfaces suitable for tablets and workstations used in cleanroom and manufacturing environments." // VERIFY: Floor tablet usage
+        answer:
+          "Yes. Floor interfaces are designed with high-contrast typography, large touch buttons, offline tolerance, and step-by-step input validation tailored for tablets and industrial workstations across cleanroom dispensing booths and manufacturing suites during active batches. Learn more about our practical interface principles on our about page.", // VERIFY: Floor tablet usage
+        links: [{ label: "about page", href: "/about" }],
       },
       {
         question: "Does the system help calculate yield and detect material variances?",
-        answer: "Yes. The software calculates stage-wise and overall batch yields by comparing theoretical input quantities with recorded output weights, highlighting variances outside configured limits." // VERIFY: Yield variance calculation logic
+        answer:
+          "Yes. The platform computes stage-wise and overall batch yields automatically by comparing theoretical formula inputs against recorded output weights, immediately highlighting variances outside configured tolerances so plant supervisors investigate process losses before final batch closure. Explore our broader workflow offerings on the services page.", // VERIFY: Yield variance calculation logic
+        links: [{ label: "services page", href: "/services" }],
       },
       {
         question: "Can batch history and audit logs be exported for quality reviews?",
-        answer: "Yes. Authorized quality assurance personnel can export batch records, chronological parameter logs, and lot traceability summaries into formatted PDF files for internal reviews." // VERIFY: PDF batch log exports
+        answer:
+          "Yes. Authorized quality assurance managers can export complete batch logs, chronological parameter timelines, dispensing records, and bi-directional lot traceability reports as cleanly structured PDF summaries ready for internal reviews, documentation archives, and regulatory readiness. Read practical insights on eliminating spreadsheet waste on our blogs page.", // VERIFY: PDF batch log exports
+        links: [{ label: "blogs page", href: "/blogs" }],
       },
       {
-        question: "Can the software be configured for our specific chemical synthesis or formulation steps?",
-        answer: "Yes. The system architecture is customized to reflect your specific synthesis routes, reaction parameters, holding stages, and packaging specifications." // VERIFY: Custom synthesis route configuration
+        question: "Is the software claimed to be officially certified as GMP compliant?",
+        answer:
+          "No. ZYXEN does not make legal regulatory certification claims. Our software is custom engineered around your standard operating procedures—providing role restrictions, chronological user timestamps, and structured change logs to support your internal quality practices cleanly. Review our transparent policies on the privacy policy page.",
+        links: [{ label: "privacy policy page", href: "/privacy-policy" }],
+      },
+      {
+        question: "Can the software be configured for our specific synthesis or equipment quoting steps?",
+        answer:
+          "Yes. Whether modeling multi-step chemical synthesis routes, FEFO raw-material controls, or multi-currency pharmaceutical engineering equipment quotations, we tailor every workflow to match your plant's actual process. Visit our website development company page in Hyderabad if you also need a customer-facing plant showcase.", // VERIFY: Custom synthesis route configuration
+        links: [{ label: "website development company page", href: "/web-development-hyderabad" }],
       }
     ],
     relatedBlogSlugs: [
@@ -883,10 +1137,10 @@ export const solutionsData: SolutionPageConfig[] = [
     ],
     internalLinks: [
       { label: "Web & Software Services", href: "/services" },
-      { label: "Engineering Services", href: "/services" },
-      { label: "Selected Projects", href: "/projects" },
+      { label: "Software Projects by ZYXEN", href: "/projects" },
       { label: "About ZYXEN", href: "/about" },
-      { label: "Web Development Hyderabad", href: "/web-development-hyderabad" },
+      { label: "Website Development Hyderabad", href: "/web-development-hyderabad" },
+      { label: "Blogs & Guides", href: "/blogs" },
       { label: "Contact Engineering Team", href: "/contact" }
     ]
   }

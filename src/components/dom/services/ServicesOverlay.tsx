@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { siteContent } from "@/content/site";
 import { Breadcrumbs } from "@/components/dom/Breadcrumbs";
+import { FaqAccordion } from "@/components/dom/FaqAccordion";
 
 export function ServicesOverlay() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -93,14 +94,17 @@ export function ServicesOverlay() {
         <div className="hero-entrance pointer-events-auto mb-6">
           <Breadcrumbs items={[{ label: "Services" }]} />
         </div>
-        <p className="hero-entrance text-sm md:text-base text-[#00D9FF] uppercase tracking-[0.3em] font-mono font-bold mb-4 pointer-events-auto">
-          Capacities &amp; Disciplines
+        <p className="hero-entrance text-xs sm:text-sm md:text-base text-[#00D9FF] uppercase tracking-[0.25em] font-mono font-bold mb-4 pointer-events-auto">
+          {siteContent.servicesIntro.eyebrow}
         </p>
-        <h1 className="hero-entrance-delay text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tighter text-[#FFFFFF] mb-6 pointer-events-auto">
-          SOFTWARE &amp; WEB.
+        <h1 className="hero-entrance-delay text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tighter text-[#FFFFFF] mb-4 pointer-events-auto">
+          {siteContent.servicesIntro.headline}
         </h1>
+        <h2 className="hero-entrance-delay text-base sm:text-lg font-mono text-[#00D9FF] mb-4 pointer-events-auto">
+          Web Development and Custom Software Services in Hyderabad
+        </h2>
         <p className="hero-entrance-delay-2 text-base md:text-xl text-[#BFC7D5] max-w-2xl font-light leading-relaxed pointer-events-auto">
-          Explore our tailored development capabilities—from pilot-training exam software and academy fee systems to high-speed business applications and interactive 3D websites.
+          {siteContent.servicesIntro.description}
         </p>
       </section>
 
@@ -157,6 +161,26 @@ export function ServicesOverlay() {
           </section>
         );
       })}
+
+      {/* Services FAQ Section */}
+      <section className="services-section content-visibility-auto w-full px-4 sm:px-6 md:px-24 py-20 flex flex-col items-center">
+        <div className="max-w-4xl w-full pointer-events-auto">
+          <FaqAccordion
+            faqs={siteContent.servicesFaqs}
+            eyebrow="Service & Pricing Questions"
+            heading="Frequently Asked Questions"
+            subtitle="Answers covering our six core services, transparent INR quoting, and project delivery flow."
+          />
+          <div className="mt-12 text-center">
+            <Link
+              href="/contact"
+              className="precision-button inline-flex min-h-[44px] items-center justify-center px-8 py-3.5 rounded-full bg-[#00D9FF] text-black font-bold uppercase tracking-widest text-xs sm:text-sm hover:bg-white transition-colors"
+            >
+              Get a Software Quote &rarr;
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

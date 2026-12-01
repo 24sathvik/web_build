@@ -1,21 +1,20 @@
 # ZYXEN
 
-> ZYXEN is a digital solutions and creative engineering agency based in Hyderabad, India. We design and build high-performance web applications, aviation academy mock exam platforms, pharmaceutical production management software, and custom business automation systems.
+> ZYXEN is a software and web development company in Hyderabad, Telangana, India. We design and build custom web applications, aviation academy software, pharmaceutical batch tracking platforms, and practical business automation systems.
 
 ## Core Capabilities
-- High-Performance Web Engineering: Next.js, React, Tailwind CSS, edge delivery, ultra-fast TTFB, optimized Core Web Vitals, accessible semantic UI.
-- Aviation Academy Software: Pilot mock exam portals configured for DGCA (India), FAA (USA), and EASA (Europe) examination rules, student fee ledgers, admissions CRM, and institute ERP.
-- Production Management Systems: Real-time batch tracking, raw material lot traceability, digital batch records, and multi-unit inventory control for pharmaceutical and bulk drug manufacturers.
-- Cloud & Systems Architecture: Scalable microservices, fault-tolerant database design, API engineering, and automated cloud deployments.
-- Custom Software & Workflow Automation: Business process automation, quotation generation engines, client portals, and bespoke administrative dashboards.
+- Custom Web Platforms: Fast loading websites, clear search visibility, mobile-friendly navigation, and accessible interfaces.
+- Aviation Academy Software India: Online exam portals configured for DGCA (India), FAA (USA), and EASA (Europe) examination patterns, student fee and billing software, admissions management pipelines, and institute ERP.
+- Production Management Software for Pharma: Batch tracking software, raw material lot traceability, quarantine workflows, and yield tracking for pharmaceutical and chemical manufacturers.
+- Business Automation & Custom Software: Quotation engines, invoicing systems, operational dashboards, and team workflow tools tailored to real processes.
 
 ## Key URLs
 - Homepage: https://zyxen.in
 - Aviation Academy Software: https://zyxen.in/aviation-academy-software
-- Engineering & Web Services: https://zyxen.in/services
-- Selected Projects & Systems: https://zyxen.in/projects
+- Web Development & Custom Software Services: https://zyxen.in/services
+- Software Projects by ZYXEN: https://zyxen.in/projects
 - About ZYXEN: https://zyxen.in/about
-- Contact & Inquiries: https://zyxen.in/contact
+- Contact ZYXEN Hyderabad: https://zyxen.in/contact
 - Insights & Blog: https://zyxen.in/blogs
 - RSS Feed: https://zyxen.in/blogs/feed.xml
 - Privacy Policy: https://zyxen.in/privacy-policy
@@ -24,4 +23,3 @@
 - Location: Hyderabad, Telangana, India
 - Email: contact@zyxen.in
 - Phone: +91 70135 58465, +91 98669 42111
-

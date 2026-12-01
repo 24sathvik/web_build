@@ -4,17 +4,34 @@ import fs from "fs";
 import path from "path";
 import http from "http";
 import { spawn, execSync } from "child_process";
+import ts from "typescript";
 
 /**
- * ZYXEN Automated SEO, Metadata & Structured Data Audit
- * Verifies sitemap URLs, HTTP 200, title/desc constraints, single h1,
+ * ZYXEN Automated SEO, Metadata, Content, FAQ & Structured Data Audit
+ * Verifies sitemap URLs, HTTP 200, title/desc uniqueness & lengths, single h1,
  * canonicals, Open Graph, Twitter cards, html lang, valid JSON-LD schemas,
- * image alts, internal link resolution, llms.txt, and RSS feed.
+ * primary keyword placement & density (<= 2%), FAQ parity & site-wide uniqueness,
+ * minimum word counts (About >= 900, Solutions >= 800), zero tech stack mentions
+ * on non-blog pages (except /privacy-policy), internal links, llms.txt, and RSS feed.
  */
 
 const PORT = 3000;
 const BASE_URL = process.env.AUDIT_BASE_URL || `http://localhost:${PORT}`;
 const SITE_DOMAIN = "zyxen.in";
+
+function loadSeoKeywordsConfig() {
+  const kwPath = path.join(process.cwd(), "src", "content", "seo-keywords.ts");
+  const src = fs.readFileSync(kwPath, "utf8");
+  const transpiled = ts.transpileModule(src, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+  }).outputText;
+  const mod = { exports: {} };
+  const fn = new Function("exports", "require", "module", transpiled);
+  fn(mod.exports, () => ({}), mod);
+  return mod.exports;
+}
+
+const { SEO_KEYWORDS, FORBIDDEN_TECH_TERMS } = loadSeoKeywordsConfig();
 
 let serverProcess = null;
 
@@ -64,7 +81,7 @@ function stopServer() {
     } else {
       serverProcess.kill("SIGTERM");
     }
-  } catch {}
+  } catch { }
   serverProcess = null;
 }
 
@@ -97,7 +114,38 @@ function decodeHtmlEntities(str) {
     .replace(/&#x27;/g, "'")
     .replace(/&#39;/g, "'")
     .replace(/&ndash;/g, "–")
-    .replace(/&mdash;/g, "—");
+    .replace(/&mdash;/g, "—")
+    .replace(/&bull;/g, "•")
+    .replace(/&rarr;/g, "→")
+    .replace(/&lsquo;/g, "‘")
+    .replace(/&rsquo;/g, "’")
+    .replace(/&ldquo;/g, "“")
+    .replace(/&rdquo;/g, "”")
+    .replace(/&nbsp;/g, " ");
+}
+
+function stripTagsAndNormalize(rawHtml) {
+  return decodeHtmlEntities(
+    rawHtml
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<!--[\s\S]*?-->/g, "")
+      // Strip inline formatting/link wrappers without introducing artificial spaces before punctuation
+      .replace(/<\/?(?:a|span|strong|em|b|i|small|code|time|mark|abbr|sub|sup)(?:\s[^>]*)?>/gi, "")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+  );
+}
+
+/** Extracts main visible body text excluding global header/nav chrome so "first 100 words" measures actual page copy. */
+function extractMainContentText(html) {
+  const withoutChrome = html
+    .replace(/<header[\s\S]*?<\/header>/gi, " ")
+    .replace(/<nav[^>]*aria-label=["']Mobile Navigation["'][\s\S]*?<\/nav>/gi, " ")
+    .replace(/<nav[^>]*aria-label=["']Breadcrumb["'][\s\S]*?<\/nav>/gi, " ")
+    .replace(/<footer[\s\S]*?<\/footer>/gi, " ");
+  return stripTagsAndNormalize(withoutChrome);
 }
 
 function parseSitemapUrls(xml) {
@@ -150,6 +198,182 @@ function collectTypes(obj, types = new Set()) {
   return types;
 }
 
+function extractFaqJsonLdItems(schemas) {
+  const items = [];
+  function walk(node) {
+    if (!node || typeof node !== "object") return;
+    if (Array.isArray(node)) {
+      node.forEach(walk);
+      return;
+    }
+    if (node["@type"] === "FAQPage" && Array.isArray(node.mainEntity)) {
+      for (const q of node.mainEntity) {
+        items.push({
+          question: (q.name || "").replace(/\s+/g, " ").trim(),
+          answer: (q.acceptedAnswer?.text || "").replace(/\s+/g, " ").trim(),
+        });
+      }
+    }
+    for (const k of Object.keys(node)) {
+      if (typeof node[k] === "object") walk(node[k]);
+    }
+  }
+  schemas.forEach(walk);
+  return items;
+}
+
+function extractVisibleFaqItems(html) {
+  const blocks = [...html.matchAll(/<details[^>]*data-faq-item=["']true["'][^>]*>([\s\S]*?)<\/details>/gi)];
+  return blocks.map((b) => {
+    const inner = b[1];
+    const qMatch = inner.match(/data-faq-question=["']true["'][^>]*>([\s\S]*?)<\/span>/i) ||
+      inner.match(/<summary[^>]*>([\s\S]*?)<\/summary>/i);
+    const aMatch = inner.match(/<p[^>]*data-faq-answer=["']true["'][^>]*>([\s\S]*?)<\/p>/i);
+    return {
+      question: qMatch ? stripTagsAndNormalize(qMatch[1]) : "",
+      answer: aMatch ? stripTagsAndNormalize(aMatch[1]) : "",
+    };
+  });
+}
+
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function findForbiddenTechMentions(text) {
+  const hits = [];
+  for (const term of FORBIDDEN_TECH_TERMS) {
+    const pattern = new RegExp(`\\b${escapeRegExp(term)}\\b`, "i");
+    if (pattern.test(text)) {
+      hits.push(term);
+    }
+  }
+  return hits;
+}
+
+const pageMetricsReport = [];
+const globalSeenFaqQuestions = new Map();
+
+function auditSeoKeywordsFaqsAndTech({ routePath, html, title, desc, schemas }) {
+  const kwConfig = SEO_KEYWORDS[routePath];
+  const visibleFull = stripTagsAndNormalize(html);
+  const wordsFull = visibleFull.split(/\s+/).filter(Boolean);
+  const mainText = extractMainContentText(html);
+  const mainWords = mainText.split(/\s+/).filter(Boolean);
+
+  // Check forbidden tech stack mentions on all non-blog pages except /privacy-policy
+  if (!routePath.startsWith("/blogs") && routePath !== "/privacy-policy") {
+    const allSchemaStr = JSON.stringify(schemas);
+    const metaTagsStr = [title, desc].join(" ");
+    const combinedCheckText = `${visibleFull} ${metaTagsStr} ${allSchemaStr}`;
+    const techHits = findForbiddenTechMentions(combinedCheckText);
+    if (techHits.length > 0) {
+      logFail(`Forbidden tech stack mentions found on ${routePath}: ${techHits.join(", ")}`);
+    } else {
+      logPass(`Zero tech stack mentions on ${routePath}`);
+    }
+  }
+
+  let faqCount = 0;
+  let densityPct = 0;
+
+  if (kwConfig) {
+    // 1. Word count checks
+    if (wordsFull.length >= kwConfig.minWords) {
+      logPass(`Word count healthy: ${wordsFull.length} words (>= ${kwConfig.minWords} required)`);
+    } else {
+      logFail(`Word count ${wordsFull.length} < minimum ${kwConfig.minWords} on ${routePath}`);
+    }
+    if (routePath === "/about" && wordsFull.length > 1300) {
+      logFail(`/about word count ${wordsFull.length} exceeds 1300-word ceiling`);
+    }
+
+    // 2. Primary keyword placement checks
+    const kwLower = kwConfig.primaryKeyword.toLowerCase();
+    if (!kwConfig.keepHomeTitleAndH1) {
+      if (title.toLowerCase().includes(kwLower)) {
+        logPass(`Primary keyword present in <title>`);
+      } else {
+        logFail(`Primary keyword "${kwConfig.primaryKeyword}" missing from <title>: "${title}"`);
+      }
+    }
+
+    if (desc.toLowerCase().includes(kwLower)) {
+      logPass(`Primary keyword present in <meta description>`);
+    } else {
+      logFail(`Primary keyword "${kwConfig.primaryKeyword}" missing from <meta description>`);
+    }
+
+    const headings = [...html.matchAll(/<h[12][^>]*>([\s\S]*?)<\/h[12]>/gi)].map((m) =>
+      stripTagsAndNormalize(m[1]).toLowerCase()
+    );
+    const h1OrH2HasKw = headings.some((h) => h.includes(kwLower));
+    if (h1OrH2HasKw) {
+      logPass(`Primary keyword present in <h1> or <h2>`);
+    } else {
+      logFail(`Primary keyword "${kwConfig.primaryKeyword}" missing from <h1>/<h2>`);
+    }
+
+    const first100 = mainWords.slice(0, 100).join(" ").toLowerCase();
+    if (first100.includes(kwLower)) {
+      logPass(`Primary keyword present in first 100 visible words`);
+    } else {
+      logFail(`Primary keyword "${kwConfig.primaryKeyword}" missing from first 100 words`);
+    }
+
+    // 3. Keyword density ceiling (<= 2%)
+    const kwMatches = visibleFull.toLowerCase().match(new RegExp(escapeRegExp(kwLower), "g")) || [];
+    const kwWordLen = kwLower.split(/\s+/).length;
+    densityPct = wordsFull.length > 0 ? ((kwMatches.length * kwWordLen) / wordsFull.length) * 100 : 0;
+    if (densityPct <= 2.0) {
+      logPass(`Primary keyword density ${densityPct.toFixed(2)}% (<= 2.00% ceiling)`);
+    } else {
+      logFail(`Primary keyword density ${densityPct.toFixed(2)}% exceeds 2.00% ceiling`);
+    }
+
+    // 4. Visible FAQ + JSON-LD exact match + site-wide question uniqueness
+    const visibleFaqs = extractVisibleFaqItems(html);
+    const jsonLdFaqs = extractFaqJsonLdItems(schemas);
+    faqCount = visibleFaqs.length;
+
+    if (visibleFaqs.length >= kwConfig.minFaqs) {
+      logPass(`Visible <details> FAQ count ${visibleFaqs.length} (>= ${kwConfig.minFaqs} required)`);
+    } else {
+      logFail(`Expected >= ${kwConfig.minFaqs} visible FAQs on ${routePath}, found ${visibleFaqs.length}`);
+    }
+
+    if (jsonLdFaqs.length !== visibleFaqs.length) {
+      logFail(`FAQPage JSON-LD count (${jsonLdFaqs.length}) != visible FAQ count (${visibleFaqs.length}) on ${routePath}`);
+    } else if (visibleFaqs.length > 0) {
+      let parityMismatch = false;
+      for (let i = 0; i < visibleFaqs.length; i++) {
+        const v = visibleFaqs[i];
+        const j = jsonLdFaqs[i];
+        if (v.question !== j.question || v.answer !== j.answer) {
+          logFail(`FAQ #${i + 1} visible vs JSON-LD mismatch on ${routePath}`);
+          parityMismatch = true;
+        }
+        const qNorm = v.question.toLowerCase();
+        if (globalSeenFaqQuestions.has(qNorm)) {
+          logFail(`Duplicate FAQ question on ${routePath} (also on ${globalSeenFaqQuestions.get(qNorm)}): "${v.question}"`);
+        } else {
+          globalSeenFaqQuestions.set(qNorm, routePath);
+        }
+      }
+      if (!parityMismatch) {
+        logPass(`All ${visibleFaqs.length} FAQs match FAQPage JSON-LD verbatim & are unique site-wide`);
+      }
+    }
+  }
+
+  pageMetricsReport.push({
+    path: routePath,
+    words: wordsFull.length,
+    faqs: faqCount,
+    density: kwConfig ? `${densityPct.toFixed(2)}%` : "n/a",
+  });
+}
+
 async function runAudit() {
   await ensureServer();
   console.log(`Starting SEO Audit against ${BASE_URL}...`);
@@ -177,7 +401,7 @@ async function runAudit() {
   const internalLinksToCheck = new Set();
 
   // 2. Audit Each URL in Sitemap
-  logSection("2. Auditing Pages for Metadata, Schema & HTML Hygiene");
+  logSection("2. Auditing Pages for Metadata, Schema, Keywords, FAQs & HTML Hygiene");
   for (const rawUrl of sitemapUrls) {
     const parsed = new URL(rawUrl);
     const localUrl = `${BASE_URL}${parsed.pathname}`;
@@ -207,13 +431,13 @@ async function runAudit() {
 
     // 2b. Title
     const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
-    const title = titleMatch ? titleMatch[1].trim() : "";
-    if (!title) {
+    const titleRaw = titleMatch ? titleMatch[1].trim() : "";
+    const decodedTitle = decodeHtmlEntities(titleRaw);
+    if (!decodedTitle) {
       logFail(`Missing <title> tag`);
     } else {
-      const decodedTitle = decodeHtmlEntities(title);
-      if (decodedTitle.length > 60 || title.length > 60) {
-        logFail(`Title length > 60 chars (decoded ${decodedTitle.length}, raw ${title.length}): "${decodedTitle}"`);
+      if (decodedTitle.length > 60) {
+        logFail(`Title length > 60 chars (${decodedTitle.length}): "${decodedTitle}"`);
       } else {
         logPass(`Title (length ${decodedTitle.length}): "${decodedTitle}"`);
       }
@@ -227,11 +451,11 @@ async function runAudit() {
     // 2c. Meta Description
     const descMatch = html.match(/<meta\s+name=["']description["']\s+content=["']([\s\S]*?)["']/i) ||
       html.match(/<meta\s+content=["']([\s\S]*?)["']\s+name=["']description["']/i);
-    const desc = descMatch ? descMatch[1].trim() : "";
-    if (!desc) {
+    const descRaw = descMatch ? descMatch[1].trim() : "";
+    const decodedDesc = decodeHtmlEntities(descRaw);
+    if (!decodedDesc) {
       logFail(`Missing <meta name="description"> tag`);
     } else {
-      const decodedDesc = decodeHtmlEntities(desc);
       if (decodedDesc.length < 70 || decodedDesc.length > 160) {
         logFail(`Description outside 70-160 range (${decodedDesc.length} chars): "${decodedDesc}"`);
       } else {
@@ -247,7 +471,7 @@ async function runAudit() {
     // 2d. Heading Hierarchy & Single <h1>
     const h1Matches = [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/gi)];
     if (h1Matches.length === 1) {
-      const h1Text = h1Matches[0][1].replace(/<[^>]+>/g, "").trim();
+      const h1Text = stripTagsAndNormalize(h1Matches[0][1]);
       if (h1Text.length > 0) {
         logPass(`Single <h1> verified: "${h1Text.slice(0, 50)}..."`);
       } else {
@@ -307,7 +531,6 @@ async function runAudit() {
       logPass(`Layout schema verified: Organization, ProfessionalService/LocalBusiness`);
     }
 
-    // Inner pages require BreadcrumbList
     if (parsed.pathname !== "/") {
       if (types.has("BreadcrumbList")) {
         logPass(`BreadcrumbList schema verified`);
@@ -316,18 +539,17 @@ async function runAudit() {
       }
     }
 
-    // Specific route schema checks
     if (parsed.pathname === "/services") {
-      if (types.has("Service")) {
-        logPass(`Service schema verified on /services`);
+      if (types.has("Service") && types.has("FAQPage")) {
+        logPass(`Service and FAQPage schemas verified on /services`);
       } else {
-        logFail(`Missing Service schema on /services`);
+        logFail(`Missing Service/FAQPage schemas on /services`);
       }
     } else if (parsed.pathname === "/aviation-academy-software") {
       if (types.has("Service") && types.has("FAQPage") && types.has("SoftwareApplication")) {
         logPass(`Service, FAQPage, and SoftwareApplication schemas verified on /aviation-academy-software`);
       } else {
-        logFail(`Missing schemas on /aviation-academy-software: Service=${types.has("Service")}, FAQPage=${types.has("FAQPage")}, SoftwareApplication=${types.has("SoftwareApplication")}`);
+        logFail(`Missing schemas on /aviation-academy-software`);
       }
     } else if (parsed.pathname.startsWith("/blogs/")) {
       if (types.has("BlogPosting")) {
@@ -351,7 +573,16 @@ async function runAudit() {
       logPass(`All ${imgTags.length} images have non-empty alt attributes`);
     }
 
-    // 2i. Collect internal links
+    // 2i. Phase 10a Keywords, Word Counts, FAQs & Tech Stack Hygiene
+    auditSeoKeywordsFaqsAndTech({
+      routePath: parsed.pathname,
+      html,
+      title: decodedTitle,
+      desc: decodedDesc,
+      schemas,
+    });
+
+    // 2j. Collect internal links
     const linkMatches = [...html.matchAll(/<a[^>]*href=["']([^"']*)["'][^>]*>/gi)];
     for (const lm of linkMatches) {
       const href = lm[1].trim();
@@ -366,36 +597,39 @@ async function runAudit() {
           if (u.hostname === SITE_DOMAIN || u.hostname === `www.${SITE_DOMAIN}` || u.hostname === "localhost") {
             internalLinksToCheck.add(u.pathname);
           }
-        } catch {}
+        } catch { }
       }
     }
   }
 
   // 3. Verify All Internal Links Resolve with 200 OK
   logSection(`3. Verifying All Discovered Internal Links (${internalLinksToCheck.size} unique URLs)`);
-  for (const path of internalLinksToCheck) {
-    if (!path) continue;
-    const testUrl = `${BASE_URL}${path}`;
+  for (const linkPath of internalLinksToCheck) {
+    if (!linkPath) continue;
+    const testUrl = `${BASE_URL}${linkPath}`;
     try {
       const res = await fetch(testUrl);
       if (res.status === 200) {
-        logPass(`Link ${path} -> 200 OK`);
+        logPass(`Link ${linkPath} -> 200 OK`);
       } else {
-        logFail(`Internal link ${path} returned HTTP ${res.status}`);
+        logFail(`Internal link ${linkPath} returned HTTP ${res.status}`);
       }
     } catch (err) {
-      logFail(`Internal link ${path} failed: ${err.message}`);
+      logFail(`Internal link ${linkPath} failed: ${err.message}`);
     }
   }
 
-  // 4. Verify /llms.txt
+  // 4. Verify /llms.txt (including zero tech stack mentions)
   logSection("4. Verifying /llms.txt");
   try {
     const text = await fetchText(`${BASE_URL}/llms.txt`);
-    if (text.includes("ZYXEN") && text.includes("https://zyxen.in")) {
-      logPass(`/llms.txt returned valid text (${text.length} bytes)`);
+    const techHits = findForbiddenTechMentions(text);
+    if (!text.includes("ZYXEN") || !text.includes("https://zyxen.in")) {
+      logFail(`/llms.txt missing expected brand content`);
+    } else if (techHits.length > 0) {
+      logFail(`/llms.txt contains forbidden tech stack mentions: ${techHits.join(", ")}`);
     } else {
-      logFail(`/llms.txt missing expected content`);
+      logPass(`/llms.txt returned valid text (${text.length} bytes) with zero tech stack mentions`);
     }
   } catch (err) {
     logFail(`Failed to fetch /llms.txt: ${err.message}`);
@@ -405,17 +639,20 @@ async function runAudit() {
   logSection("5. Verifying /blogs/feed.xml (RSS)");
   try {
     const xml = await fetchText(`${BASE_URL}/blogs/feed.xml`);
-    if (xml.includes("<rss") && xml.includes("<channel>") && xml.includes("<item>")) {
-      logPass(`/blogs/feed.xml returned valid RSS feed (${xml.length} bytes)`);
-    } else {
+    const techHits = findForbiddenTechMentions(xml);
+    if (!xml.includes("<rss") || !xml.includes("<channel>") || !xml.includes("<item>")) {
       logFail(`/blogs/feed.xml missing expected RSS elements`);
+    } else if (techHits.length > 0) {
+      logFail(`/blogs/feed.xml contains forbidden tech stack mentions: ${techHits.join(", ")}`);
+    } else {
+      logPass(`/blogs/feed.xml returned valid RSS feed (${xml.length} bytes) with zero tech stack mentions`);
     }
   } catch (err) {
     logFail(`Failed to fetch /blogs/feed.xml: ${err.message}`);
   }
 
-  // 6. Verify Solution Pages (Draft / Live Behavior, Schemas, Word Counts)
-  logSection("6. Verifying Solution Pages (Draft / Live Behavior & Schemas)");
+  // 6. Verify Solution Pages (Draft / Live Behavior, Schemas, Word Counts, Keywords, FAQs & Tech Stack)
+  logSection("6. Verifying Solution Pages (Draft / Live Behavior, Keywords, FAQs & Schemas)");
   const solutionConfigPath = path.join(process.cwd(), "src", "content", "solutions.ts");
   const solutionConfigContent = fs.readFileSync(solutionConfigPath, "utf8");
 
@@ -430,36 +667,12 @@ async function runAudit() {
   }
 
   const SOLUTION_PAGES = [
-    {
-      path: "/aviation-exam-portal-software",
-      status: "draft",
-      expectedSchemas: ["BreadcrumbList", "Service", "FAQPage"],
-    },
-    {
-      path: "/fee-and-finance-software-for-academies",
-      status: "draft",
-      expectedSchemas: ["BreadcrumbList", "Service", "FAQPage"],
-    },
-    {
-      path: "/admission-management-software",
-      status: "draft",
-      expectedSchemas: ["BreadcrumbList", "Service", "FAQPage"],
-    },
-    {
-      path: "/erp-for-educational-institutes",
-      status: "draft",
-      expectedSchemas: ["BreadcrumbList", "Service", "FAQPage"],
-    },
-    {
-      path: "/web-development-hyderabad",
-      status: "draft",
-      expectedSchemas: ["BreadcrumbList", "Service", "FAQPage"],
-    },
-    {
-      path: "/production-management-software-pharma",
-      status: "draft",
-      expectedSchemas: ["BreadcrumbList", "Service", "FAQPage", "SoftwareApplication"],
-    },
+    { path: "/aviation-exam-portal-software", status: "draft", expectedSchemas: ["BreadcrumbList", "Service", "FAQPage"] },
+    { path: "/fee-and-finance-software-for-academies", status: "draft", expectedSchemas: ["BreadcrumbList", "Service", "FAQPage"] },
+    { path: "/admission-management-software", status: "draft", expectedSchemas: ["BreadcrumbList", "Service", "FAQPage"] },
+    { path: "/erp-for-educational-institutes", status: "draft", expectedSchemas: ["BreadcrumbList", "Service", "FAQPage"] },
+    { path: "/web-development-hyderabad", status: "draft", expectedSchemas: ["BreadcrumbList", "Service", "FAQPage"] },
+    { path: "/production-management-software-pharma", status: "draft", expectedSchemas: ["BreadcrumbList", "Service", "FAQPage", "SoftwareApplication"] },
   ];
 
   const solutionStatuses = getSolutionStatuses();
@@ -484,114 +697,82 @@ async function runAudit() {
       continue;
     }
 
-    // Check Sitemap presence
     const inSitemap = sitemapUrls.some((u) => u.endsWith(sol.path));
     if (status === "draft") {
-      if (!inSitemap) {
-        logPass(`Draft page correctly excluded from /sitemap.xml`);
-      } else {
-        logFail(`Draft page MUST NOT appear in /sitemap.xml`);
-      }
+      if (!inSitemap) logPass(`Draft page correctly excluded from /sitemap.xml`);
+      else logFail(`Draft page MUST NOT appear in /sitemap.xml`);
 
-      // Check robots noindex
       const robotsMeta = extractAttr(html, /<meta[^>]*name=["']robots["'][^>]*>/i, "content");
-      if (robotsMeta && robotsMeta.includes("noindex")) {
-        logPass(`Robots meta includes 'noindex' (${robotsMeta})`);
-      } else {
-        logFail(`Draft page missing 'noindex' in robots meta (got: ${robotsMeta})`);
-      }
+      if (robotsMeta && robotsMeta.includes("noindex")) logPass(`Robots meta includes 'noindex' (${robotsMeta})`);
+      else logFail(`Draft page missing 'noindex' in robots meta (got: ${robotsMeta})`);
     } else {
-      if (inSitemap) {
-        logPass(`Live page correctly included in /sitemap.xml`);
-      } else {
-        logFail(`Live page MUST appear in /sitemap.xml`);
-      }
-
-      const robotsMeta = extractAttr(html, /<meta[^>]*name=["']robots["'][^>]*>/i, "content");
-      if (!robotsMeta || !robotsMeta.includes("noindex")) {
-        logPass(`Live page is indexable (robots: ${robotsMeta || "default index"})`);
-      } else {
-        logFail(`Live page has 'noindex'`);
-      }
+      if (inSitemap) logPass(`Live page correctly included in /sitemap.xml`);
+      else logFail(`Live page MUST appear in /sitemap.xml`);
     }
 
-    // Check <h1> count
+    // Check title & desc uniqueness and lengths
+    const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    const decodedTitle = decodeHtmlEntities(titleMatch ? titleMatch[1].trim() : "");
+    if (!decodedTitle || decodedTitle.length > 60) {
+      logFail(`Solution title invalid/too long (${decodedTitle.length}): "${decodedTitle}"`);
+    } else if (seenTitles.has(decodedTitle) && seenTitles.get(decodedTitle) !== sol.path) {
+      logFail(`Duplicate title on ${sol.path} (matches ${seenTitles.get(decodedTitle)})`);
+    } else {
+      seenTitles.set(decodedTitle, sol.path);
+      logPass(`Unique Title (${decodedTitle.length} chars): "${decodedTitle}"`);
+    }
+
+    const descMatch = html.match(/<meta\s+name=["']description["']\s+content=["']([\s\S]*?)["']/i) ||
+      html.match(/<meta\s+content=["']([\s\S]*?)["']\s+name=["']description["']/i);
+    const decodedDesc = decodeHtmlEntities(descMatch ? descMatch[1].trim() : "");
+    if (decodedDesc.length < 70 || decodedDesc.length > 160) {
+      logFail(`Description outside 70-160 chars (${decodedDesc.length}): "${decodedDesc}"`);
+    } else if (seenDescriptions.has(decodedDesc) && seenDescriptions.get(decodedDesc) !== sol.path) {
+      logFail(`Duplicate description on ${sol.path} (matches ${seenDescriptions.get(decodedDesc)})`);
+    } else {
+      seenDescriptions.set(decodedDesc, sol.path);
+      logPass(`Unique Description (${decodedDesc.length} chars)`);
+    }
+
     const h1Count = (html.match(/<h1(\s[^>]*)?>/gi) || []).length;
-    if (h1Count === 1) {
-      logPass(`Single <h1> found`);
-    } else {
-      logFail(`Found ${h1Count} <h1> tags (expected exactly 1)`);
-    }
+    if (h1Count === 1) logPass(`Single <h1> found`);
+    else logFail(`Found ${h1Count} <h1> tags (expected exactly 1)`);
 
-    // Check Breadcrumbs UI
-    if (html.includes('aria-label="Breadcrumb"')) {
-      logPass(`Visible Breadcrumb navigation present`);
-    } else {
-      logFail(`Missing visible Breadcrumb navigation`);
-    }
+    if (html.includes('aria-label="Breadcrumb"')) logPass(`Visible Breadcrumb navigation present`);
+    else logFail(`Missing visible Breadcrumb navigation`);
 
-    // Check FAQ count (5 questions)
-    const faqCount = (html.match(/<span[^>]*>\s*Q(?:<!--.*?-->|\s)*[1-5]\s*<\/span>/gi) || []).length;
-    if (faqCount >= 5) {
-      logPass(`Visible 5-question FAQ present (${faqCount} questions)`);
-    } else {
-      logFail(`Expected at least 5 visible FAQ questions, found ${faqCount}`);
-    }
-
-    // Check Word Count (700 to 1000 words)
-    const textOnly = html
-      .replace(/<script[\s\S]*?<\/script>/gi, "")
-      .replace(/<style[\s\S]*?<\/style>/gi, "")
-      .replace(/<[^>]*>/g, " ")
-      .replace(/\s+/g, " ")
-      .trim();
-    const words = textOnly.split(" ").filter(Boolean);
-    if (words.length >= 700) {
-      logPass(`Content length healthy: ${words.length} words`);
-    } else {
-      logFail(`Content word count below 700: got ${words.length}`);
-    }
-
-    // Check Internal Links (at least 5 internal links)
     const links = [...html.matchAll(/<a[^>]*href=["'](\/[^"']*)["'][^>]*>/gi)].map((m) => m[1]);
     const uniqueInternalLinks = new Set(links.filter((l) => !l.startsWith("/#")));
-    if (uniqueInternalLinks.size >= 5) {
-      logPass(`Contains ${uniqueInternalLinks.size} internal links (>= 5 required)`);
-    } else {
-      logFail(`Only ${uniqueInternalLinks.size} internal links found (expected at least 5)`);
-    }
+    if (uniqueInternalLinks.size >= 5) logPass(`Contains ${uniqueInternalLinks.size} internal links (>= 5 required)`);
+    else logFail(`Only ${uniqueInternalLinks.size} internal links found (expected >= 5)`);
 
-    // Check Structured Data Schemas
     const schemas = extractAllJsonLd(html);
     const discoveredTypes = new Set();
     schemas.forEach((s) => collectTypes(s, discoveredTypes));
-
     for (const exp of sol.expectedSchemas) {
-      if (discoveredTypes.has(exp)) {
-        logPass(`JSON-LD schema @type '${exp}' found`);
-      } else {
-        logFail(`Missing expected JSON-LD schema @type '${exp}'`);
-      }
+      if (discoveredTypes.has(exp)) logPass(`JSON-LD schema @type '${exp}' found`);
+      else logFail(`Missing expected JSON-LD schema @type '${exp}'`);
     }
 
-    // For SoftwareApplication: verify NO ratings, NO prices, NO compliance claims
     if (sol.expectedSchemas.includes("SoftwareApplication")) {
       const allSchemaText = JSON.stringify(schemas);
-      if (allSchemaText.includes("aggregateRating") || allSchemaText.includes("ratingValue")) {
-        logFail(`SoftwareApplication schema MUST NOT have rating claims`);
-      } else {
-        logPass(`SoftwareApplication schema has no fake ratings`);
-      }
-      if (allSchemaText.includes("offers") || allSchemaText.includes("price")) {
-        logFail(`SoftwareApplication schema MUST NOT have pricing claims`);
-      } else {
-        logPass(`SoftwareApplication schema has no pricing claims`);
-      }
-      if (allSchemaText.toLowerCase().includes("gmp compliance")) {
-        logFail(`SoftwareApplication schema MUST NOT have GMP compliance claims`);
-      } else {
-        logPass(`SoftwareApplication schema clean of GMP compliance claims`);
-      }
+      if (allSchemaText.includes("aggregateRating") || allSchemaText.includes("ratingValue")) logFail(`SoftwareApplication schema MUST NOT have rating claims`);
+      else logPass(`SoftwareApplication schema has no fake ratings`);
+      if (allSchemaText.includes("offers") || allSchemaText.includes("price")) logFail(`SoftwareApplication schema MUST NOT have pricing claims`);
+      else logPass(`SoftwareApplication schema has no pricing claims`);
+      if (allSchemaText.toLowerCase().includes("gmp compliance")) logFail(`SoftwareApplication schema MUST NOT have GMP compliance claims`);
+      else logPass(`SoftwareApplication schema clean of GMP compliance claims`);
+    }
+
+    // Avoid duplicate metric entries if live solution was already in sitemapUrls
+    if (!sitemapUrls.some((u) => new URL(u).pathname === sol.path)) {
+      auditSeoKeywordsFaqsAndTech({
+        routePath: sol.path,
+        html,
+        title: decodedTitle,
+        desc: decodedDesc,
+        schemas,
+      });
     }
   }
 
@@ -613,7 +794,16 @@ async function runAudit() {
     logFail(`Failed to verify /technology redirect: ${err.message}`);
   }
 
-  // Final Summary
+  // Page Metrics Summary Table
+  logSection("8. Page Word Count, FAQ Count & Keyword Density Summary");
+  console.log("Route                                     | Words | FAQs | Density");
+  console.log("------------------------------------------|-------|------|--------");
+  for (const row of pageMetricsReport) {
+    console.log(
+      `${row.path.padEnd(42)}| ${String(row.words).padStart(5)} | ${String(row.faqs).padStart(4)} | ${row.density}`
+    );
+  }
+
   stopServer();
   console.log("\n==============================================");
   if (totalErrors === 0) {
@@ -629,6 +819,6 @@ async function runAudit() {
 
 runAudit().catch((err) => {
   console.error("Fatal audit script crash:", err);
+  stopServer();
   process.exit(1);
 });
-

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { siteContent } from "@/content/site";
 import { aviationStore, useSelectionStore } from "@/lib/sceneSync";
 import { Breadcrumbs } from "@/components/dom/Breadcrumbs";
+import { FaqAccordion } from "@/components/dom/FaqAccordion";
 
 export function AviationOverlay() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -198,36 +199,12 @@ export function AviationOverlay() {
       {/* Frequently Asked Questions (Visible DOM FAQs matching FAQPage schema) */}
       <section className="aviation-section content-visibility-auto w-full min-h-[60vh] flex flex-col items-center justify-center px-6 md:px-16 py-20">
         <div className="max-w-4xl w-full pointer-events-auto">
-          <div className="text-center mb-12">
-            <p className="reveal-text text-xs text-[#00D9FF] uppercase tracking-widest font-mono mb-2">
-              Common Inquiries
-            </p>
-            <h2 className="reveal-text text-3xl sm:text-5xl font-bold text-white mb-4">
-              Frequently Asked Questions
-            </h2>
-            <p className="reveal-text text-[#BFC7D5] max-w-2xl mx-auto text-sm sm:text-base">
-              Everything aviation academies, ground schools, and flight training organizations ask about our software.
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            {aviation.faqs.map((faq) => (
-              <details
-                key={faq.question}
-                className="group glass-panel p-6 rounded-2xl border border-white/20 bg-gradient-to-br from-white/[0.06] via-[#0b162e]/42 to-[#060a16]/52 backdrop-blur-xl open:border-[#00D9FF]/50 transition-colors shadow-[inset_0_1px_1px_rgba(255,255,255,0.18),0_12px_32px_rgba(0,0,0,0.45)]"
-              >
-                <summary className="font-semibold text-base sm:text-lg text-white cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{faq.question}</span>
-                  <span className="text-[#00D9FF] font-mono transition-transform duration-200 group-open:rotate-45 shrink-0 text-xl">
-                    +
-                  </span>
-                </summary>
-                <p className="mt-4 text-[#BFC7D5] text-sm sm:text-base leading-relaxed border-t border-white/5 pt-4">
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
-          </div>
+          <FaqAccordion
+            faqs={aviation.faqs}
+            eyebrow="Common Inquiries"
+            heading="Frequently Asked Questions"
+            subtitle="Everything aviation academies, ground schools, and flight training organizations ask about our software."
+          />
         </div>
       </section>
 

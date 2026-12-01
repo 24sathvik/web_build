@@ -6,29 +6,29 @@ import type { ProjectItem } from "@/content/site";
 
 // Extended tags and capabilities per project for the detail drawer
 const PROJECT_TAGS: Record<string, string[]> = {
-  "exam-portals": ["Next.js", "TypeScript", "PostgreSQL", "DGCA / FAA / EASA", "Timed Engine", "Role-Based Access"],
+  "exam-portals": ["Timed Engine", "Syllabus Mapping", "DGCA / FAA / EASA", "Analytics", "Role-Based Access"],
   "finance-fee": ["Accounting", "Multi-Currency", "Student Fee Ledgers", "GST Invoicing", "Audit Trail"],
   "admissions": ["Admissions Funnel", "Lead Pipeline", "Application Forms", "Status Tracking", "Analytics"],
   "erp-platform": ["Enterprise ERP", "Inventory Sync", "Branch Management", "Access Control", "Multi-Unit"],
-  "pharma-quotation-system": ["Engineering Quoting", "Product Selection", "USD / INR FX", "Branded PDF Engine", "PWA App"],
-  "zyops": ["Operations Management", "Kanban Workflows", "Work-in-Progress", "Accounts & Invoicing"],
-  "goalflow": ["Sprint Tracking", "Team Execution", "Milestone Analytics", "Task Dependencies"],
+  "pharma-quotation-system": ["Engineering Quoting", "Product Selection", "USD / INR FX", "Branded PDF Engine", "Mobile Installable"],
+  "zyops": ["Operations Management", "Workflow Boards", "Work-in-Progress", "Accounts & Invoicing"],
+  "goalflow": ["Goal Tracking", "Team Execution", "Milestone Analytics", "Task Dependencies"],
   "quotation-invoice": ["GST Calculation", "Instant PDF Output", "Invoice Tracking", "Client Follow-ups"],
   "production-management": ["Batch Tracking", "FEFO Inventory", "Pharma / Chemical", "Audit Logging", "Low-Stock Alerts"],
-  "interactive-websites": ["Next.js App Router", "Three.js 3D", "Tailwind CSS", "WCAG 2.1 AA", "SEO-First"],
+  "interactive-websites": ["Fast Loading", "Interactive 3D", "Mobile-First UI", "Accessibility", "Search Visibility"],
 };
 
 const PROJECT_EXTENDED: Record<string, string> = {
   "exam-portals":
-    "A full-scale pilot examination portal engineered for aviation training academies. Features realistic timed mock tests, authority-specific syllabus banks (DGCA, FAA, EASA), negative marking logic, and granular student analytics to prepare candidates for official licensing exams.",
+    "A full-scale pilot examination portal tailored for aviation training academies. Features realistic timed mock tests, authority-specific syllabus banks (DGCA, FAA, EASA), negative marking logic, and granular student analytics to prepare candidates for official licensing exams.",
   "finance-fee":
-    "Comprehensive financial management platform for academies and educational institutions. Handles installment schedules, fee ledgers, automated invoice generation, student payment receipts, and reconciliation with complete audit logging.",
+    "Comprehensive financial management platform for academies and educational institutions. Handles installment schedules, fee ledgers, automated invoice generation, student payment receipts, faculty payslips, and reconciliation with complete audit logging.",
   "admissions":
-    "End-to-end student enquiry and admissions workflow management system. Tracks prospective student leads from first contact through counseling, document submission, entrance exams, and final fee enrollment.",
+    "End-to-end student enquiry and admissions workflow management system. Tracks prospective student leads from first contact through counseling, document submission, entrance tests, and final fee enrollment.",
   "erp-platform":
     "Integrated institutional ERP unifying sales, inventory, batch logistics, and departmental accounting across multi-campus operations with role-based access control.",
   "pharma-quotation-system":
-    "Digital quotation and product specification platform engineered for pharmaceutical machinery manufacturing. Enables sales teams to configure complex equipment, calculate instant landed pricing, generate branded multi-currency PDF quotations, and track approval states.",
+    "Digital quotation and product specification platform built for pharmaceutical machinery manufacturing. Enables sales teams to configure complex equipment, calculate instant landed pricing, generate branded multi-currency PDF quotations, and track approval states.",
   "zyops":
     "Custom operations command center providing unified tracking for work orders, invoicing, team task distribution, client accounts, and real-time operational status.",
   "goalflow":
@@ -36,9 +36,9 @@ const PROJECT_EXTENDED: Record<string, string> = {
   "quotation-invoice":
     "Streamlined quotation and invoicing utility built for growing SMEs. Includes automated GST calculations, customizable invoice themes, PDF export, and payment reminders.",
   "production-management":
-    "Industrial batch tracking and raw-materials ERP tailored for regulated pharma and chemical manufacturing. Implements First-Expired, First-Out (FEFO) material routing, low-stock notifications, and compliance audit trails.",
+    "Industrial batch tracking and raw-materials ERP tailored for pharma and chemical manufacturing. Implements First-Expired, First-Out (FEFO) material routing, low-stock notifications, and chronological audit trails.",
   "interactive-websites":
-    "Bespoke digital brand presences developed with Next.js, WebGL 3D canvas experiences, performant animations, high-contrast accessible typography, and SEO best practices.",
+    "Bespoke digital brand presences built with custom 3D motion experiences, fast page loading, high-contrast accessible typography, and search-ready structure.",
 };
 
 export function ProjectDetailDrawer({

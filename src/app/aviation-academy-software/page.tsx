@@ -1,12 +1,14 @@
 import { pageMetadata } from "@/lib/seo";
+import { SEO_KEYWORDS } from "@/content/seo-keywords";
 import { SITE_URL } from "@/lib/site";
 import { siteContent } from "@/content/site";
 import AviationClient from "./client";
 
+const meta = SEO_KEYWORDS["/aviation-academy-software"];
+
 export const metadata = pageMetadata({
-  title: "Aviation Academy Software India | Exam & ERP | ZYXEN",
-  description:
-    "Software for aviation academies: pilot mock exam portals for DGCA, FAA and EASA, student fee management, admissions pipelines, and academy ERP.",
+  title: meta.title,
+  description: meta.description,
   path: "/aviation-academy-software",
   absoluteTitle: true,
 });

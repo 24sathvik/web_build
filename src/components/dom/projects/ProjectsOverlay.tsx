@@ -4,7 +4,9 @@ import { useRef, useState, useEffect, useCallback, Fragment, type MouseEvent } f
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import type { ProjectItem } from "@/content/site";
+import { siteContent } from "@/content/site";
 import { projectStore, useSelectionStore } from "@/lib/sceneSync";
+import { FaqAccordion } from "@/components/dom/FaqAccordion";
 
 // Client-only dynamic imports to keep initial static route JS transfer strictly <= 250 KB
 const ProjectDetailDrawer = dynamic(
@@ -185,9 +187,8 @@ function ProjectCard({
         />
         <div
           data-spotlight="true"
-          className={`precision-card relative w-full rounded-[15px] md:rounded-[23px] backdrop-blur-none md:backdrop-blur-xl p-6 sm:p-8 md:p-10 ${
-            isHighlighted ? (isAviation ? "shadow-[0_0_36px_rgba(0,217,255,0.28)] border-[#00D9FF]/45" : "shadow-[0_0_36px_rgba(110,91,255,0.28)] border-[#6E5BFF]/45") : ""
-          }`}
+          className={`precision-card relative w-full rounded-[15px] md:rounded-[23px] backdrop-blur-none md:backdrop-blur-xl p-6 sm:p-8 md:p-10 ${isHighlighted ? (isAviation ? "shadow-[0_0_36px_rgba(0,217,255,0.28)] border-[#00D9FF]/45" : "shadow-[0_0_36px_rgba(110,91,255,0.28)] border-[#6E5BFF]/45") : ""
+            }`}
         >
           <div
             className="pointer-events-none absolute inset-0 rounded-[15px] md:rounded-[23px] transition-opacity duration-200"
@@ -366,14 +367,14 @@ export function ProjectsOverlay({
               <span className="text-white/40">/</span>
               <span className="text-white">Projects</span>
             </nav>
-            <p className="text-xs sm:text-sm md:text-base text-[#00D9FF] uppercase tracking-[0.3em] font-mono font-bold mb-4">
-              Portfolio &amp; Selected Systems
+            <p className="text-xs sm:text-sm md:text-base text-[#00D9FF] uppercase tracking-[0.25em] font-mono font-bold mb-4">
+              Portfolio &amp; Case Summaries
             </p>
             <h1 className="text-[clamp(2.25rem,5.5vw,5rem)] font-bold tracking-tighter text-[#FFFFFF] mb-6 leading-tight">
-              SYSTEMS &amp; SITES.
+              SOFTWARE PROJECTS BY ZYXEN
             </h1>
             <p className="text-base sm:text-lg md:text-xl text-[#D8DFEC] max-w-2xl font-light leading-relaxed mb-8">
-              Specialized software and high-performance websites engineered for aviation training academies, growing manufacturers, and modern service businesses.
+              Explore selected software projects by ZYXEN built for aviation training academies, pharmaceutical manufacturers, and growing businesses across India.
             </p>
             <div role="tablist" aria-label="Filter project categories" className="flex flex-wrap gap-2.5 sm:gap-3 justify-center mb-6">
               <button
@@ -465,6 +466,18 @@ export function ProjectsOverlay({
           </Fragment>
         );
       })}
+
+      {/* Projects FAQ Accordion */}
+      <section className="projects-section relative w-full px-4 sm:px-6 md:px-16 py-20 flex flex-col items-center">
+        <div className="max-w-4xl w-full pointer-events-auto">
+          <FaqAccordion
+            faqs={siteContent.projectsFaqs}
+            eyebrow="Portfolio Questions"
+            heading="Frequently Asked Questions"
+            subtitle="Answers on customization, client confidentiality, modular phases, and pricing for our software systems."
+          />
+        </div>
+      </section>
 
       <section className="projects-section relative w-full min-h-[55vh] flex flex-col items-center justify-center text-center px-4 sm:px-6 py-24">
         <div

@@ -1,6 +1,7 @@
 import { solutionsData, type SolutionPageConfig, type SolutionStatus } from "./solutions";
+import type { FaqItem } from "@/components/dom/FaqAccordion";
 
-export type { SolutionPageConfig, SolutionStatus };
+export type { SolutionPageConfig, SolutionStatus, FaqItem };
 export const solutions = solutionsData;
 
 export interface NavItem {
@@ -61,11 +62,6 @@ export interface AviationModule {
   features: string[];
 }
 
-export interface AviationFAQ {
-  question: string;
-  answer: string;
-}
-
 export interface SiteContent {
   brand: {
     name: string;
@@ -100,13 +96,29 @@ export interface SiteContent {
       primaryButton: string;
       secondaryButton: string;
     };
+    faqs: FaqItem[];
   };
   about: {
     tag: string;
     headline: string;
     intro: string;
+    whoWeAreTitle: string;
+    whoWeAreParagraphs: string[];
+    audiencesTitle: string;
+    audiences: {
+      index: string;
+      title: string;
+      description: string;
+      href: string;
+      linkLabel: string;
+    }[];
     storyTitle: string;
     storyBody: string;
+    processSteps: {
+      number: string;
+      title: string;
+      description: string;
+    }[];
     quote: string;
     pillarsTitle: string;
     pillars: {
@@ -114,9 +126,19 @@ export interface SiteContent {
       title: string;
       description: string;
     }[];
+    areasTitle: string;
+    areasBody: string[];
+    exclusionsTitle: string;
+    exclusionsList: string[];
+    faqs: FaqItem[];
+  };
+  servicesIntro: {
+    eyebrow: string;
+    headline: string;
+    description: string;
   };
   services: ServiceItem[];
-  projects: ProjectItem[];
+  servicesFaqs: FaqItem[];
   projectGroups: {
     aviation: {
       title: string;
@@ -127,6 +149,8 @@ export interface SiteContent {
       subtitle: string;
     };
   };
+  projects: ProjectItem[];
+  projectsFaqs: FaqItem[];
   regulators: {
     list: RegulatorItem[];
     note: string;
@@ -153,7 +177,12 @@ export interface SiteContent {
       description: string;
       buttonText: string;
     };
-    faqs: AviationFAQ[];
+    faqs: FaqItem[];
+  };
+  contactPage: {
+    stepsTitle: string;
+    steps: { number: string; title: string; description: string }[];
+    faqs: FaqItem[];
   };
   budgetOptions: string[];
   form: {
@@ -202,16 +231,16 @@ export const siteContent: SiteContent = {
     hero: {
       headline: "ENGINEERING EXPERIENCES.",
       subHeadline:
-        "Software for aviation academies and growing businesses: exam portals, fee and finance systems, admissions, ERP and high-performance websites.",
+        "ZYXEN is a software development company in Hyderabad building aviation academy software, exam portals, fee systems, admissions tools, ERP, and fast websites across India.",
       primaryCta: "Start a project",
       secondaryCta: "Browse Portfolio",
-      aviationCta: "Aviation Academy Systems",
+      aviationCta: "Aviation Academy Software",
     },
     mission: {
       tag: "The Zyxen Standard",
-      heading: "Bridging the gap between reliable computing and human-centred design.",
+      heading: "A software development company in Hyderabad bridging reliability and design.",
       description:
-        "Most business software forces a compromise: fast and dependable but difficult to use, or modern-looking but fragile. At Zyxen, we engineer web platforms and business systems that remove that compromise—delivering dependable uptime, clear workflows, and refined user interfaces.",
+        "Most business tools force a trade-off between rigid spreadsheets and fragile interfaces. As a web development company Hyderabad teams rely on for custom software development India wide, we deliver clear workflows, strong speed, and tailored operational platforms.",
     },
     capabilities: {
       heading: "Capabilities",
@@ -229,67 +258,249 @@ export const siteContent: SiteContent = {
         {
           title: "Modern Web Applications",
           description:
-            "Accessible, responsive websites and interactive 3D interfaces built with clean code and search visibility.",
+            "Accessible, responsive websites and interactive 3D interfaces designed for quick loading and strong search visibility.",
         },
       ],
     },
     cta: {
       heading: "LET'S BUILD TOGETHER.",
       description:
-        "Whether you need an aviation academy portal, a tailored operational tool, or an interactive website, partner with Zyxen to build software fitted to your business.",
+        "Whether you need specialized aviation academy software, tailored business automation, or an interactive website, partner with our Hyderabad engineering team.",
       primaryButton: "Start a project",
       secondaryButton: "View Capabilities",
     },
+    faqs: [
+      {
+        question: "What does ZYXEN build as a Hyderabad software agency?",
+        answer:
+          "ZYXEN builds custom business applications, operational dashboards, automated quotation tools, high-speed corporate websites, and specialized aviation academy software. Every system is scoped directly around your daily workflows, staff roles, and business goals rather than forcing rigid off-the-shelf software templates. You can explore our complete offerings on the services page.",
+        links: [
+          { label: "aviation academy software", href: "/aviation-academy-software" },
+          { label: "services page", href: "/services" },
+        ],
+      },
+      {
+        question: "Do you work with aviation training institutes outside Hyderabad?",
+        answer:
+          "Yes. While our engineering team operates from Hyderabad, Telangana, we serve flight schools, ground training academies, educational institutes, and manufacturers across India as well as remotely worldwide. Communication stays structured through video walkthroughs, written specifications, and staged previews before rollout. Visit our aviation solutions page to review available academy modules.",
+        links: [{ label: "aviation solutions page", href: "/aviation-academy-software" }],
+      },
+      {
+        question: "How much does custom software or website development cost at ZYXEN?",
+        answer:
+          "Project costs depend directly on your functional scope, number of user roles, integrations, and custom workflows required. After an initial discovery call to map every screen and business rule, we provide a clear written estimate in INR with itemized milestones before work starts. Reach out through our contact page to request a tailored quote.",
+        links: [{ label: "contact page", href: "/contact" }],
+      },
+      {
+        question: "Can ZYXEN build software for manufacturing and small businesses too?",
+        answer:
+          "Yes. Alongside aviation training academies, we engineer tailored production management software for pharma manufacturers, multi-currency quotation tools, inventory tracking boards, and GST-ready billing systems for growing businesses. You can see examples of our delivery focus and system capabilities across our selected software projects.",
+        links: [
+          { label: "production management software for pharma", href: "/production-management-software-pharma" },
+          { label: "selected software projects", href: "/projects" },
+        ],
+      },
+      {
+        question: "Why choose custom web software instead of generic ready-made tools?",
+        answer:
+          "Custom software models your exact fee instalments, exam patterns, quotation rules, and staff permissions without forcing awkward spreadsheet workarounds or charging ongoing per-student subscription surcharges as you grow. Teams save daily administrative hours because every button matches their real process. Read more about our engineering approach on the about page.",
+        links: [{ label: "about page", href: "/about" }],
+      },
+      {
+        question: "How do we start a new project discussion with your team?",
+        answer:
+          "You can start by sharing a brief outline of your website, exam engine, or workflow requirements via our online inquiry form, email, or phone. We review your current process, clarify practical priorities, and schedule a focused walkthrough before preparing a written proposal. Send your inquiry today through the contact page.",
+        links: [{ label: "contact page", href: "/contact" }],
+      },
+    ],
   },
   about: {
-    tag: "Hyderabad Web & Software Agency",
+    tag: "Hyderabad Software & Web Agency",
     headline: "ABOUT ZYXEN",
     intro:
-      "ZYXEN is an independent web development and software engineering agency based in Hyderabad, Telangana. We build custom software, pilot exam portals, fee and finance systems, admissions pipelines, and interactive websites for aviation academies, growing manufacturers, and modern businesses.", // VERIFY: Hyderabad base and agency scope
-    storyTitle: "How We Work",
+      "ZYXEN is an independent software and web development company in Hyderabad, Telangana, India. We build dependable websites, custom business software, workflow automation, and specialized aviation academy software for training institutes, manufacturers, and growing teams across India.", // VERIFY: Hyderabad base and agency scope
+    whoWeAreTitle: "A Software and Web Development Company in Hyderabad",
+    whoWeAreParagraphs: [
+      "ZYXEN is an engineering and design studio focused on turning manual spreadsheets, fragmented forms, and slow templates into unified web software that people actually enjoy using every day.", // VERIFY: Engineering focus on replacing fragmented spreadsheets
+      "Many organisations face an unnecessary divide between visual polish and operational reliability. Off-the-shelf templates look generic and break when custom business logic is introduced, while legacy internal portals feel sluggish and confusing on mobile screens.",
+      "From our base in Hyderabad, we work directly with founders, academy directors, plant supervisors, and operations managers to map real day-to-day workflows before writing a line of software. Instead of handing off communication through layers of non-technical account managers, the team designing and building your platform stays engaged from initial discovery through post-launch support.", // VERIFY: Direct collaboration between clients and builders
+    ],
+    audiencesTitle: "What We Build & For Whom",
+    audiences: [
+      {
+        index: "01",
+        title: "Aviation Academies & Flight Schools",
+        description:
+          "Pilot mock exam portals configured for DGCA, FAA, and EASA syllabus rules, multi-stage student fee ledgers, faculty payslips, admissions tracking, and academy ERP modules built for pilot training operations.", // VERIFY: Aviation academy modules
+        href: "/aviation-academy-software",
+        linkLabel: "Explore Aviation Software",
+      },
+      {
+        index: "02",
+        title: "Educational & Coaching Institutes",
+        description:
+          "Structured enquiry-to-enrolment pipelines, document verification checklists, fee instalment schedules, classroom timetables, and student assessment tools tailored for colleges and coaching centres.", // VERIFY: Educational institute systems
+        href: "/erp-for-educational-institutes",
+        linkLabel: "View Institute ERP",
+      },
+      {
+        index: "03",
+        title: "Pharma & Equipment Manufacturers",
+        description:
+          "Batch manufacturing records, raw material lot traceability, quarantine holds, yield variance monitoring, and multi-currency equipment quotation generators engineered for plant and sales teams.", // VERIFY: Pharma and manufacturing platforms
+        href: "/production-management-software-pharma",
+        linkLabel: "Explore Pharma Systems",
+      },
+      {
+        index: "04",
+        title: "Small & Growing Businesses",
+        description:
+          "Custom business websites designed for mobile speed and clear search visibility, interactive product showcases, GST-formatted quotation and invoice tools, and workflow automation boards.", // VERIFY: Small business systems and websites
+        href: "/web-development-hyderabad",
+        linkLabel: "See Web Development",
+      },
+    ],
+    storyTitle: "How a Project Works",
     storyBody:
-      "ZYXEN develops pilot exam portals, fee and finance systems, admissions pipelines, and operations software for aviation academies and institutes. We also engineer custom web applications, workflow automation tools, and high-performance websites for growing businesses.", // VERIFY: What ZYXEN builds and for whom
-    quote: "Clear specifications, focused software, and direct engineering support.",
-    pillarsTitle: "Our Working Principles",
-    pillars: [
+      "Every engagement follows six clear phases—from mapping your real business rules and pricing milestones to staged reviews and smooth long-term support—so expectations stay aligned without guesswork.", // VERIFY: Six-phase delivery workflow
+    processSteps: [
       {
         number: "01",
-        title: "Clear Scope",
+        title: "Discover",
         description:
-          "Detailed technical specifications, itemized deliverables, and agreed milestones before any code is written, ensuring no surprise costs or misaligned expectations.",
+          "We listen to how your team currently works—reviewing spreadsheets, fee rules, question banks, paper batch forms, or your existing website—to uncover daily bottlenecks and exact goals.",
       },
       {
         number: "02",
-        title: "Fast Delivery",
+        title: "Plan",
         description:
-          "Working software deployed iteratively in weeks rather than months, so academy administrators and business teams can test and refine workflows early.",
+          "We organize user roles, screen maps, core modules, data relationships, and a clear written specification along with an itemized written estimate in INR before development begins.", // VERIFY: Written specification and estimate before build
       },
       {
         number: "03",
-        title: "Long-Term Support",
+        title: "Design",
         description:
-          "Direct, ongoing communication with the engineers who built your platform for maintenance, compliance rule adjustments, and feature additions.", // VERIFY: Ongoing maintenance support
+          "We create clean, high-contrast interfaces tailored for desktop desks, office laptops, and mobile phones, prioritizing readable typography, accessible navigation, and minimal friction for staff and customers.",
+      },
+      {
+        number: "04",
+        title: "Build",
+        description:
+          "Software modules are built iteratively in staged previews so your key stakeholders can click through working workflows early, confirm calculation logic, and suggest practical refinements.", // VERIFY: Iterative staged previews
+      },
+      {
+        number: "05",
+        title: "Launch",
+        description:
+          "Once verified with sample test data and real scenarios, we migrate initial records, set up live domain routing, verify search indexing and security checks, and walk your staff through daily operation.", // VERIFY: Data onboarding and staff walkthrough at launch
+      },
+      {
+        number: "06",
+        title: "Support",
+        description:
+          "After launch, the same team remains accessible to update syllabus patterns, refine tax fields, monitor speed, and build additional modules as your organisation grows.", // VERIFY: Post-launch maintenance and rule adjustments
       },
     ],
+    quote: "Clear written specifications, dependable software, and direct communication.",
+    pillarsTitle: "Why Teams Choose Us",
+    pillars: [
+      {
+        number: "01",
+        title: "Clear Written Scope",
+        description:
+          "Every feature, user permission, and deliverable is documented upfront in plain language so there are zero surprise changes halfway through a build.", // VERIFY: Upfront written project scope
+      },
+      {
+        number: "02",
+        title: "One Point of Contact",
+        description:
+          "You communicate directly with one dedicated lead connected to the people designing and building your platform—eliminating lost details in long agency chains.", // VERIFY: Single point of contact workflow
+      },
+      {
+        number: "03",
+        title: "Written Estimates First",
+        description:
+          "After our initial requirements discussion, we provide a transparent written cost and milestone estimate in INR tailored to your exact scope before you commit.", // VERIFY: Written estimate in INR after discovery
+      },
+      {
+        number: "04",
+        title: "No Ongoing User Tax",
+        description:
+          "Unlike commercial subscriptions that charge higher recurring fees as your student count or staff roster grows, our custom systems are built to scale with your business.", // VERIFY: No per-student subscription lock-in model
+      },
+    ],
+    areasTitle: "Areas Served",
+    areasBody: [
+      "Our core studio is located in Hyderabad, Telangana, India. We work closely in person or remotely with businesses across HITEC City, Gachibowli, Madhapur, Secunderabad, and industrial estates around Hyderabad.",
+      "Beyond Telangana, we regularly partner remotely with aviation academies, training centres, and manufacturers across India—as well as international flight training organisations looking for reliable software delivery with clear communication.", // VERIFY: Serving Hyderabad, Telangana, India, and remote global clients
+    ],
+    exclusionsTitle: "What We Do Not Do",
+    exclusionsList: [
+      "We do not sell mass-produced, bloated website templates stitched together with dozens of fragile third-party plugins.",
+      "We do not claim regulatory approval or certification from authorities such as DGCA, FAA, EASA, or pharmaceutical regulators—our software is engineered and configured to follow their published patterns and your internal rules.",
+      "We do not make false timeline guarantees, fabricated traffic promises, or vague SEO ranking guarantees before inspecting your project requirements.",
+      "We do not display client names or confidential internal metrics publicly without explicit permission, protecting every partner's competitive privacy.",
+    ],
+    faqs: [
+      {
+        question: "Who is behind ZYXEN and where is the company based?",
+        answer:
+          "ZYXEN is an independent software engineering and web design studio operating from Hyderabad, Telangana, India. Our builders and designers work directly with aviation academies, educational institutes, pharma manufacturers, and local businesses to craft custom web applications and fast websites. Visit our contact page to connect directly with our Hyderabad team.",
+        links: [{ label: "contact page", href: "/contact" }],
+      },
+      {
+        question: "Does ZYXEN offer off-the-shelf software or custom builds?",
+        answer:
+          "We specialize in custom-fitted software built around your real operations rather than rigid, one-size-fits-all templates. For aviation institutes, we offer modular building blocks—mock exam portals, student fee ledgers, admissions CRM, and ERP—configured cleanly to match your rules. You can review these modules on our aviation academy software page.",
+        links: [{ label: "aviation academy software page", href: "/aviation-academy-software" }],
+      },
+      {
+        question: "How does ZYXEN handle project pricing and estimates?",
+        answer:
+          "Pricing depends strictly on project scope, user roles, integrations, and custom workflows. Rather than guessing upfront, we review your workflows in a focused call and send a written estimate in INR breaking down deliverables and payment milestones. Check our services page or contact us to get started.",
+        links: [
+          { label: "services page", href: "/services" },
+          { label: "contact us", href: "/contact" },
+        ],
+      },
+      {
+        question: "What happens if our business requirements change after launch?",
+        answer:
+          "Custom software is meant to adapt alongside your organisation. Because our modular platforms belong cleanly to your workflow rather than locked third-party templates, our team supports post-launch updates, syllabus adjustments, new reports, and extra modules as needed. Explore our custom work on the projects page.",
+        links: [{ label: "projects page", href: "/projects" }],
+      },
+      {
+        question: "Can academies and companies outside Telangana work with ZYXEN?",
+        answer:
+          "Yes. While we meet Hyderabad and Telangana clients in person when convenient, our discovery calls, staged demos, training walkthroughs, and support workflows are designed for seamless remote collaboration across India and globally. See all supported systems on our web development services overview.",
+        links: [{ label: "web development services overview", href: "/services" }],
+      },
+    ],
+  },
+  servicesIntro: {
+    eyebrow: "Capabilities & Outcomes",
+    headline: "SOFTWARE & WEB.",
+    description:
+      "Tailored website development, business automation, technical SEO services, and academy platforms built around speed and measurable results.",
   },
   services: [
     {
       id: "website-development",
       number: "01",
-      name: "Website Development",
+      name: "Website Development & SEO Services",
       description:
-        "Fast, responsive websites built with modern web frameworks to present your business clearly and convert visitors into enquiries.",
-      highlights: ["Next.js & TypeScript", "Search Optimization", "Mobile-first Layout", "Fast Page Speeds"],
-      linkUrl: "/contact",
-      linkText: "Discuss a Website",
+        "Fast, mobile-friendly website development and technical SEO services built to present your brand clearly, rank cleanly in search, and convert visitors into genuine buyer enquiries.",
+      highlights: ["Fast Loading Pages", "Search Visibility", "Mobile-First Layout", "Easy Team Updates"],
+      linkUrl: "/web-development-hyderabad",
+      linkText: "Explore Website Development",
     },
     {
       id: "interactive-3d",
       number: "02",
       name: "Interactive 3D Websites",
       description:
-        "Engaging 3D and motion-driven web experiences that showcase high-value products and modern brands without sacrificing load time.",
-      highlights: ["WebGL & Three.js", "Smooth GSAP Motion", "Hardware-optimized", "Immersive Visuals"],
+        "Engaging 3D and motion-driven web experiences that showcase high-value engineering products and modern brands smoothly without slowing down mobile devices.",
+      highlights: ["3D Product Showcases", "Smooth Scroll Motion", "Responsive Interaction", "Fast Initial Load"],
       linkUrl: "/projects#interactive-websites",
       linkText: "View Interactive Sites",
     },
@@ -298,28 +509,28 @@ export const siteContent: SiteContent = {
       number: "03",
       name: "Custom Software & Web Apps",
       description:
-        "Tailored web applications built around your exact operational workflows, team roles, and internal business rules.", // VERIFY: Custom operational software
-      highlights: ["Role-based Access", "Authenticated APIs", "Operational Portals", "Custom Dashboards"], // VERIFY: Custom operational portals
+        "Tailored web applications built around your exact operational workflows, department permissions, and internal business rules without rigid template compromises.", // VERIFY: Custom operational software
+      highlights: ["Role-Based Access", "Operational Portals", "Custom Dashboards", "Structured Reports"], // VERIFY: Custom operational portals
       linkUrl: "/projects#zyops",
       linkText: "Explore Custom Systems",
     },
     {
       id: "business-automation",
       number: "04",
-      name: "Business Automation",
+      name: "Business Automation Systems",
       description:
-        "Practical automation pipelines that connect internal tools, reduce manual data entry, and speed up turnaround times.", // VERIFY: Automation pipelines
-      highlights: ["System Integration", "Notification Pipelines", "Reduced Data Entry", "Audit Logging"], // VERIFY: System integration and logging
-      linkUrl: "/projects#goalflow",
-      linkText: "See Automation Tools",
+        "Practical business automation workflows that connect quotations, billing, batch records, and notifications to reduce repetitive manual data entry.", // VERIFY: Automation pipelines
+      highlights: ["Quotation Workflows", "Automated Alerts", "Reduced Data Entry", "Activity Logs"], // VERIFY: System integration and logging
+      linkUrl: "/production-management-software-pharma",
+      linkText: "See Automation Systems",
     },
     {
       id: "exam-admissions",
       number: "05",
       name: "Exam Portals & Admissions Systems",
       description:
-        "Online test-prep and student intake platforms configured to follow regulatory exam patterns and institutional admissions steps.", // VERIFY: Pilot mock exam portals and academy admissions deployments
-      highlights: ["Regulatory Exam Patterns", "Timed Simulations", "Enquiry Pipeline", "Student Performance Logs"], // VERIFY: Exam simulation and intake highlights
+        "Online test-prep engines and student admission pipelines configured to follow aviation regulatory exam patterns and institutional document review steps.", // VERIFY: Pilot mock exam portals and academy admissions deployments
+      highlights: ["Regulatory Exam Patterns", "Timed Simulations", "Enquiry Pipeline", "Student Scorecards"], // VERIFY: Exam simulation and intake highlights
       linkUrl: "/aviation-academy-software",
       linkText: "View Aviation & Exam Systems",
     },
@@ -328,10 +539,66 @@ export const siteContent: SiteContent = {
       number: "06",
       name: "ERP, Finance & Fee Management",
       description:
-        "Centralized systems for fee collection, student billing, quotation generation, inventory sync, and GST-ready invoicing.", // VERIFY: Academy fee collection and quotation system implementation
-      highlights: ["Student Fee Ledgers", "GST Invoicing Layouts", "Stock & Inventory", "Audit Trail"], // VERIFY: Fee ledgers and invoicing layouts
-      linkUrl: "/aviation-academy-software",
+        "Centralized platforms for student fee collection, instalment billing, faculty payslip software, quotation generation, inventory sync, and GST-formatted invoicing.", // VERIFY: Academy fee collection and quotation system implementation
+      highlights: ["Student Fee Ledgers", "GST Invoice Layouts", "Stock & Inventory", "Audit Trail"], // VERIFY: Fee ledgers and invoicing layouts
+      linkUrl: "/fee-and-finance-software-for-academies",
       linkText: "View Fee & ERP Modules",
+    },
+  ],
+  servicesFaqs: [
+    {
+      question: "What does your website development and SEO services package include?",
+      answer:
+        "Our website development service includes custom design tailored to your brand, clean mobile-responsive layouts, fast page loading, clear enquiry forms, and foundational SEO services such as structured schema markup, semantic headings, clean URLs, and self-referencing canonicals. Every site is engineered so your team can update articles easily. Read full details on our Hyderabad website development page.",
+      links: [{ label: "Hyderabad website development page", href: "/web-development-hyderabad" }],
+    },
+    {
+      question: "Do interactive 3D websites work smoothly on mobile phones without slowing down?",
+      answer:
+        "Yes. We build interactive 3D visuals with lightweight fallback scenes and device-aware quality scaling so pages paint their headlines and calls-to-action immediately on phones, tablets, and older laptops before rendering subtle 3D layers in the background. You can browse live interactive examples in our software projects portfolio.",
+      links: [{ label: "software projects portfolio", href: "/projects" }],
+    },
+    {
+      question: "When should a business invest in custom software instead of spreadsheets?",
+      answer:
+        "When multiple staff members edit shared spreadsheets, lose quotation versions, miss payment follow-ups, or struggle to audit inventory changes, custom software removes manual errors immediately. A role-restricted web application keeps every team member looking at accurate live figures from any browser. Learn more about how we scope software on our about page.",
+      links: [{ label: "about page", href: "/about" }],
+    },
+    {
+      question: "How can business automation help reduce manual data entry for small teams?",
+      answer:
+        "Business automation connects steps that teams currently copy by hand—such as moving an enrolled student directly from admissions into the fee ledger, converting equipment selections into branded PDF quotations, or calculating production yields automatically from raw material dispensing logs. Review our industrial tracking approach on our pharma production management page.",
+      links: [{ label: "pharma production management page", href: "/production-management-software-pharma" }],
+    },
+    {
+      question: "How are your exam portals and admissions systems tailored for institutes?",
+      answer:
+        "Instead of forcing flight schools and coaching academies into generic quiz tools, we configure syllabus categories, subject timers, optional negative marking, passing benchmarks, and custom applicant document checklists around your specific program rules. Explore all capabilities on our aviation exam portal and admission software pages.",
+      links: [
+        { label: "aviation exam portal", href: "/aviation-exam-portal-software" },
+        { label: "admission software", href: "/admission-management-software" },
+      ],
+    },
+    {
+      question: "Can your ERP and fee software manage multi-stage payments and payslips?",
+      answer:
+        "Yes. Our finance and ERP systems track individual student fee ledgers across ground school, simulator hours, and flying instalments alongside GST-formatted invoices, overdue reminders, and faculty payslip generation. Modules can launch together or step-by-step depending on your academy priorities. View our fee management and institute ERP solutions.",
+      links: [
+        { label: "fee management", href: "/fee-and-finance-software-for-academies" },
+        { label: "institute ERP", href: "/erp-for-educational-institutes" },
+      ],
+    },
+    {
+      question: "How does ZYXEN price custom web development and software projects?",
+      answer:
+        "Project pricing depends on scope—how many screens, user roles, workflows, and external integrations your system requires. After a structured discovery discussion to document exact requirements, we prepare an itemized written estimate in INR with transparent milestone payments before any build starts. Visit our contact page to request a project quote.",
+      links: [{ label: "contact page", href: "/contact" }],
+    },
+    {
+      question: "What does your software delivery process look like from start to launch?",
+      answer:
+        "Every build moves through six transparent stages: discovering your current bottlenecks, planning screen specs and user permissions, designing accessible interfaces, building in previewable stages, launching with verified sample data, and supporting updates post-launch. You work with one consistent contact throughout. Review our full six-step process on the about page.",
+      links: [{ label: "about page", href: "/about" }],
     },
   ],
   projectGroups: {
@@ -357,6 +624,7 @@ export const siteContent: SiteContent = {
         "negative marking",
         "instant analytics",
       ],
+      href: "/aviation-exam-portal-software",
     },
     {
       id: "finance-fee",
@@ -365,6 +633,7 @@ export const siteContent: SiteContent = {
       group: "aviation",
       badge: "Aviation Academy",
       features: ["ledger", "invoicing", "audit trail"],
+      href: "/fee-and-finance-software-for-academies",
     },
     {
       id: "admissions",
@@ -373,6 +642,7 @@ export const siteContent: SiteContent = {
       group: "aviation",
       badge: "Academy & Institute",
       features: ["applications", "status pipeline", "reports"],
+      href: "/admission-management-software",
     },
     {
       id: "erp-platform",
@@ -381,11 +651,13 @@ export const siteContent: SiteContent = {
       group: "aviation",
       badge: "Institute ERP",
       features: ["multi-unit", "roles", "inventory sync"],
+      href: "/erp-for-educational-institutes",
     },
     {
       id: "pharma-quotation-system",
       name: "Pharmaceutical Engineering Quotation System",
-      tagline: "A digital quotation management platform designed for pharmaceutical engineering equipment businesses, supporting product selection, pricing calculations, multi-currency quotations, branded PDF generation and quotation tracking.",
+      tagline:
+        "A digital quotation management platform designed for pharmaceutical engineering equipment businesses, supporting product selection, pricing calculations, multi-currency quotations, branded PDF generation and quotation tracking.",
       group: "business",
       badge: "Pharma",
       features: [
@@ -428,14 +700,48 @@ export const siteContent: SiteContent = {
       group: "business",
       badge: "Manufacturing ERP",
       features: ["batch deduction", "FEFO", "audit trail", "low-stock alerts"],
+      href: "/production-management-software-pharma",
     },
     {
       id: "interactive-websites",
       name: "Interactive Websites",
-      tagline: "High-performance Next.js sites with 3D and motion", // VERIFY: Interactive 3D and motion web projects
+      tagline: "High-speed interactive websites with 3D visuals and smooth motion", // VERIFY: Interactive 3D and motion web projects
       group: "business",
       badge: "Web presences",
-      features: ["fast loading", "SEO-first"],
+      features: ["fast loading", "search visibility"],
+      href: "/web-development-hyderabad",
+    },
+  ],
+  projectsFaqs: [
+    {
+      question: "Are the software projects shown here customizable for our workflows?",
+      answer:
+        "Yes. Every system showcased across our portfolio reflects operational architecture that we adapt cleanly around each organisation's fee schedules, syllabus patterns, approval chains, and branding. Rather than forcing fixed templates, we adjust data fields, reports, and permissions before deployment. Discuss your exact fit on our contact page.",
+      links: [{ label: "contact page", href: "/contact" }],
+    },
+    {
+      question: "Why do these portfolio case summaries avoid listing client company names?",
+      answer:
+        "ZYXEN protects the commercial confidentiality of every partner we serve. Instead of broadcasting client names or private operational data, we describe system capabilities, problem structures, and workflow design patterns honestly—such as aviation ground schools and pharmaceutical engineering equipment businesses. You can read our privacy principles on the about page.",
+      links: [{ label: "about page", href: "/about" }],
+    },
+    {
+      question: "Can we deploy just one project module first, such as exam practice or quoting?",
+      answer:
+        "Yes. Organisations regularly begin with a single high-impact module—for example, a DGCA and FAA mock test engine or a pharmaceutical equipment quotation generator—before connecting billing or ERP dashboards later. Modular architecture prevents upfront complexity. Explore our phased capabilities on the services page.",
+      links: [{ label: "services page", href: "/services" }],
+    },
+    {
+      question: "How much does a custom system similar to these software projects cost?",
+      answer:
+        "Cost depends on feature depth, custom PDF formats, user permission levels, and whether historical spreadsheet data needs migration. After walking through your exact requirements, we prepare an itemized written estimate in INR prior to starting development. Submit your scope through our contact page to receive an estimate.",
+      links: [{ label: "contact page", href: "/contact" }],
+    },
+    {
+      question: "Do ZYXEN systems include support for GST invoicing and Indian currency?",
+      answer:
+        "Yes. Our billing, quotation, and fee ledger tools support INR pricing alongside optional USD conversions, standard GST fields (SAC codes, CGST, SGST, IGST), and clean PDF exports formatted for accounting reconciliation. See detailed module breakdowns on our fee management software page.",
+      links: [{ label: "fee management software page", href: "/fee-and-finance-software-for-academies" }],
     },
   ],
   regulators: {
@@ -447,18 +753,18 @@ export const siteContent: SiteContent = {
     note: "Configured to follow the exam pattern and rules of DGCA (India), FAA (USA), EASA (Europe), and other authorities on request.", // VERIFY: Exam portal rule sets configurable per authority
   },
   aviation: {
-    badge: "Specialized Aviation Academy Software",
-    headline: "Aviation Academy Software",
-    subHeadline: "Exam Portals, Student Fee Management, Admissions & ERP",
+    badge: "Aviation Academy Software India",
+    headline: "Aviation Academy Software India",
+    subHeadline: "Flight School Management Software, Pilot Training Institute Software & DGCA Exam Portal",
     pitch:
-      "A digital platform designed for pilot training institutes and aviation academies. From test simulations configured to match authority syllabi to student fee schedules, admissions pipelines, and multi-branch operations, our software models operational academy workflows.", // VERIFY: Aviation software suite
+      "Dedicated aviation academy software India institutes use to unify student operations. Combining flight school management software with pilot training institute software, our platform delivers a configurable DGCA exam portal alongside FAA and EASA mock testing, instalment fee ledgers, admissions tracking, and academy ERP.", // VERIFY: Aviation software suite
     modulesTitle: "Four Core Modules",
-    modulesSubtitle: "Modular software components deployed individually or integrated as a single academy platform.",
+    modulesSubtitle: "Modular flight school management software deployed individually or integrated as one platform.",
     modules: [
       {
         id: "exam-portal",
         title: "Exam Portal",
-        subtitle: "Mock Exam & Test-Prep Engine",
+        subtitle: "DGCA Exam Portal & Test-Prep Engine",
         description:
           "Online test engine configured for pilot-licence ground training. Features timed test simulations, authority syllabus mapping, customizable question pools, and performance diagnostics.", // VERIFY: Exam portal deployed for an aviation academy client
         features: [
@@ -575,7 +881,7 @@ export const siteContent: SiteContent = {
     otherInstitutes: {
       title: "Adapted for Other Educational Institutes",
       description:
-        "The same modular software architecture is designed to support digital operations for schools, undergraduate colleges, professional coaching centres, and competitive exam academies.", // VERIFY: Modular architecture across institute types
+        "The same modular pilot training institute software architecture supports digital operations for schools, undergraduate colleges, coaching centres, and competitive exam academies.", // VERIFY: Modular architecture across institute types
       types: [
         "Schools & Junior Colleges (Student Fee Schedules, Admissions, Notices)",
         "Competitive Exam Coaching Centres (Mock Test Engines, Timers, Negative Marking)",
@@ -586,24 +892,111 @@ export const siteContent: SiteContent = {
     cta: {
       heading: "Ready to Upgrade Your Academy's Software?",
       description:
-        "Speak directly with our engineering team in Hyderabad. We will walk you through live demos of our pilot exam engine, student fee system, and admissions workflows.",
+        "Speak directly with our engineering team in Hyderabad. We walk you through live demos of our DGCA exam portal, student fee ledger, and admissions workflows.",
       buttonText: "Schedule a Consultation",
     },
     faqs: [
       {
         question: "Can the mock exam engine be configured for DGCA, FAA, or EASA exams?",
         answer:
-          "Yes. The exam portal allows academy administrators to configure subject categories, question counts, timers, passing percentages, and negative marking rules to follow the syllabus pattern of DGCA (India), FAA (USA), EASA (Europe), or custom authority formats.", // VERIFY: Authority rule configuration
+          "Yes. The online exam portal allows academy administrators to configure subject categories, question counts, countdown timers, passing thresholds, and negative marking rules to follow the syllabus pattern of DGCA (India), FAA (USA), EASA (Europe), or custom authority formats. Review full assessment features on our aviation exam portal page.", // VERIFY: Authority rule configuration
+        links: [{ label: "aviation exam portal page", href: "/aviation-exam-portal-software" }],
       },
       {
         question: "How does the fee management system handle aviation academy instalments?",
         answer:
-          "The system supports structured payment schedules tailored for pilot training, including multi-stage ground school and flying fee instalments, quotations, GST-formatted invoices, receipts, and individual student balance ledgers.", // VERIFY: Aviation fee payment schedules
+          "The billing module supports structured payment schedules built specifically for pilot training, tracking multi-stage ground school fees, simulator packages, and flying hour instalments alongside GST-formatted invoices, individual student receipts, overdue follow-up reminders, and faculty payslips. Read more on our dedicated fee management software page.", // VERIFY: Aviation fee payment schedules
+        links: [{ label: "fee management software page", href: "/fee-and-finance-software-for-academies" }],
       },
       {
         question: "Can these systems be used by schools, colleges, or other coaching institutes?",
         answer:
-          "Yes. The underlying test-prep, admissions, fee ledger, and operations modules are modular and can be adapted for schools, colleges, and competitive coaching centres.", // VERIFY: Modular institute software adaptation
+          "Yes. Our modular admissions, student ledger, timetable scheduling, attendance tracking, and mock exam modules adapt cleanly for schools, junior colleges, technical centres, and competitive coaching institutes without forcing aviation-only labels onto unrelated courses or academic departments. Explore multi-department tools on our institute ERP page.", // VERIFY: Modular institute software adaptation
+        links: [{ label: "institute ERP page", href: "/erp-for-educational-institutes" }],
+      },
+      {
+        question: "Is ZYXEN software claimed to be officially approved by DGCA or FAA?",
+        answer:
+          "No. ZYXEN does not claim regulatory approval or endorsement from DGCA, FAA, or EASA. Instead, our practice exam engine is engineered and configured internally to model each authority's published question structure, passing percentages, timers, and negative marking guidelines for ground school training.",
+      },
+      {
+        question: "Can prospective pilot candidates submit medical and identity documents online?",
+        answer:
+          "Yes. Our admissions pipeline gives prospective cadets a clean upload portal to attach Class 1 or Class 2 medical certificates, transcripts, and passport copies, while counselors track verification and interview status clearly. Learn more on our admission management software page.",
+        links: [{ label: "admission management software page", href: "/admission-management-software" }],
+      },
+      {
+        question: "How much does flight school management software cost for an academy?",
+        answer:
+          "Cost depends on which modules your academy starts with—such as mock exams alone versus full admissions, student fee ledgers, and multi-branch ERP—plus data migration scope. After an initial call reviewing your batch structure, we provide a transparent written estimate in INR. Reach out via our contact page for a quote.",
+        links: [{ label: "contact page", href: "/contact" }],
+      },
+      {
+        question: "Can instructors upload and update proprietary aviation question banks easily?",
+        answer:
+          "Yes. Chief ground instructors can upload structured spreadsheets or author questions directly inside the administration workspace, organizing pools by licence level, subject, chapter, and reference diagrams without touching underlying system configuration. Discuss your question bank setup through our contact page.",
+        links: [{ label: "contact page", href: "/contact" }],
+      },
+      {
+        question: "Does the academy ERP charge per-student recurring software fees?",
+        answer:
+          "No. Unlike generic commercial school platforms that escalate per-student monthly charges automatically as enrolments climb across batches, ZYXEN builds tailored systems scoped cleanly upfront so academies and growing institutes can scale active cohorts predictably without recurring license penalties. You can review our transparent model on our about page.",
+        links: [{ label: "about page", href: "/about" }],
+      },
+    ],
+  },
+  contactPage: {
+    stepsTitle: "What Happens After You Reach Out",
+    steps: [
+      {
+        number: "01",
+        title: "Initial Review",
+        description:
+          "We read your project brief—whether it covers an aviation academy module, batch tracking tool, or custom business website—and reply with clarifying questions or proposed call times.",
+      },
+      {
+        number: "02",
+        title: "Focused Discussion",
+        description:
+          "On a short call or meeting in Hyderabad, we map your real daily workflows, user roles, integrations, and key priorities without sales pressure.",
+      },
+      {
+        number: "03",
+        title: "Written Scope & Estimate",
+        description:
+          "You receive a clear written breakdown covering screen deliverables, responsibilities, and an itemized cost estimate in INR before deciding to begin.", // VERIFY: Written estimate before kickoff
+      },
+    ],
+    faqs: [
+      {
+        question: "How quickly will we hear back after submitting the contact form?",
+        answer:
+          "Our engineering lead reviews every message directly and aims to reply within one business day by email or phone to schedule an initial requirements call. If your inquiry is urgent, you can also call our Hyderabad numbers listed alongside the form. Review what we build on our services page.", // VERIFY: One-business-day inquiry response target
+        links: [{ label: "services page", href: "/services" }],
+      },
+      {
+        question: "What details help us get a software quote faster during the first message?",
+        answer:
+          "Sharing your organisation type, the core problem you want to solve (such as pilot mock exams, student billing, batch records, or a fast company website), approximate user count, and any existing spreadsheets or examples helps us prepare relevant questions immediately. You can also preview relevant modules on our software projects page.",
+        links: [{ label: "software projects page", href: "/projects" }],
+      },
+      {
+        question: "Can we request a live walkthrough of aviation academy modules before starting?",
+        answer:
+          "Yes. Aviation directors and chief ground instructors can schedule a walkthrough showing how timed mock exams, syllabus mapping, student fee ledgers, and admissions stages operate in practice before scoping customization. Learn more about the modules on our aviation academy software page.", // VERIFY: Live walkthrough availability for academy demos
+        links: [{ label: "aviation academy software page", href: "/aviation-academy-software" }],
+      },
+      {
+        question: "Do you sign confidentiality agreements before reviewing internal spreadsheets or processes?",
+        answer:
+          "Yes. We treat all shared workflows, pricing formulas, question banks, and factory records as strictly confidential from the first conversation and gladly sign a mutual non-disclosure agreement when needed. You can read our data handling commitments on the privacy policy page.", // VERIFY: Mutual NDA willingness upon client request
+        links: [{ label: "privacy policy page", href: "/privacy-policy" }],
+      },
+      {
+        question: "Is there any cost for the initial project consultation and written estimate?",
+        answer:
+          "No. Our initial discovery call and the resulting written scope summary and INR estimate carry zero obligation or consultation fee, giving your leadership team clear facts to compare options calmly. Learn more about how we structure engagements on the about page.", // VERIFY: No charge for initial discovery and written estimate
+        links: [{ label: "about page", href: "/about" }],
       },
     ],
   },
@@ -615,8 +1008,8 @@ export const siteContent: SiteContent = {
     "Not sure yet",
   ],
   form: {
-    heading: "Start a project",
-    subtitle: "Tell us about your requirements and we will schedule an initial consultation.",
+    heading: "Get a Software Quote",
+    subtitle: "Contact ZYXEN Hyderabad with your project requirements for an initial consultation and written estimate.",
     buttonText: "Send message",
     sendingText: "Sending...",
     successMessage: "Thanks, we will reply within one business day.",
@@ -626,7 +1019,7 @@ export const siteContent: SiteContent = {
       phone: "Phone number (optional)",
       organisation: "Organisation or academy name",
       budget: "Estimated budget",
-      message: "Tell us about your project, timeline, or key requirements...",
+      message: "Tell us about your project, workflows, or key requirements...",
     },
   },
   solutions: solutionsData,

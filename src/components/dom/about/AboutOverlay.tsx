@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { siteContent } from "@/content/site";
 import { Breadcrumbs } from "@/components/dom/Breadcrumbs";
+import { FaqAccordion } from "@/components/dom/FaqAccordion";
 
 export function AboutOverlay() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -34,18 +35,17 @@ export function AboutOverlay() {
             const texts = section.querySelectorAll(".reveal-text");
             gsap.fromTo(
               texts,
-              { scale: 0.8, opacity: 0, filter: "blur(10px)" },
+              { y: 24, opacity: 0 },
               {
-                scale: 1,
+                y: 0,
                 opacity: 1,
-                filter: "blur(0px)",
-                duration: 1.5,
-                stagger: 0.3,
-                ease: "expo.out",
+                duration: 0.9,
+                stagger: 0.12,
+                ease: "power3.out",
                 scrollTrigger: {
                   trigger: section,
                   scroller: "#scroll-container-about",
-                  start: "top center",
+                  start: "top 80%",
                   end: "center center",
                   scrub: false,
                 },
@@ -79,81 +79,240 @@ export function AboutOverlay() {
   }, []);
 
   const borderColors = [
-    "hover:border-[#00D9FF]/40 border-white/10",
-    "hover:border-[#6E5BFF]/40 border-white/10",
-    "hover:border-[#FF0055]/40 border-white/10",
+    "hover:border-[#00D9FF]/45 border-white/15",
+    "hover:border-[#6E5BFF]/45 border-white/15",
+    "hover:border-[#00FFB2]/45 border-white/15",
+    "hover:border-[#FFB300]/45 border-white/15",
   ];
-  const textColors = ["text-[#00D9FF]", "text-[#6E5BFF]", "text-[#FF0055]"];
+  const textColors = ["text-[#00D9FF]", "text-[#6E5BFF]", "text-[#00FFB2]", "text-[#FFB300]"];
+  const { about } = siteContent;
 
   return (
     <div id="overlay-container-about" ref={containerRef} className="w-full relative z-10 pointer-events-none">
-      {/* Chapter 1: Introduction */}
-      <section className="about-section w-full min-h-[100svh] flex flex-col items-center justify-center text-center px-4 py-20">
+      {/* Chapter 1: Hero Introduction */}
+      <section className="about-section w-full min-h-[100svh] flex flex-col items-center justify-center text-center px-4 sm:px-6 py-20">
         <div className="hero-entrance pointer-events-auto mb-6">
           <Breadcrumbs items={[{ label: "About" }]} />
         </div>
-        <p className="hero-entrance text-sm md:text-base text-[#00D9FF] uppercase tracking-[0.3em] font-mono font-bold mb-4 pointer-events-auto">
-          {siteContent.about.tag}
+        <p className="hero-entrance text-xs sm:text-sm md:text-base text-[#00D9FF] uppercase tracking-[0.25em] font-mono font-bold mb-4 pointer-events-auto">
+          {about.tag}
         </p>
         <h1 className="hero-entrance-delay text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tighter text-[#FFFFFF] mb-6 pointer-events-auto">
-          {siteContent.about.headline}
+          {about.headline}
         </h1>
         <p className="hero-entrance-delay-2 text-base md:text-xl text-[#BFC7D5] max-w-2xl font-light leading-relaxed pointer-events-auto">
-          {siteContent.about.intro}
+          {about.intro}
         </p>
       </section>
 
-      {/* Chapter 2: The Philosophy */}
-      <section className="about-section content-visibility-auto w-full min-h-[100svh] flex flex-col items-start justify-center px-4 sm:px-6 md:px-24 py-16 sm:py-20">
-        <h2 className="reveal-text text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight text-[#FFFFFF] mb-6 sm:mb-8 border-l-4 border-[#00D9FF] pl-4 sm:pl-6 pointer-events-auto">
-          {siteContent.about.storyTitle}
-        </h2>
-        <p className="reveal-text text-base sm:text-lg md:text-2xl text-[#BFC7D5] max-w-3xl font-light leading-relaxed mb-8 sm:mb-12 pointer-events-auto">
-          {siteContent.about.storyBody}
-        </p>
-        <blockquote className="reveal-text border-l-2 border-[#6E5BFF] pl-4 sm:pl-6 text-[#FFFFFF] italic text-lg sm:text-xl md:text-2xl font-serif max-w-2xl pointer-events-auto">
-          &ldquo;{siteContent.about.quote}&rdquo;
-        </blockquote>
-      </section>
-
-      {/* Chapter 3: Pillars */}
-      <section className="about-section content-visibility-auto w-full min-h-[100svh] flex flex-col items-center justify-center text-center px-4 py-16 sm:py-24">
-        <h2 className="reveal-text text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight text-[#FFFFFF] mb-12 sm:mb-16 pointer-events-auto">
-          {siteContent.about.pillarsTitle}
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl w-full pointer-events-auto">
-          {siteContent.about.pillars.map((pillar, idx) => (
-            <div
-              key={pillar.number}
-              data-spotlight="true"
-              className={`precision-card p-6 md:p-8 rounded-2xl text-left border ${borderColors[idx % borderColors.length]}`}
-            >
-              <div className={`text-4xl font-mono font-bold ${textColors[idx % textColors.length]} mb-4`}>
-                {pillar.number}
-              </div>
-              <h3 className="text-xl font-bold text-[#FFFFFF] mb-3">{pillar.title}</h3>
-              <p className="text-sm md:text-base text-[#BFC7D5] font-light leading-relaxed">
-                {pillar.description}
-              </p>
-            </div>
-          ))}
+      {/* Section 01: Who ZYXEN Is */}
+      <section className="about-section content-visibility-auto w-full px-4 sm:px-6 md:px-20 py-16 sm:py-20 flex flex-col items-center">
+        <div
+          data-spotlight="true"
+          className="precision-card max-w-5xl w-full p-7 sm:p-10 md:p-12 pointer-events-auto"
+        >
+          <p className="reveal-text text-xs font-mono uppercase tracking-[0.25em] text-[#00D9FF] mb-2">
+            01 / Overview
+          </p>
+          <h2 className="reveal-text text-2xl sm:text-4xl font-bold tracking-tight text-white mb-6 border-l-4 border-[#00D9FF] pl-4">
+            {about.whoWeAreTitle}
+          </h2>
+          <div className="reveal-text space-y-4 text-[#BFC7D5] text-base sm:text-lg leading-relaxed">
+            {about.whoWeAreParagraphs.map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
+          </div>
+          <blockquote className="reveal-text mt-8 border-l-2 border-[#6E5BFF] pl-4 text-white italic text-lg sm:text-xl font-serif">
+            &ldquo;{about.quote}&rdquo;
+          </blockquote>
         </div>
-        <div className="mt-16 pointer-events-auto">
-          <Link
-            href="/services"
-            className="precision-button inline-flex min-h-[44px] items-center gap-2 px-8 py-3 rounded-full bg-[#00D9FF] text-black font-semibold uppercase tracking-wider text-sm hover:bg-white transition-colors duration-300"
-          >
-            Explore What We Build
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
+      </section>
+
+      {/* Section 02: What We Build & For Whom */}
+      <section className="about-section content-visibility-auto w-full px-4 sm:px-6 md:px-20 py-16 sm:py-20 flex flex-col items-center">
+        <div className="max-w-6xl w-full pointer-events-auto">
+          <div className="text-center mb-12">
+            <p className="reveal-text text-xs font-mono uppercase tracking-[0.25em] text-[#00D9FF] mb-2">
+              02 / Industries &amp; Focus
+            </p>
+            <h2 className="reveal-text text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
+              {about.audiencesTitle}
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {about.audiences.map((aud, idx) => (
+              <div
+                key={aud.index}
+                data-spotlight="true"
+                className={`reveal-text precision-card p-6 sm:p-8 flex flex-col justify-between border ${borderColors[idx % borderColors.length]}`}
+              >
+                <div>
+                  <span className={`font-mono text-xs font-bold uppercase tracking-widest ${textColors[idx % textColors.length]}`}>
+                    {aud.index} / Focus Area
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-bold text-white mt-2 mb-3">
+                    {aud.title}
+                  </h3>
+                  <p className="text-sm sm:text-base text-[#BFC7D5] leading-relaxed mb-6">
+                    {aud.description}
+                  </p>
+                </div>
+                <Link
+                  href={aud.href}
+                  prefetch={false}
+                  className="precision-link inline-flex min-h-[44px] items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#00D9FF] hover:text-white transition-colors"
+                >
+                  <span>{aud.linkLabel}</span>
+                  <span className="link-arrow">&rarr;</span>
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 03: How a Project Works */}
+      <section className="about-section content-visibility-auto w-full px-4 sm:px-6 md:px-20 py-16 sm:py-20 flex flex-col items-center">
+        <div className="max-w-6xl w-full pointer-events-auto">
+          <div className="text-center mb-12 max-w-3xl mx-auto">
+            <p className="reveal-text text-xs font-mono uppercase tracking-[0.25em] text-[#00D9FF] mb-2">
+              03 / Delivery Workflow
+            </p>
+            <h2 className="reveal-text text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">
+              {about.storyTitle}
+            </h2>
+            <p className="reveal-text text-[#BFC7D5] text-sm sm:text-base leading-relaxed">
+              {about.storyBody}
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {about.processSteps.map((step, idx) => (
+              <div
+                key={step.number}
+                data-spotlight="true"
+                className="reveal-text precision-card p-6 sm:p-7 flex flex-col justify-between"
+              >
+                <div>
+                  <div className={`text-2xl font-mono font-bold mb-3 ${textColors[idx % textColors.length]}`}>
+                    {step.number}
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-bold text-white mb-2">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm text-[#BFC7D5] leading-relaxed">
+                    {step.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 04: Why Teams Choose Us */}
+      <section className="about-section content-visibility-auto w-full px-4 sm:px-6 md:px-20 py-16 sm:py-20 flex flex-col items-center">
+        <div className="max-w-6xl w-full pointer-events-auto">
+          <div className="text-center mb-12">
+            <p className="reveal-text text-xs font-mono uppercase tracking-[0.25em] text-[#00D9FF] mb-2">
+              04 / By Design
+            </p>
+            <h2 className="reveal-text text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
+              {about.pillarsTitle}
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {about.pillars.map((pillar, idx) => (
+              <div
+                key={pillar.number}
+                data-spotlight="true"
+                className={`reveal-text precision-card p-6 sm:p-8 text-left border ${borderColors[idx % borderColors.length]}`}
+              >
+                <div className={`text-3xl font-mono font-bold ${textColors[idx % textColors.length]} mb-3`}>
+                  {pillar.number}
+                </div>
+                <h3 className="text-xl font-bold text-[#FFFFFF] mb-2">{pillar.title}</h3>
+                <p className="text-sm sm:text-base text-[#BFC7D5] leading-relaxed">
+                  {pillar.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 05: Areas Served & What We Do Not Do */}
+      <section className="about-section content-visibility-auto w-full px-4 sm:px-6 md:px-20 py-16 sm:py-20 flex flex-col items-center">
+        <div className="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 gap-6 pointer-events-auto">
+          <div data-spotlight="true" className="reveal-text precision-card p-7 sm:p-9 space-y-4">
+            <p className="text-xs font-mono uppercase tracking-[0.25em] text-[#00D9FF]">
+              05A / Coverage
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white">
+              {about.areasTitle}
+            </h2>
+            {about.areasBody.map((text, idx) => (
+              <p key={idx} className="text-sm sm:text-base text-[#BFC7D5] leading-relaxed">
+                {text}
+              </p>
+            ))}
+          </div>
+
+          <div data-spotlight="true" className="reveal-text precision-card p-7 sm:p-9 space-y-4">
+            <p className="text-xs font-mono uppercase tracking-[0.25em] text-[#6E5BFF]">
+              05B / Honest Boundaries
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white">
+              {about.exclusionsTitle}
+            </h2>
+            <ul className="space-y-3 text-sm sm:text-base text-[#BFC7D5] leading-relaxed">
+              {about.exclusionsList.map((item, idx) => (
+                <li key={idx} className="flex items-start gap-2.5">
+                  <span className="text-[#00D9FF] font-mono mt-0.5">&times;</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 06: About Page FAQs */}
+      <section className="about-section content-visibility-auto w-full px-4 sm:px-6 md:px-20 py-16 flex flex-col items-center">
+        <div className="max-w-4xl w-full pointer-events-auto">
+          <FaqAccordion
+            faqs={about.faqs}
+            eyebrow="06 / Common Questions"
+            heading="Frequently Asked Questions"
+          />
+        </div>
+      </section>
+
+      {/* Section 07: Call to Action */}
+      <section className="about-section content-visibility-auto w-full px-4 sm:px-6 md:px-20 py-16 sm:py-24 flex flex-col items-center text-center">
+        <div data-spotlight="true" className="precision-card max-w-3xl w-full p-8 sm:p-12 pointer-events-auto">
+          <p className="text-xs font-mono uppercase tracking-[0.25em] text-[#00D9FF] mb-3">
+            07 / Start a Conversation
+          </p>
+          <h2 className="text-2xl sm:text-4xl font-bold text-white mb-4">
+            Discuss Your Software or Website Scope With ZYXEN
+          </h2>
+          <p className="text-[#BFC7D5] text-sm sm:text-base leading-relaxed mb-8 max-w-xl mx-auto">
+            Share your operational goals or browse our portfolio before requesting a written INR estimate.
+          </p>
+          <div className="flex flex-wrap gap-4 justify-center">
+            <Link
+              href="/contact"
+              className="precision-button inline-flex min-h-[44px] items-center gap-2 px-8 py-3 rounded-full bg-[#00D9FF] text-black font-bold uppercase tracking-wider text-xs sm:text-sm hover:bg-white transition-colors"
             >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-          </Link>
+              Get a Software Quote &rarr;
+            </Link>
+            <Link
+              href="/services"
+              className="precision-button inline-flex min-h-[44px] items-center gap-2 px-7 py-3 rounded-full border border-white/20 text-white font-semibold uppercase tracking-wider text-xs sm:text-sm hover:bg-white/10 transition-colors"
+            >
+              Explore Services
+            </Link>
+          </div>
         </div>
       </section>
     </div>
