@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts, safeImageSrc } from "@/lib/blog";
 import { SITE_URL, STATIC_LAST_MODIFIED } from "@/lib/site";
-import { solutions } from "@/content/site";
+import { siteContent, solutions } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(STATIC_LAST_MODIFIED);
@@ -25,6 +25,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     }));
 
+  const liveProjectRoutes: MetadataRoute.Sitemap = siteContent.projects
+    .filter((p) => p.status === "live")
+    .map((p) => ({
+      url: `${SITE_URL}/projects/${p.slug}`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    }));
+
   const blogRoutes: MetadataRoute.Sitemap = getAllPosts().map((post) => {
     const rawDate = post.updatedDate || post.date;
     const parsedDate = new Date(rawDate);
@@ -42,5 +51,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
-  return [...staticRoutes, ...liveSolutionRoutes, ...blogRoutes];
+  return [...staticRoutes, ...liveSolutionRoutes, ...liveProjectRoutes, ...blogRoutes];
 }

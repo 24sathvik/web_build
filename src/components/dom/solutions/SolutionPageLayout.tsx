@@ -5,6 +5,8 @@ import { SiteFooter } from "@/components/dom/SiteFooter";
 import { Breadcrumbs } from "@/components/dom/Breadcrumbs";
 import { FaqAccordion } from "@/components/dom/FaqAccordion";
 import { SITE_URL } from "@/lib/site";
+import { siteContent } from "@/content/site";
+import { getAllProjectDetails } from "@/content/projects-detail";
 import type { SolutionPageConfig } from "@/content/solutions";
 import { getAllPosts } from "@/lib/blog";
 
@@ -19,6 +21,12 @@ export function SolutionPageLayout({ solution }: SolutionPageLayoutProps) {
   const allPosts = getAllPosts();
   const relatedPosts = solution.relatedBlogSlugs
     .map((slug) => allPosts.find((p) => p.slug === slug))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+  // Matching project builds (link directly to /projects/[slug] only when project.status === "live")
+  const matchingProjects = getAllProjectDetails()
+    .filter((d) => d.matchingSolution.path === solution.path)
+    .map((d) => siteContent.projects.find((p) => p.slug === d.slug))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   // Service Schema
@@ -301,6 +309,18 @@ export function SolutionPageLayout({ solution }: SolutionPageLayoutProps) {
               >
                 <span>{link.label}</span>
                 <span className="text-[#00D9FF]">&rarr;</span>
+              </Link>
+            ))}
+            {matchingProjects.map((mp) => (
+              <Link
+                key={mp.id}
+                href={mp.status === "live" ? `/projects/${mp.slug}` : `/projects#${mp.id}`}
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#00D9FF]/30 bg-[#00D9FF]/[0.06] px-4 py-2 text-xs font-medium text-[#00D9FF] hover:bg-[#00D9FF]/15 hover:text-white transition-colors"
+              >
+                <span>
+                  {mp.status === "live" ? `${mp.name} Case Study` : `${mp.name} Project Summary`}
+                </span>
+                <span>&rarr;</span>
               </Link>
             ))}
           </div>

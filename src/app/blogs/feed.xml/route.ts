@@ -1,5 +1,7 @@
 import { getAllPosts, safeImageSrc } from "@/lib/blog";
-import { SITE_URL } from "@/lib/site";
+import { siteContent } from "@/content/site";
+import { getProjectDetailBySlug } from "@/content/projects-detail";
+import { SITE_URL, STATIC_LAST_MODIFIED } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -26,6 +28,25 @@ export function GET() {
     })
     .join("\n");
 
+  const liveProjectItems = siteContent.projects
+    .filter((p) => p.status === "live")
+    .map((p) => {
+      const detail = getProjectDetailBySlug(p.slug);
+      const url = `${SITE_URL}/projects/${p.slug}`;
+      const pubDate = new Date(STATIC_LAST_MODIFIED).toUTCString();
+      return `    <item>
+      <title><![CDATA[${detail ? detail.metaTitle : p.name}]]></title>
+      <link>${url}</link>
+      <guid isPermaLink="true">${url}</guid>
+      <pubDate>${pubDate}</pubDate>
+      <description><![CDATA[${detail ? detail.metaDescription : p.tagline}]]></description>
+      <category><![CDATA[${p.badge}]]></category>
+    </item>`;
+    })
+    .join("\n");
+
+  const allXmlItems = liveProjectItems ? `${xmlItems}\n${liveProjectItems}` : xmlItems;
+
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
@@ -35,7 +56,7 @@ export function GET() {
     <language>en-IN</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${SITE_URL}/blogs/feed.xml" rel="self" type="application/rss+xml"/>
-${xmlItems}
+${allXmlItems}
   </channel>
 </rss>`;
 

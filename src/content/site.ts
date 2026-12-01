@@ -29,8 +29,12 @@ export interface ServiceItem {
   linkText: string;
 }
 
+export type ProjectStatus = "draft" | "live";
+
 export interface ProjectItem {
   id: string;
+  slug: string;
+  status: ProjectStatus;
   name: string;
   tagline: string;
   group: "aviation" | "business";
@@ -614,6 +618,8 @@ export const siteContent: SiteContent = {
   projects: [
     {
       id: "exam-portals",
+      slug: "aviation-exam-portal",
+      status: "draft",
       name: "Exam Portals",
       tagline: "Mock exam and test-prep engine for pilot-licence training", // VERIFY: Configured for pilot mock exams at an aviation academy client
       group: "aviation",
@@ -628,6 +634,8 @@ export const siteContent: SiteContent = {
     },
     {
       id: "finance-fee",
+      slug: "academy-finance-fee-system",
+      status: "draft",
       name: "Finance & Fee System",
       tagline: "Fees, quotations, invoices, payslips and student billing for academies", // VERIFY: Implemented student fee management for an aviation academy client
       group: "aviation",
@@ -637,6 +645,8 @@ export const siteContent: SiteContent = {
     },
     {
       id: "admissions",
+      slug: "admission-management-system",
+      status: "draft",
       name: "Admissions System",
       tagline: "Enquiry-to-enrolment tracking for institutes", // VERIFY: Deployed for enquiry and enrolment pipeline tracking
       group: "aviation",
@@ -646,6 +656,8 @@ export const siteContent: SiteContent = {
     },
     {
       id: "erp-platform",
+      slug: "institute-erp-platform",
+      status: "draft",
       name: "ERP Platform",
       tagline: "One system for sales, stock and accounts", // VERIFY: ERP system for sales and accounts
       group: "aviation",
@@ -655,6 +667,8 @@ export const siteContent: SiteContent = {
     },
     {
       id: "pharma-quotation-system",
+      slug: "pharma-quotation-system",
+      status: "draft",
       name: "Pharmaceutical Engineering Quotation System",
       tagline:
         "A digital quotation management platform designed for pharmaceutical engineering equipment businesses, supporting product selection, pricing calculations, multi-currency quotations, branded PDF generation and quotation tracking.",
@@ -668,33 +682,45 @@ export const siteContent: SiteContent = {
         "quotation status tracking (pending, approved, rejected)",
         "installable on phones as an app",
       ],
+      href: "/production-management-software-pharma",
     },
     {
       id: "zyops",
+      slug: "zyops-sales-management-system",
+      status: "draft",
       name: "ZyOps",
       tagline: "Sales and operations management", // VERIFY: ZyOps sales and operations tool
       group: "business",
       badge: "Operations Tool",
       features: ["invoices", "work-in-progress board", "quotations", "accounts"],
+      href: "/services",
     },
     {
       id: "goalflow",
+      slug: "goalflow-goal-tracking-platform",
+      status: "draft",
       name: "GoalFlow",
       tagline: "Milestone and team execution tracking", // VERIFY: GoalFlow team execution tracking
       group: "business",
       badge: "Team Execution",
       features: ["goals", "progress analytics", "tasks"],
+      href: "/services",
     },
     {
       id: "quotation-invoice",
+      slug: "quotation-and-invoice-generator",
+      status: "draft",
       name: "Quotation & Invoice Generator",
       tagline: "GST-ready quotes and invoices for SMEs", // VERIFY: SME quotation and invoice generator
       group: "business",
       badge: "Billing System",
       features: ["PDF", "tax calculation", "follow-ups"],
+      href: "/services",
     },
     {
       id: "production-management",
+      slug: "production-management-system-pharma",
+      status: "draft",
       name: "Production Management",
       tagline: "Batch tracking and raw-material control for pharma and chemical manufacturing", // VERIFY: Configured with batch deduction and FEFO logic for small pharma manufacturing
       group: "business",
@@ -704,6 +730,8 @@ export const siteContent: SiteContent = {
     },
     {
       id: "interactive-websites",
+      slug: "interactive-3d-websites",
+      status: "draft",
       name: "Interactive Websites",
       tagline: "High-speed interactive websites with 3D visuals and smooth motion", // VERIFY: Interactive 3D and motion web projects
       group: "business",

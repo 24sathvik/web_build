@@ -25,6 +25,7 @@ function findLineNumber(filePath, regex) {
 
 const siteVerifies = extractVerifyLines("src/content/site.ts");
 const solutionVerifies = extractVerifyLines("src/content/solutions.ts");
+const projectDetailVerifies = extractVerifyLines("src/content/projects-detail.ts");
 const blogVerifies = extractVerifyLines("src/app/blogs/[slug]/page.tsx");
 
 const siteBounds = {
@@ -56,6 +57,7 @@ const groups = {
   "Solution: ERP for Educational Institutes (`/erp-for-educational-institutes`)": [],
   "Solution: Website Development Hyderabad (`/web-development-hyderabad`)": [],
   "Solution: Pharma Production Management Software (`/production-management-software-pharma`)": [],
+  "Project Detail Pages (`/projects/[slug]`)": [],
   "Blog Post Template CTA (`/blogs/[slug]`)": [],
 };
 
@@ -89,6 +91,10 @@ for (const item of solutionVerifies) {
   } else {
     groups["Solution: Pharma Production Management Software (`/production-management-software-pharma`)"].push(item);
   }
+}
+
+for (const item of projectDetailVerifies) {
+  groups["Project Detail Pages (`/projects/[slug]`)"].push(item);
 }
 
 for (const item of blogVerifies) {

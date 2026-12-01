@@ -621,15 +621,16 @@ async function runAudit() {
 
   // 4. Verify /llms.txt (including zero tech stack mentions)
   logSection("4. Verifying /llms.txt");
+  let llmsText = "";
   try {
-    const text = await fetchText(`${BASE_URL}/llms.txt`);
-    const techHits = findForbiddenTechMentions(text);
-    if (!text.includes("ZYXEN") || !text.includes("https://zyxen.in")) {
+    llmsText = await fetchText(`${BASE_URL}/llms.txt`);
+    const techHits = findForbiddenTechMentions(llmsText);
+    if (!llmsText.includes("ZYXEN") || !llmsText.includes("https://zyxen.in")) {
       logFail(`/llms.txt missing expected brand content`);
     } else if (techHits.length > 0) {
       logFail(`/llms.txt contains forbidden tech stack mentions: ${techHits.join(", ")}`);
     } else {
-      logPass(`/llms.txt returned valid text (${text.length} bytes) with zero tech stack mentions`);
+      logPass(`/llms.txt returned valid text (${llmsText.length} bytes) with zero tech stack mentions`);
     }
   } catch (err) {
     logFail(`Failed to fetch /llms.txt: ${err.message}`);
@@ -637,15 +638,16 @@ async function runAudit() {
 
   // 5. Verify /blogs/feed.xml
   logSection("5. Verifying /blogs/feed.xml (RSS)");
+  let rssXml = "";
   try {
-    const xml = await fetchText(`${BASE_URL}/blogs/feed.xml`);
-    const techHits = findForbiddenTechMentions(xml);
-    if (!xml.includes("<rss") || !xml.includes("<channel>") || !xml.includes("<item>")) {
+    rssXml = await fetchText(`${BASE_URL}/blogs/feed.xml`);
+    const techHits = findForbiddenTechMentions(rssXml);
+    if (!rssXml.includes("<rss") || !rssXml.includes("<channel>") || !rssXml.includes("<item>")) {
       logFail(`/blogs/feed.xml missing expected RSS elements`);
     } else if (techHits.length > 0) {
       logFail(`/blogs/feed.xml contains forbidden tech stack mentions: ${techHits.join(", ")}`);
     } else {
-      logPass(`/blogs/feed.xml returned valid RSS feed (${xml.length} bytes) with zero tech stack mentions`);
+      logPass(`/blogs/feed.xml returned valid RSS feed (${rssXml.length} bytes) with zero tech stack mentions`);
     }
   } catch (err) {
     logFail(`Failed to fetch /blogs/feed.xml: ${err.message}`);
@@ -772,6 +774,212 @@ async function runAudit() {
         title: decodedTitle,
         desc: decodedDesc,
         schemas,
+      });
+    }
+  }
+
+  // 6b. Verify Project Detail Pages (/projects/[slug])
+  logSection("6b. Verifying Project Detail Pages (/projects/[slug])");
+  const siteTsContent = fs.readFileSync(path.join(process.cwd(), "src", "content", "site.ts"), "utf8");
+  const projectBlockMatch = siteTsContent.match(/projects:\s*\[([\s\S]*?)\],\s*\r?\n\s*projectsFaqs:/);
+  const parsedProjects = [];
+  if (projectBlockMatch) {
+    const projMatches = [
+      ...projectBlockMatch[1].matchAll(/id:\s*["']([^"']+)["'][\s\S]*?slug:\s*["']([^"']+)["'][\s\S]*?status:\s*["'](draft|live)["']/g),
+    ];
+    for (const m of projMatches) {
+      parsedProjects.push({ id: m[1], slug: m[2], status: m[3], path: `/projects/${m[2]}` });
+    }
+  }
+
+  if (parsedProjects.length !== 10) {
+    logFail(`Expected 10 project entries parsed from src/content/site.ts, found ${parsedProjects.length}`);
+  } else {
+    logPass(`Parsed all ${parsedProjects.length} project slugs and status flags from src/content/site.ts`);
+  }
+
+  // Verify zero duplicated sentences between solution pages and project detail pages
+  const projectsDetailContent = fs.readFileSync(path.join(process.cwd(), "src", "content", "projects-detail.ts"), "utf8");
+  function extractLongSentences(tsSource) {
+    const strings = [...tsSource.matchAll(/"([^"\r\n]{40,})"/g)].map((m) => m[1]);
+    const sentences = new Set();
+    for (const str of strings) {
+      for (const s of str.split(/[.!?]+/)) {
+        const norm = s.replace(/\s+/g, " ").trim().toLowerCase();
+        if (norm.length >= 45 && !norm.includes("http") && !norm.includes("/")) {
+          sentences.add(norm);
+        }
+      }
+    }
+    return sentences;
+  }
+  const solutionSentences = extractLongSentences(solutionConfigContent);
+  const projectSentences = extractLongSentences(projectsDetailContent);
+  const copiedSentences = [...projectSentences].filter((s) => solutionSentences.has(s));
+  if (copiedSentences.length > 0) {
+    logFail(`Copied sentence(s) found between solution pages and project pages: ${copiedSentences[0]}`);
+  } else {
+    logPass(`Zero sentences copied between solution pages and project pages`);
+  }
+
+  for (const proj of parsedProjects) {
+    const localUrl = `${BASE_URL}${proj.path}`;
+    console.log(`\nTesting Project: \x1b[33m${proj.path}\x1b[0m (Status: ${proj.status})`);
+
+    let html;
+    try {
+      const res = await fetch(localUrl);
+      if (res.status === 200) {
+        logPass(`HTTP 200 OK`);
+        html = await res.text();
+      } else {
+        logFail(`Expected HTTP 200 OK for ${proj.path}, got ${res.status}`);
+        continue;
+      }
+    } catch (err) {
+      logFail(`Failed to fetch ${localUrl}: ${err.message}`);
+      continue;
+    }
+
+    const inSitemap = sitemapUrls.some((u) => u.endsWith(proj.path));
+    const inLlms = llmsText.includes(proj.path);
+    const inRss = rssXml.includes(proj.path);
+
+    if (proj.status === "draft") {
+      if (!inSitemap) logPass(`Draft project excluded from /sitemap.xml`);
+      else logFail(`Draft project MUST NOT appear in /sitemap.xml`);
+
+      if (!inLlms) logPass(`Draft project excluded from /llms.txt`);
+      else logFail(`Draft project MUST NOT appear in /llms.txt`);
+
+      if (!inRss) logPass(`Draft project excluded from /blogs/feed.xml`);
+      else logFail(`Draft project MUST NOT appear in /blogs/feed.xml`);
+
+      if (!internalLinksToCheck.has(proj.path)) logPass(`Draft project unlinked from live pages`);
+      else logFail(`Draft project MUST NOT be linked from live pages`);
+
+      const robotsMeta = extractAttr(html, /<meta[^>]*name=["']robots["'][^>]*>/i, "content");
+      if (robotsMeta && robotsMeta.includes("noindex")) logPass(`Robots meta includes 'noindex' (${robotsMeta})`);
+      else logFail(`Draft project missing 'noindex' in robots meta (got: ${robotsMeta})`);
+    } else {
+      if (inSitemap) logPass(`Live project included in /sitemap.xml`);
+      else logFail(`Live project MUST appear in /sitemap.xml`);
+
+      if (inLlms) logPass(`Live project included in /llms.txt`);
+      else logFail(`Live project MUST appear in /llms.txt`);
+
+      if (inRss) logPass(`Live project included in /blogs/feed.xml`);
+      else logFail(`Live project MUST appear in /blogs/feed.xml`);
+    }
+
+    const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    const decodedTitle = decodeHtmlEntities(titleMatch ? titleMatch[1].trim() : "");
+    if (!decodedTitle || decodedTitle.length > 60) {
+      logFail(`Project title invalid/too long (${decodedTitle.length}): "${decodedTitle}"`);
+    } else if (seenTitles.has(decodedTitle) && seenTitles.get(decodedTitle) !== proj.path) {
+      logFail(`Duplicate title on ${proj.path} (matches ${seenTitles.get(decodedTitle)})`);
+    } else {
+      seenTitles.set(decodedTitle, proj.path);
+      logPass(`Unique Title (${decodedTitle.length} chars): "${decodedTitle}"`);
+    }
+
+    const descMatch = html.match(/<meta\s+name=["']description["']\s+content=["']([\s\S]*?)["']/i) ||
+      html.match(/<meta\s+content=["']([\s\S]*?)["']\s+name=["']description["']/i);
+    const decodedDesc = decodeHtmlEntities(descMatch ? descMatch[1].trim() : "");
+    if (decodedDesc.length < 70 || decodedDesc.length > 160) {
+      logFail(`Description outside 70-160 chars (${decodedDesc.length}): "${decodedDesc}"`);
+    } else if (seenDescriptions.has(decodedDesc) && seenDescriptions.get(decodedDesc) !== proj.path) {
+      logFail(`Duplicate description on ${proj.path} (matches ${seenDescriptions.get(decodedDesc)})`);
+    } else {
+      seenDescriptions.set(decodedDesc, proj.path);
+      logPass(`Unique Description (${decodedDesc.length} chars)`);
+    }
+
+    const h1Count = (html.match(/<h1(\s[^>]*)?>/gi) || []).length;
+    if (h1Count === 1) logPass(`Single <h1> found`);
+    else logFail(`Found ${h1Count} <h1> tags (expected exactly 1)`);
+
+    if (html.includes('aria-label="Breadcrumb"')) logPass(`Visible Breadcrumb navigation present`);
+    else logFail(`Missing visible Breadcrumb navigation`);
+
+    const schemas = extractAllJsonLd(html);
+    const discoveredTypes = new Set();
+    schemas.forEach((s) => collectTypes(s, discoveredTypes));
+    if (discoveredTypes.has("BreadcrumbList")) logPass(`JSON-LD schema @type 'BreadcrumbList' found`);
+    else logFail(`Missing JSON-LD schema @type 'BreadcrumbList'`);
+
+    const hasAppOrService = discoveredTypes.has("SoftwareApplication") || discoveredTypes.has("Service");
+    if (hasAppOrService) logPass(`JSON-LD SoftwareApplication/Service schema found`);
+    else logFail(`Missing SoftwareApplication or Service JSON-LD schema`);
+
+    if (discoveredTypes.has("FAQPage")) logPass(`JSON-LD schema @type 'FAQPage' found`);
+    else logFail(`Missing JSON-LD schema @type 'FAQPage'`);
+
+    const schemaStr = JSON.stringify(schemas);
+    if (schemaStr.includes("aggregateRating") || schemaStr.includes("ratingValue")) {
+      logFail(`Project JSON-LD MUST NOT include rating claims`);
+    } else if (schemaStr.includes('"offers"') || schemaStr.includes('"price"')) {
+      logFail(`Project JSON-LD MUST NOT include pricing claims`);
+    } else {
+      logPass(`Project JSON-LD free of ratings and prices`);
+    }
+
+    // Zero tech stack terms
+    const visibleFull = stripTagsAndNormalize(html);
+    const mainWords = extractMainContentText(html).split(/\s+/).filter(Boolean);
+    const wordsFull = visibleFull.split(/\s+/).filter(Boolean);
+    const combinedTechText = `${visibleFull} ${decodedTitle} ${decodedDesc} ${schemaStr}`;
+    const techHits = findForbiddenTechMentions(combinedTechText);
+    if (techHits.length > 0) {
+      logFail(`Forbidden tech stack mentions on ${proj.path}: ${techHits.join(", ")}`);
+    } else {
+      logPass(`Zero tech stack mentions on ${proj.path}`);
+    }
+
+    // Word count check (600 to 900 words)
+    if (mainWords.length >= 600 && mainWords.length <= 900) {
+      logPass(`Main word count within 600-900: ${mainWords.length} words (full HTML text: ${wordsFull.length})`);
+    } else {
+      logFail(`Main word count ${mainWords.length} outside 600-900 range on ${proj.path} (full: ${wordsFull.length})`);
+    }
+
+    // 4 visible FAQs matching FAQPage JSON-LD verbatim & unique site-wide
+    const visibleFaqs = extractVisibleFaqItems(html);
+    const jsonLdFaqs = extractFaqJsonLdItems(schemas);
+    if (visibleFaqs.length >= 4) {
+      logPass(`Visible <details> FAQ count ${visibleFaqs.length} (>= 4 required)`);
+    } else {
+      logFail(`Expected >= 4 visible FAQs on ${proj.path}, found ${visibleFaqs.length}`);
+    }
+    if (jsonLdFaqs.length !== visibleFaqs.length) {
+      logFail(`FAQPage JSON-LD count (${jsonLdFaqs.length}) != visible FAQ count (${visibleFaqs.length}) on ${proj.path}`);
+    } else if (visibleFaqs.length > 0) {
+      let mismatch = false;
+      for (let i = 0; i < visibleFaqs.length; i++) {
+        const v = visibleFaqs[i];
+        const j = jsonLdFaqs[i];
+        if (v.question !== j.question || v.answer !== j.answer) {
+          logFail(`FAQ #${i + 1} visible vs JSON-LD mismatch on ${proj.path}`);
+          mismatch = true;
+        }
+        const qNorm = v.question.toLowerCase();
+        if (globalSeenFaqQuestions.has(qNorm)) {
+          logFail(`Duplicate FAQ question on ${proj.path} (also on ${globalSeenFaqQuestions.get(qNorm)}): "${v.question}"`);
+        } else {
+          globalSeenFaqQuestions.set(qNorm, proj.path);
+        }
+      }
+      if (!mismatch) {
+        logPass(`All ${visibleFaqs.length} FAQs match FAQPage JSON-LD verbatim & are unique site-wide`);
+      }
+    }
+
+    if (!sitemapUrls.some((u) => new URL(u).pathname === proj.path)) {
+      pageMetricsReport.push({
+        path: proj.path,
+        words: mainWords.length,
+        faqs: visibleFaqs.length,
+        density: "n/a",
       });
     }
   }

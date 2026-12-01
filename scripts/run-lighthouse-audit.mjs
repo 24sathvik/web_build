@@ -99,11 +99,22 @@ function worst(arr, higherIsBetter = true) {
 
 const RUNS_PER_ROUTE = parseInt(process.env.LH_RUNS || "3", 10);
 
+const ONLY_ROUTES = process.env.LH_ONLY_ROUTES
+  ? process.env.LH_ONLY_ROUTES.split(",").map((p) => p.trim()).filter(Boolean)
+  : null;
+
+const ACTIVE_ROUTES = ONLY_ROUTES
+  ? ONLY_ROUTES.map((p) => {
+      const existing = ROUTES.find((r) => r.path === p);
+      return existing || { path: p, isDraft: true };
+    })
+  : ROUTES;
+
 console.log("=== RUNNING AUTOMATED LIGHTHOUSE AUDIT MATRIX ===");
 console.log(`Base URL: ${BASE_URL}`);
 console.log(`Runs per route: ${RUNS_PER_ROUTE}`);
 console.log(`Modes: mobile and desktop`);
-console.log(`Routes: ${ROUTES.length} routes\n`);
+console.log(`Routes: ${ACTIVE_ROUTES.length} routes\n`);
 
 const results = [];
 
@@ -198,23 +209,26 @@ async function run() {
     console.log(`\n=======================================================`);
     console.log(`STARTING LIGHTHOUSE AUDIT FOR: MOBILE (LITE / DEFAULT)`);
     console.log(`=======================================================\n`);
-    for (const route of ROUTES) {
+    for (const route of ACTIVE_ROUTES) {
       await auditRoute(route, "mobile", "lite");
     }
 
     // Mobile (Static tier for canvas routes to verify Performance >= 90)
-    console.log(`\n=======================================================`);
-    console.log(`STARTING LIGHTHOUSE AUDIT FOR: MOBILE (STATIC TIER)`);
-    console.log(`=======================================================\n`);
-    for (const route of ROUTES.filter(r => CANVAS_ROUTES.has(r.path))) {
-      await auditRoute(route, "mobile", "static");
+    const staticCanvasRoutes = ACTIVE_ROUTES.filter(r => CANVAS_ROUTES.has(r.path));
+    if (staticCanvasRoutes.length > 0) {
+      console.log(`\n=======================================================`);
+      console.log(`STARTING LIGHTHOUSE AUDIT FOR: MOBILE (STATIC TIER)`);
+      console.log(`=======================================================\n`);
+      for (const route of staticCanvasRoutes) {
+        await auditRoute(route, "mobile", "static");
+      }
     }
 
     // Desktop (Lite tier for canvas routes, standard for static routes)
     console.log(`\n=======================================================`);
     console.log(`STARTING LIGHTHOUSE AUDIT FOR: DESKTOP (LITE / DEFAULT)`);
     console.log(`=======================================================\n`);
-    for (const route of ROUTES) {
+    for (const route of ACTIVE_ROUTES) {
       await auditRoute(route, "desktop", "lite");
     }
 
