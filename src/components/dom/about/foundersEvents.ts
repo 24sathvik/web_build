@@ -1,0 +1,22 @@
+export type FounderId = "nishanth" | "sathvik";
+
+export type FounderActionCommand =
+  | { type: "wave"; founder: FounderId }
+  | { type: "handshake" };
+
+type Listener = (cmd: FounderActionCommand) => void;
+
+const listeners = new Set<Listener>();
+
+export function subscribeFounderCommand(listener: Listener): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+export function emitFounderCommand(cmd: FounderActionCommand): void {
+  for (const listener of listeners) {
+    listener(cmd);
+  }
+}

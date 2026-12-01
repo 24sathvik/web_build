@@ -652,7 +652,7 @@ details.faq-item summary::-webkit-details-marker {
 }
 
 .founder-name {
-  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-size: clamp(2.05rem, 3.85vw, 3.75rem);
 }
 
 .founder-name::after {

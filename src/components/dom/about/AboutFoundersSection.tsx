@@ -1,4 +1,5 @@
 import type { SiteContent } from "@/content/site";
+import { Founders3DStage } from "./Founders3DStage";
 
 type FoundersData = SiteContent["about"]["founders"];
 
@@ -54,8 +55,8 @@ export function AboutFoundersSection({ founders }: { founders: FoundersData }) {
           </h2>
         </div>
 
-        {/* Founder Plates + Flight-Path Connector */}
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_225px_minmax(0,1fr)] gap-4 lg:gap-0 items-center">
+        {/* Founder Plates + Interactive 3D Founders Stage */}
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px_minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_380px_minmax(0,1fr)] gap-6 lg:gap-4 items-center">
           {/* Founder Plate 01 */}
           <div className="relative">
             <span
@@ -66,6 +67,7 @@ export function AboutFoundersSection({ founders }: { founders: FoundersData }) {
             </span>
             <div
               data-spotlight="true"
+              data-founder-plate="nishanth"
               className="precision-card founder-plate group/plate relative p-5 sm:p-7 lg:p-6 xl:p-8 border border-white/15 bg-[#070913]/90 hover:-translate-y-1 active:scale-[0.985] transition-transform duration-300"
             >
               <span className="founder-corner top-0 left-0 border-t border-l" aria-hidden="true" />
@@ -97,62 +99,9 @@ export function AboutFoundersSection({ founders }: { founders: FoundersData }) {
             </div>
           </div>
 
-          {/* Desktop Horizontal Flight-Path Arc + Center Node */}
-          <div className="hidden lg:flex flex-col items-center justify-center relative py-4 px-2 select-none">
-            <div className="relative w-[220px] h-[96px] flex items-center justify-center">
-              <svg
-                viewBox="0 0 220 96"
-                fill="none"
-                aria-hidden="true"
-                className="w-full h-full overflow-visible"
-              >
-                <defs>
-                  <linearGradient id="founderArcGrad" x1="0%" y1="50%" x2="100%" y2="50%">
-                    <stop offset="0%" stopColor="#00D9FF" />
-                    <stop offset="100%" stopColor="#A78BFA" />
-                  </linearGradient>
-                </defs>
-                {/* Faint guide track */}
-                <path
-                  d="M 4 74 Q 110 -12 216 74"
-                  stroke="rgba(255,255,255,0.12)"
-                  strokeWidth="1"
-                  strokeDasharray="3 4"
-                />
-                {/* Scroll-drawn flight arc */}
-                <path
-                  d="M 4 74 Q 110 -12 216 74"
-                  stroke="url(#founderArcGrad)"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  pathLength={100}
-                  className="founder-arc-path"
-                />
-              </svg>
-              <span className="founder-arc-dot" aria-hidden="true" />
-              <div className="absolute top-1/2 -translate-y-1/2 px-3.5 py-1.5 rounded-full border border-[#00D9FF]/50 bg-[#05060b] shadow-[0_0_24px_rgba(0,217,255,0.28)]">
-                <span className="text-[11px] font-mono font-bold tracking-[0.25em] text-white">
-                  ZYXEN
-                </span>
-              </div>
-            </div>
-            <p className="mt-1 text-[9.5px] font-mono tracking-[0.06em] text-[#BFC7D5] text-center whitespace-nowrap">
-              {founders.coordinatesLabel}
-            </p>
-          </div>
-
-          {/* Mobile Vertical Connector */}
-          <div className="flex lg:hidden flex-col items-center justify-center py-2 select-none">
-            <span className="w-px h-7 bg-gradient-to-b from-[#00D9FF] to-[#6E5BFF]" aria-hidden="true" />
-            <div className="px-4 py-1.5 rounded-full border border-[#00D9FF]/50 bg-[#05060b] shadow-[0_0_20px_rgba(0,217,255,0.25)]">
-              <span className="text-[11px] font-mono font-bold tracking-[0.25em] text-white">
-                ZYXEN
-              </span>
-            </div>
-            <p className="mt-2 text-[10px] font-mono tracking-[0.14em] text-[#BFC7D5] text-center">
-              {founders.coordinatesLabel}
-            </p>
-            <span className="w-px h-7 mt-2 bg-gradient-to-b from-[#6E5BFF] to-[#00D9FF]" aria-hidden="true" />
+          {/* Interactive 3D Founders Stage & Architectural Connector */}
+          <div className="flex flex-col items-center justify-center relative py-2 lg:py-0">
+            <Founders3DStage coordinatesLabel={founders.coordinatesLabel} />
           </div>
 
           {/* Founder Plate 02 */}
@@ -165,6 +114,7 @@ export function AboutFoundersSection({ founders }: { founders: FoundersData }) {
             </span>
             <div
               data-spotlight="true"
+              data-founder-plate="sathvik"
               className="precision-card founder-plate group/plate relative p-5 sm:p-7 lg:p-6 xl:p-8 border border-white/15 bg-[#070913]/90 hover:-translate-y-1 active:scale-[0.985] transition-transform duration-300"
             >
               <span className="founder-corner top-0 left-0 border-t border-l" aria-hidden="true" />
