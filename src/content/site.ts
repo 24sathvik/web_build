@@ -340,8 +340,9 @@ export const siteContent: SiteContent = {
       "ZYXEN is an independent software and web development company in Hyderabad, Telangana, India. We build dependable websites, custom business software, workflow automation, and specialized aviation academy software for training institutes, manufacturers, and growing teams across India.", // VERIFY: Hyderabad base and agency scope
     whoWeAreTitle: "A Software and Web Development Company in Hyderabad",
     whoWeAreParagraphs: [
-      "ZYXEN turns manual spreadsheets, fragmented forms, and sluggish templates into unified web software that teams enjoy using daily.", // VERIFY: Engineering focus on replacing fragmented spreadsheets
-      "Most off-the-shelf templates break under custom rules, while legacy portals feel slow on mobile. Based in Hyderabad, we map day-to-day workflows directly with founders, academy directors, and plant leads from discovery through post-launch support.", // VERIFY: Direct collaboration between clients and builders
+      "ZYXEN did not begin as an effort to build just another technology firm. It grew in Hyderabad from a conviction shared by Nishanth Pallay and Sathvik Devanapalli: software should never stand between capable people and meaningful work.", // VERIFY: Brand origin and founding conviction in Hyderabad
+      "Too often, businesses, institutes, and growing teams settle for rigid systems built without care for the people inside them. Believing purposeful engineering unlocks real opportunity, ZYXEN set out to challenge those limits and craft tools shaped around human effort.", // VERIFY: Purposeful engineering mission
+      "What started as a determination to unite clear engineering with thoughtful design still guides every build—turning ambitious ideas into work that lasts.", // VERIFY: Engineering craftsmanship commitment
     ],
     audiencesTitle: "What We Build & For Whom",
     audiences: [
@@ -419,7 +420,7 @@ export const siteContent: SiteContent = {
           "After launch, the same team remains accessible to update syllabus patterns, refine tax fields, monitor speed, and build additional modules as your organisation grows.", // VERIFY: Post-launch maintenance and rule adjustments
       },
     ],
-    quote: "Clear written specifications, dependable software, and direct communication.",
+    quote: "Purposeful engineering, lasting clarity, and systems built to earn trust.",
     pillarsTitle: "Why Teams Choose Us",
     pillars: [
       {
@@ -461,9 +462,9 @@ export const siteContent: SiteContent = {
     ],
     founders: {
       eyebrow: "THE FOUNDERS",
-      heading: "Founded by the vision of Nishanth Pallay and Sathvik Devanapalli", // VERIFY: Heading crediting Nishanth Pallay and Sathvik Devanapalli as founders
+      heading: "The People & Conviction Behind ZYXEN", // VERIFY: Leadership heading introducing founders section
       vision:
-        "ZYXEN began with a clear idea: businesses and institutes deserve software as dependable as the work they do. Nishanth Pallay and Sathvik Devanapalli started ZYXEN in Hyderabad to build digital systems that are fast, clear and built around the people who use them every day.", // VERIFY: Founding vision statement and Hyderabad origin
+        "Built in Hyderabad on the belief that software earns trust when it respects its users. Together, both partners stay close to every build—uniting calm engineering with lasting human clarity.", // VERIFY: Shared leadership philosophy and Hyderabad roots
       closingLine: "Two founders. One standard.", // VERIFY: Two founders editorial closing statement
       coordinatesLabel: "17.3850° N, 78.4867° E · HYDERABAD", // VERIFY: Hyderabad studio coordinate marker
       items: [

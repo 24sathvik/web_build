@@ -558,16 +558,48 @@ async function runAudit() {
         logFail(`Missing Service/FAQPage schemas on /services`);
       }
     } else if (parsed.pathname === "/about") {
-      const h2Texts = [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/gi)].map((m) =>
+      const h3Texts = [...html.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/gi)].map((m) =>
         stripTagsAndNormalize(m[1])
       );
-      const hasFoundersH2 = h2Texts.some(
-        (h) => h.includes("Nishanth Pallay") && h.includes("Sathvik Devanapalli")
-      );
-      if (hasFoundersH2) {
-        logPass(`/about <h2> contains both founder names (Nishanth Pallay & Sathvik Devanapalli)`);
+      const overviewMatch = html.match(/01 \/ Overview[\s\S]*?<\/section>/i);
+      const overviewText = overviewMatch ? stripTagsAndNormalize(overviewMatch[0]) : "";
+      const foundersMatch = html.match(/<section[^>]*id=["']the-founders["'][\s\S]*?<\/section>/i);
+      const foundersHtml = foundersMatch ? foundersMatch[0] : "";
+      const foundersH2 = foundersHtml.match(/<h2[^>]*>([\s\S]*?)<\/h2>/i);
+      const foundersVision = foundersHtml.match(/<p[^>]*class=["'][^"']*founder-vision[^"']*["'][^>]*>([\s\S]*?)<\/p>/i);
+      const foundersHeadingText = foundersH2 ? stripTagsAndNormalize(foundersH2[1]) : "";
+      const foundersVisionText = foundersVision ? stripTagsAndNormalize(foundersVision[1]) : "";
+
+      const nishanthCount = (stripTagsAndNormalize(html).match(/Nishanth Pallay/g) || []).length;
+      const sathvikCount = (stripTagsAndNormalize(html).match(/Sathvik Devanapalli/g) || []).length;
+
+      if (overviewText.includes("Nishanth Pallay") && overviewText.includes("Sathvik Devanapalli")) {
+        logPass(`/about Overview introduces both founders naturally by name`);
       } else {
-        logFail(`/about missing <h2> containing both Nishanth Pallay and Sathvik Devanapalli`);
+        logFail(`/about Overview missing founder names Nishanth Pallay and Sathvik Devanapalli`);
+      }
+
+      if (h3Texts.includes("Nishanth Pallay") && h3Texts.includes("Sathvik Devanapalli")) {
+        logPass(`/about Founder plates preserve both founder profile names`);
+      } else {
+        logFail(`/about Founder plates missing Nishanth Pallay or Sathvik Devanapalli`);
+      }
+
+      if (
+        !foundersHeadingText.includes("Nishanth Pallay") &&
+        !foundersHeadingText.includes("Sathvik Devanapalli") &&
+        !foundersVisionText.includes("Nishanth Pallay") &&
+        !foundersVisionText.includes("Sathvik Devanapalli")
+      ) {
+        logPass(`/about Founders heading and descriptive vision contain zero repeated name mentions`);
+      } else {
+        logFail(`/about Founders heading or vision still repeats founder names`);
+      }
+
+      if (nishanthCount === 2 && sathvikCount === 2) {
+        logPass(`/about keeps each founder name exact once in prose and once in profile card`);
+      } else {
+        logFail(`/about expected exact 2 visible mentions per founder (Overview + card), got Nishanth=${nishanthCount}, Sathvik=${sathvikCount}`);
       }
 
       const personNodes = schemas

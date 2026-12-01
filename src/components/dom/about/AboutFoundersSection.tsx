@@ -4,9 +4,9 @@ type FoundersData = SiteContent["about"]["founders"];
 
 function renderVisionWithHighlights(vision: string) {
   const phrases = [
-    "as dependable",
     "in Hyderabad",
-    "every day",
+    "earns trust",
+    "human clarity",
   ];
 
   // Split text cleanly into highlighted and plain segments without duplicating copy

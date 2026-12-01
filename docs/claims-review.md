@@ -1,78 +1,79 @@
 # ZYXEN Product & Capability Claims Review Checklist
 
 > **Purpose:** Internal audit checklist of all capability claims, performance statements, and product feature assertions across the website. Each item corresponds to a `// VERIFY` tag in the codebase.
-> **Total Claims Listed:** 282
+> **Total Claims Listed:** 283
 > **Instructions for Reviewer:** Check (`- [x]`) each claim once verified with the engineering/delivery team or customer contracts. If a claim cannot be verified, delete or hedge it in the source file.
 
-## Contact Page (`/contact`) (67 claims)
+## Contact Page (`/contact`) (68 claims)
 
 - [ ] `src/content/site.ts:270` Custom test-prep engines, timed mock tests, and student enquiry pipelines tailored to institutional rules. — *Verification Target:* Test-prep and enquiry pipelines
 - [ ] `src/content/site.ts:275` Central systems for billing, student fee ledgers, batch inventory, and quotation-to-invoice workflows. — *Verification Target:* Billing, fee ledgers, and inventory systems
 - [ ] `src/content/site.ts:340` ZYXEN is an independent software and web development company in Hyderabad, Telangana, India. We build dependable websites, custom busines... — *Verification Target:* Hyderabad base and agency scope
-- [ ] `src/content/site.ts:343` ZYXEN turns manual spreadsheets, fragmented forms, and sluggish templates into unified web software that teams enjoy using daily. — *Verification Target:* Engineering focus on replacing fragmented spreadsheets
-- [ ] `src/content/site.ts:344` Most off-the-shelf templates break under custom rules, while legacy portals feel slow on mobile. Based in Hyderabad, we map day-to-day wo... — *Verification Target:* Direct collaboration between clients and builders
-- [ ] `src/content/site.ts:352` Pilot mock exam portals following DGCA, FAA, and EASA patterns, multi-stage student fee ledgers, faculty payslips, admissions tracking, a... — *Verification Target:* Aviation academy modules
-- [ ] `src/content/site.ts:360` Enquiry-to-enrolment pipelines, document checklists, fee schedules, classroom timetables, and student assessment tools for colleges and c... — *Verification Target:* Educational institute systems
-- [ ] `src/content/site.ts:368` Batch manufacturing records, lot traceability, quarantine holds, yield checks, and multi-currency equipment quotation generators for plan... — *Verification Target:* Pharma and manufacturing platforms
-- [ ] `src/content/site.ts:376` Fast, mobile-ready business websites built for search visibility, interactive product showcases, GST quotation tools, and workflow automa... — *Verification Target:* Small business systems and websites
-- [ ] `src/content/site.ts:383` Every engagement follows six clear phases—from mapping your real business rules and pricing milestones to staged reviews and smooth long-... — *Verification Target:* Six-phase delivery workflow
-- [ ] `src/content/site.ts:395` We organize user roles, screen maps, core modules, data relationships, and a clear written specification along with an itemized written e... — *Verification Target:* Written specification and estimate before build
-- [ ] `src/content/site.ts:407` Software modules are built iteratively in staged previews so your key stakeholders can click through working workflows early, confirm cal... — *Verification Target:* Iterative staged previews
-- [ ] `src/content/site.ts:413` Once verified with sample test data and real scenarios, we migrate initial records, set up live domain routing, verify search indexing an... — *Verification Target:* Data onboarding and staff walkthrough at launch
-- [ ] `src/content/site.ts:419` After launch, the same team remains accessible to update syllabus patterns, refine tax fields, monitor speed, and build additional module... — *Verification Target:* Post-launch maintenance and rule adjustments
-- [ ] `src/content/site.ts:429` Every feature, user permission, and deliverable is documented upfront in plain language so there are zero surprise changes halfway throug... — *Verification Target:* Upfront written project scope
-- [ ] `src/content/site.ts:435` You communicate directly with one dedicated lead connected to the people designing and building your platform—eliminating lost details in... — *Verification Target:* Single point of contact workflow
-- [ ] `src/content/site.ts:441` After our initial requirements discussion, we provide a transparent written cost and milestone estimate in INR tailored to your exact sco... — *Verification Target:* Written estimate in INR after discovery
-- [ ] `src/content/site.ts:447` Unlike commercial subscriptions that charge higher recurring fees as your student count or staff roster grows, our custom systems are bui... — *Verification Target:* No per-student subscription lock-in model
-- [ ] `src/content/site.ts:453` Beyond Telangana, we regularly partner remotely with aviation academies, training centres, and manufacturers across India—as well as inte... — *Verification Target:* Serving Hyderabad, Telangana, India, and remote global clients
-- [ ] `src/content/site.ts:464` heading: "Founded by the vision of Nishanth Pallay and Sathvik Devanapalli — *Verification Target:* Heading crediting Nishanth Pallay and Sathvik Devanapalli as founders
-- [ ] `src/content/site.ts:466` ZYXEN began with a clear idea: businesses and institutes deserve software as dependable as the work they do. Nishanth Pallay and Sathvik ... — *Verification Target:* Founding vision statement and Hyderabad origin
-- [ ] `src/content/site.ts:467` closingLine: "Two founders. One standard. — *Verification Target:* Two founders editorial closing statement
-- [ ] `src/content/site.ts:468` coordinatesLabel: "17.3850° N, 78.4867° E · HYDERABAD — *Verification Target:* Hyderabad studio coordinate marker
-- [ ] `src/content/site.ts:471` name: "Nishanth Pallay — *Verification Target:* Founder Nishanth Pallay
-- [ ] `src/content/site.ts:476` name: "Sathvik Devanapalli — *Verification Target:* Founder Sathvik Devanapalli
-- [ ] `src/content/site.ts:485` description: "every system is scoped, built and checked with care. — *Verification Target:* Founder operating principle Precision
-- [ ] `src/content/site.ts:490` description: "plain language, written estimates, no surprises. — *Verification Target:* Founder operating principle Clarity
-- [ ] `src/content/site.ts:495` description: "design that feels good to use and stays fast on every device. — *Verification Target:* Founder operating principle Craft
-- [ ] `src/content/site.ts:567` Tailored web applications built around your exact operational workflows, department permissions, and internal business rules without rigi... — *Verification Target:* Custom operational software
-- [ ] `src/content/site.ts:568` highlights: ["Role-Based Access", "Operational Portals", "Custom Dashboards", "Structured Reports"] — *Verification Target:* Custom operational portals
-- [ ] `src/content/site.ts:577` Practical business automation workflows that connect quotations, billing, batch records, and notifications to reduce repetitive manual da... — *Verification Target:* Automation pipelines
-- [ ] `src/content/site.ts:578` highlights: ["Quotation Workflows", "Automated Alerts", "Reduced Data Entry", "Activity Logs"] — *Verification Target:* System integration and logging
-- [ ] `src/content/site.ts:587` Online test-prep engines and student admission pipelines configured to follow aviation regulatory exam patterns and institutional documen... — *Verification Target:* Pilot mock exam portals and academy admissions deployments
-- [ ] `src/content/site.ts:588` highlights: ["Regulatory Exam Patterns", "Timed Simulations", "Enquiry Pipeline", "Student Scorecards"] — *Verification Target:* Exam simulation and intake highlights
-- [ ] `src/content/site.ts:597` Centralized platforms for student fee collection, instalment billing, faculty payslip software, quotation generation, inventory sync, and... — *Verification Target:* Academy fee collection and quotation system implementation
-- [ ] `src/content/site.ts:598` highlights: ["Student Fee Ledgers", "GST Invoice Layouts", "Stock & Inventory", "Audit Trail"] — *Verification Target:* Fee ledgers and invoicing layouts
-- [ ] `src/content/site.ts:675` tagline: "Mock exam and test-prep engine for pilot-licence training — *Verification Target:* Configured for pilot mock exams at an aviation academy client
-- [ ] `src/content/site.ts:691` tagline: "Fees, quotations, invoices, payslips and student billing for academies — *Verification Target:* Implemented student fee management for an aviation academy client
-- [ ] `src/content/site.ts:702` tagline: "Enquiry-to-enrolment tracking for institutes — *Verification Target:* Deployed for enquiry and enrolment pipeline tracking
-- [ ] `src/content/site.ts:713` tagline: "One system for sales, stock and accounts — *Verification Target:* ERP system for sales and accounts
-- [ ] `src/content/site.ts:743` tagline: "Sales and operations management — *Verification Target:* ZyOps sales and operations tool
-- [ ] `src/content/site.ts:754` tagline: "Milestone and team execution tracking — *Verification Target:* GoalFlow team execution tracking
-- [ ] `src/content/site.ts:765` tagline: "GST-ready quotes and invoices for SMEs — *Verification Target:* SME quotation and invoice generator
-- [ ] `src/content/site.ts:776` tagline: "Batch tracking and raw-material control for pharma and chemical manufacturing — *Verification Target:* Configured with batch deduction and FEFO logic for small pharma manufacturing
-- [ ] `src/content/site.ts:787` tagline: "High-speed interactive websites with 3D visuals and smooth motion — *Verification Target:* Interactive 3D and motion web projects
-- [ ] `src/content/site.ts:832` note: "Configured to follow the exam pattern and rules of DGCA (India), FAA (USA), EASA (Europe), and other authorities on request. — *Verification Target:* Exam portal rule sets configurable per authority
-- [ ] `src/content/site.ts:839` Dedicated aviation academy software India institutes use to unify student operations. Combining flight school management software with pi... — *Verification Target:* Aviation software suite
-- [ ] `src/content/site.ts:848` Online test engine configured for pilot-licence ground training. Features timed test simulations, authority syllabus mapping, customizabl... — *Verification Target:* Exam portal deployed for an aviation academy client
-- [ ] `src/content/site.ts:861` Fee accounting workflows designed for student payment cycles, flight training quotation generation, instalment receipts, and staff payslips. — *Verification Target:* Fee system deployed for student accounts at an aviation academy client
-- [ ] `src/content/site.ts:874` Structured pipeline managing inbound student enquiries from website visit to document verification, assessment scheduling, and batch allo... — *Verification Target:* Admissions workflow deployed for enquiry tracking
-- [ ] `src/content/site.ts:887` A centralized operations platform uniting student databases, staff records, flying logs, resource allocation, and multi-branch management... — *Verification Target:* ERP operations platform
-- [ ] `src/content/site.ts:917` negativeMarking: "Configurable per authority test standards (e.g. 0.25 penalty or zero penalty) — *Verification Target:* DGCA negative marking configuration
-- [ ] `src/content/site.ts:918` timerPassing: "Timed section timers with 70% passing benchmark — *Verification Target:* DGCA passing benchmark
-- [ ] `src/content/site.ts:935` negativeMarking: "Zero negative marking per standard FAA testing format — *Verification Target:* FAA negative marking format
-- [ ] `src/content/site.ts:936` timerPassing: "Per-subject test timers with 70% passing threshold — *Verification Target:* FAA passing threshold
-- [ ] `src/content/site.ts:954` negativeMarking: "No negative marking per standard EASA ECQB regulations — *Verification Target:* EASA negative marking rules
-- [ ] `src/content/site.ts:955` timerPassing: "Per-subject countdown timers with 75% passing mark — *Verification Target:* EASA passing benchmark
-- [ ] `src/content/site.ts:959` Configured to follow the exam pattern and rules of DGCA (India), FAA (USA), EASA (Europe). Other authorities on request. — *Verification Target:* Regulatory pattern configuration
-- [ ] `src/content/site.ts:963` The same modular pilot training institute software architecture supports digital operations for schools, undergraduate colleges, coaching... — *Verification Target:* Modular architecture across institute types
-- [ ] `src/content/site.ts:981` Yes. The online exam portal allows academy administrators to configure subject categories, question counts, countdown timers, passing thr... — *Verification Target:* Authority rule configuration
-- [ ] `src/content/site.ts:987` The billing module supports structured payment schedules built specifically for pilot training, tracking multi-stage ground school fees, ... — *Verification Target:* Aviation fee payment schedules
-- [ ] `src/content/site.ts:993` Yes. Our modular admissions, student ledger, timetable scheduling, attendance tracking, and mock exam modules adapt cleanly for schools, ... — *Verification Target:* Modular institute software adaptation
-- [ ] `src/content/site.ts:1046` You receive a clear written breakdown covering screen deliverables, responsibilities, and an itemized cost estimate in INR before decidin... — *Verification Target:* Written estimate before kickoff
-- [ ] `src/content/site.ts:1053` Our engineering lead reviews every message directly and aims to reply within one business day by email or phone to schedule an initial re... — *Verification Target:* One-business-day inquiry response target
-- [ ] `src/content/site.ts:1065` Yes. Aviation directors and chief ground instructors can schedule a walkthrough showing how timed mock exams, syllabus mapping, student f... — *Verification Target:* Live walkthrough availability for academy demos
-- [ ] `src/content/site.ts:1071` Yes. We treat all shared workflows, pricing formulas, question banks, and factory records as strictly confidential from the first convers... — *Verification Target:* Mutual NDA willingness upon client request
-- [ ] `src/content/site.ts:1077` No. Our initial discovery call and the resulting written scope summary and INR estimate carry zero obligation or consultation fee, giving... — *Verification Target:* No charge for initial discovery and written estimate
+- [ ] `src/content/site.ts:343` ZYXEN did not begin as an effort to build just another technology firm. It grew in Hyderabad from a conviction shared by Nishanth Pallay ... — *Verification Target:* Brand origin and founding conviction in Hyderabad
+- [ ] `src/content/site.ts:344` Too often, businesses, institutes, and growing teams settle for rigid systems built without care for the people inside them. Believing pu... — *Verification Target:* Purposeful engineering mission
+- [ ] `src/content/site.ts:345` What started as a determination to unite clear engineering with thoughtful design still guides every build—turning ambitious ideas into w... — *Verification Target:* Engineering craftsmanship commitment
+- [ ] `src/content/site.ts:353` Pilot mock exam portals following DGCA, FAA, and EASA patterns, multi-stage student fee ledgers, faculty payslips, admissions tracking, a... — *Verification Target:* Aviation academy modules
+- [ ] `src/content/site.ts:361` Enquiry-to-enrolment pipelines, document checklists, fee schedules, classroom timetables, and student assessment tools for colleges and c... — *Verification Target:* Educational institute systems
+- [ ] `src/content/site.ts:369` Batch manufacturing records, lot traceability, quarantine holds, yield checks, and multi-currency equipment quotation generators for plan... — *Verification Target:* Pharma and manufacturing platforms
+- [ ] `src/content/site.ts:377` Fast, mobile-ready business websites built for search visibility, interactive product showcases, GST quotation tools, and workflow automa... — *Verification Target:* Small business systems and websites
+- [ ] `src/content/site.ts:384` Every engagement follows six clear phases—from mapping your real business rules and pricing milestones to staged reviews and smooth long-... — *Verification Target:* Six-phase delivery workflow
+- [ ] `src/content/site.ts:396` We organize user roles, screen maps, core modules, data relationships, and a clear written specification along with an itemized written e... — *Verification Target:* Written specification and estimate before build
+- [ ] `src/content/site.ts:408` Software modules are built iteratively in staged previews so your key stakeholders can click through working workflows early, confirm cal... — *Verification Target:* Iterative staged previews
+- [ ] `src/content/site.ts:414` Once verified with sample test data and real scenarios, we migrate initial records, set up live domain routing, verify search indexing an... — *Verification Target:* Data onboarding and staff walkthrough at launch
+- [ ] `src/content/site.ts:420` After launch, the same team remains accessible to update syllabus patterns, refine tax fields, monitor speed, and build additional module... — *Verification Target:* Post-launch maintenance and rule adjustments
+- [ ] `src/content/site.ts:430` Every feature, user permission, and deliverable is documented upfront in plain language so there are zero surprise changes halfway throug... — *Verification Target:* Upfront written project scope
+- [ ] `src/content/site.ts:436` You communicate directly with one dedicated lead connected to the people designing and building your platform—eliminating lost details in... — *Verification Target:* Single point of contact workflow
+- [ ] `src/content/site.ts:442` After our initial requirements discussion, we provide a transparent written cost and milestone estimate in INR tailored to your exact sco... — *Verification Target:* Written estimate in INR after discovery
+- [ ] `src/content/site.ts:448` Unlike commercial subscriptions that charge higher recurring fees as your student count or staff roster grows, our custom systems are bui... — *Verification Target:* No per-student subscription lock-in model
+- [ ] `src/content/site.ts:454` Beyond Telangana, we regularly partner remotely with aviation academies, training centres, and manufacturers across India—as well as inte... — *Verification Target:* Serving Hyderabad, Telangana, India, and remote global clients
+- [ ] `src/content/site.ts:465` heading: "The People & Conviction Behind ZYXEN — *Verification Target:* Leadership heading introducing founders section
+- [ ] `src/content/site.ts:467` Built in Hyderabad on the belief that software earns trust when it respects its users. Together, both partners stay close to every build—... — *Verification Target:* Shared leadership philosophy and Hyderabad roots
+- [ ] `src/content/site.ts:468` closingLine: "Two founders. One standard. — *Verification Target:* Two founders editorial closing statement
+- [ ] `src/content/site.ts:469` coordinatesLabel: "17.3850° N, 78.4867° E · HYDERABAD — *Verification Target:* Hyderabad studio coordinate marker
+- [ ] `src/content/site.ts:472` name: "Nishanth Pallay — *Verification Target:* Founder Nishanth Pallay
+- [ ] `src/content/site.ts:477` name: "Sathvik Devanapalli — *Verification Target:* Founder Sathvik Devanapalli
+- [ ] `src/content/site.ts:486` description: "every system is scoped, built and checked with care. — *Verification Target:* Founder operating principle Precision
+- [ ] `src/content/site.ts:491` description: "plain language, written estimates, no surprises. — *Verification Target:* Founder operating principle Clarity
+- [ ] `src/content/site.ts:496` description: "design that feels good to use and stays fast on every device. — *Verification Target:* Founder operating principle Craft
+- [ ] `src/content/site.ts:568` Tailored web applications built around your exact operational workflows, department permissions, and internal business rules without rigi... — *Verification Target:* Custom operational software
+- [ ] `src/content/site.ts:569` highlights: ["Role-Based Access", "Operational Portals", "Custom Dashboards", "Structured Reports"] — *Verification Target:* Custom operational portals
+- [ ] `src/content/site.ts:578` Practical business automation workflows that connect quotations, billing, batch records, and notifications to reduce repetitive manual da... — *Verification Target:* Automation pipelines
+- [ ] `src/content/site.ts:579` highlights: ["Quotation Workflows", "Automated Alerts", "Reduced Data Entry", "Activity Logs"] — *Verification Target:* System integration and logging
+- [ ] `src/content/site.ts:588` Online test-prep engines and student admission pipelines configured to follow aviation regulatory exam patterns and institutional documen... — *Verification Target:* Pilot mock exam portals and academy admissions deployments
+- [ ] `src/content/site.ts:589` highlights: ["Regulatory Exam Patterns", "Timed Simulations", "Enquiry Pipeline", "Student Scorecards"] — *Verification Target:* Exam simulation and intake highlights
+- [ ] `src/content/site.ts:598` Centralized platforms for student fee collection, instalment billing, faculty payslip software, quotation generation, inventory sync, and... — *Verification Target:* Academy fee collection and quotation system implementation
+- [ ] `src/content/site.ts:599` highlights: ["Student Fee Ledgers", "GST Invoice Layouts", "Stock & Inventory", "Audit Trail"] — *Verification Target:* Fee ledgers and invoicing layouts
+- [ ] `src/content/site.ts:676` tagline: "Mock exam and test-prep engine for pilot-licence training — *Verification Target:* Configured for pilot mock exams at an aviation academy client
+- [ ] `src/content/site.ts:692` tagline: "Fees, quotations, invoices, payslips and student billing for academies — *Verification Target:* Implemented student fee management for an aviation academy client
+- [ ] `src/content/site.ts:703` tagline: "Enquiry-to-enrolment tracking for institutes — *Verification Target:* Deployed for enquiry and enrolment pipeline tracking
+- [ ] `src/content/site.ts:714` tagline: "One system for sales, stock and accounts — *Verification Target:* ERP system for sales and accounts
+- [ ] `src/content/site.ts:744` tagline: "Sales and operations management — *Verification Target:* ZyOps sales and operations tool
+- [ ] `src/content/site.ts:755` tagline: "Milestone and team execution tracking — *Verification Target:* GoalFlow team execution tracking
+- [ ] `src/content/site.ts:766` tagline: "GST-ready quotes and invoices for SMEs — *Verification Target:* SME quotation and invoice generator
+- [ ] `src/content/site.ts:777` tagline: "Batch tracking and raw-material control for pharma and chemical manufacturing — *Verification Target:* Configured with batch deduction and FEFO logic for small pharma manufacturing
+- [ ] `src/content/site.ts:788` tagline: "High-speed interactive websites with 3D visuals and smooth motion — *Verification Target:* Interactive 3D and motion web projects
+- [ ] `src/content/site.ts:833` note: "Configured to follow the exam pattern and rules of DGCA (India), FAA (USA), EASA (Europe), and other authorities on request. — *Verification Target:* Exam portal rule sets configurable per authority
+- [ ] `src/content/site.ts:840` Dedicated aviation academy software India institutes use to unify student operations. Combining flight school management software with pi... — *Verification Target:* Aviation software suite
+- [ ] `src/content/site.ts:849` Online test engine configured for pilot-licence ground training. Features timed test simulations, authority syllabus mapping, customizabl... — *Verification Target:* Exam portal deployed for an aviation academy client
+- [ ] `src/content/site.ts:862` Fee accounting workflows designed for student payment cycles, flight training quotation generation, instalment receipts, and staff payslips. — *Verification Target:* Fee system deployed for student accounts at an aviation academy client
+- [ ] `src/content/site.ts:875` Structured pipeline managing inbound student enquiries from website visit to document verification, assessment scheduling, and batch allo... — *Verification Target:* Admissions workflow deployed for enquiry tracking
+- [ ] `src/content/site.ts:888` A centralized operations platform uniting student databases, staff records, flying logs, resource allocation, and multi-branch management... — *Verification Target:* ERP operations platform
+- [ ] `src/content/site.ts:918` negativeMarking: "Configurable per authority test standards (e.g. 0.25 penalty or zero penalty) — *Verification Target:* DGCA negative marking configuration
+- [ ] `src/content/site.ts:919` timerPassing: "Timed section timers with 70% passing benchmark — *Verification Target:* DGCA passing benchmark
+- [ ] `src/content/site.ts:936` negativeMarking: "Zero negative marking per standard FAA testing format — *Verification Target:* FAA negative marking format
+- [ ] `src/content/site.ts:937` timerPassing: "Per-subject test timers with 70% passing threshold — *Verification Target:* FAA passing threshold
+- [ ] `src/content/site.ts:955` negativeMarking: "No negative marking per standard EASA ECQB regulations — *Verification Target:* EASA negative marking rules
+- [ ] `src/content/site.ts:956` timerPassing: "Per-subject countdown timers with 75% passing mark — *Verification Target:* EASA passing benchmark
+- [ ] `src/content/site.ts:960` Configured to follow the exam pattern and rules of DGCA (India), FAA (USA), EASA (Europe). Other authorities on request. — *Verification Target:* Regulatory pattern configuration
+- [ ] `src/content/site.ts:964` The same modular pilot training institute software architecture supports digital operations for schools, undergraduate colleges, coaching... — *Verification Target:* Modular architecture across institute types
+- [ ] `src/content/site.ts:982` Yes. The online exam portal allows academy administrators to configure subject categories, question counts, countdown timers, passing thr... — *Verification Target:* Authority rule configuration
+- [ ] `src/content/site.ts:988` The billing module supports structured payment schedules built specifically for pilot training, tracking multi-stage ground school fees, ... — *Verification Target:* Aviation fee payment schedules
+- [ ] `src/content/site.ts:994` Yes. Our modular admissions, student ledger, timetable scheduling, attendance tracking, and mock exam modules adapt cleanly for schools, ... — *Verification Target:* Modular institute software adaptation
+- [ ] `src/content/site.ts:1047` You receive a clear written breakdown covering screen deliverables, responsibilities, and an itemized cost estimate in INR before decidin... — *Verification Target:* Written estimate before kickoff
+- [ ] `src/content/site.ts:1054` Our engineering lead reviews every message directly and aims to reply within one business day by email or phone to schedule an initial re... — *Verification Target:* One-business-day inquiry response target
+- [ ] `src/content/site.ts:1066` Yes. Aviation directors and chief ground instructors can schedule a walkthrough showing how timed mock exams, syllabus mapping, student f... — *Verification Target:* Live walkthrough availability for academy demos
+- [ ] `src/content/site.ts:1072` Yes. We treat all shared workflows, pricing formulas, question banks, and factory records as strictly confidential from the first convers... — *Verification Target:* Mutual NDA willingness upon client request
+- [ ] `src/content/site.ts:1078` No. Our initial discovery call and the resulting written scope summary and INR estimate carry zero obligation or consultation fee, giving... — *Verification Target:* No charge for initial discovery and written estimate
 
 ## Solution: Aviation Exam Portal Software (`/aviation-exam-portal-software`) (22 claims)
 
