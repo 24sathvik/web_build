@@ -40,13 +40,13 @@ function SectionHeadingPanel({
       className="projects-section relative w-full min-h-[45vh] flex flex-col items-center justify-center text-center px-4 sm:px-6 py-16"
     >
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(5,6,13,0.85)_0%,rgba(5,6,13,0.45)_65%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(5,6,13,0.28)_0%,rgba(5,6,13,0.12)_65%,transparent_100%)]"
         aria-hidden="true"
       />
       <div
-        className={`relative group max-w-3xl w-full rounded-2xl md:rounded-3xl p-[1px] transition-all duration-300 pointer-events-auto bg-gradient-to-b from-white/15 to-white/5 ${borderHoverClass}`}
+        className={`relative group max-w-3xl w-full rounded-2xl md:rounded-3xl p-[1px] transition-all duration-300 pointer-events-auto bg-gradient-to-b from-white/25 to-white/5 ${borderHoverClass}`}
       >
-        <div className="w-full rounded-[15px] md:rounded-[23px] bg-gradient-to-br from-white/[0.08] via-[#0e1934]/45 to-[#050814]/55 border border-white/20 backdrop-blur-none md:backdrop-blur-xl p-8 sm:p-10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),0_16px_40px_rgba(0,0,0,0.55)] flex flex-col items-center">
+        <div className="w-full rounded-[15px] md:rounded-[23px] bg-gradient-to-br from-white/[0.10] via-[#0f1d3a]/22 to-[#060b18]/28 border border-white/25 backdrop-blur-none md:backdrop-blur-xl p-8 sm:p-10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.28),0_16px_40px_rgba(0,0,0,0.4)] flex flex-col items-center">
           <span className={`text-xs font-mono uppercase tracking-[0.25em] px-3.5 py-1 rounded-full mb-4 ${badgeClass}`}>
             {badgeText}
           </span>
@@ -65,7 +65,7 @@ function SectionHeadingPanel({
 function ProjectPlaceholder({ project }: { project: ProjectItem }) {
   const isAv = project.group === "aviation";
   return (
-    <div className="w-full rounded-2xl border border-white/20 bg-gradient-to-br from-white/[0.06] via-[#0b152c]/45 to-[#040710]/55 p-4 md:p-6 shadow-[inset_0_1px_1px_rgba(255,255,255,0.18),0_14px_32px_rgba(0,0,0,0.5)] font-sans backdrop-blur-none md:backdrop-blur-md">
+    <div className="w-full rounded-2xl border border-white/25 bg-gradient-to-br from-white/[0.08] via-[#0d1934]/22 to-[#050914]/28 p-4 md:p-6 shadow-[inset_0_1px_1px_rgba(255,255,255,0.24),0_14px_32px_rgba(0,0,0,0.38)] font-sans backdrop-blur-none md:backdrop-blur-md">
       <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-4">
         <div className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-red-500/70" />
@@ -158,7 +158,7 @@ function ProjectCard({
       className="projects-section relative w-full min-h-[100svh] flex items-center justify-center px-4 sm:px-6 md:px-16 lg:px-24 py-16"
     >
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(5,6,13,0.85)_0%,rgba(5,6,13,0.45)_65%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(5,6,13,0.28)_0%,rgba(5,6,13,0.12)_65%,transparent_100%)]"
         aria-hidden="true"
       />
       <div
@@ -181,14 +181,14 @@ function ProjectCard({
           aria-hidden="true"
         />
         <div
-          className={`relative w-full rounded-[15px] md:rounded-[23px] backdrop-blur-none md:backdrop-blur-xl p-6 sm:p-8 md:p-10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),0_16px_44px_rgba(0,0,0,0.55)] ${
+          className={`relative w-full rounded-[15px] md:rounded-[23px] backdrop-blur-none md:backdrop-blur-xl p-6 sm:p-8 md:p-10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.28),0_16px_44px_rgba(0,0,0,0.38)] ${
             isAviation
-              ? "bg-gradient-to-br from-[#00D9FF]/[0.10] via-[#0c1936]/45 to-[#050814]/55 border border-[#00D9FF]/30"
+              ? "bg-gradient-to-br from-[#00D9FF]/[0.10] via-[#0d1f3e]/20 to-[#050914]/28 border border-[#00D9FF]/35"
               : project.id === "pharma-quotation-system"
-                ? "bg-gradient-to-br from-[#00FFB2]/[0.09] via-[#09211b]/45 to-[#040c0b]/55 border border-[#00FFB2]/30"
-                : "bg-gradient-to-br from-[#6E5BFF]/[0.11] via-[#161032]/45 to-[#080614]/55 border border-[#6E5BFF]/30"
+                ? "bg-gradient-to-br from-[#00FFB2]/[0.09] via-[#0a2620]/20 to-[#040c0b]/28 border border-[#00FFB2]/35"
+                : "bg-gradient-to-br from-[#6E5BFF]/[0.11] via-[#1a133d]/20 to-[#080614]/28 border border-[#6E5BFF]/35"
           } ${
-            isHighlighted ? (isAviation ? "shadow-[0_0_36px_rgba(0,217,255,0.25)]" : "shadow-[0_0_36px_rgba(110,91,255,0.25)]") : ""
+            isHighlighted ? (isAviation ? "shadow-[0_0_36px_rgba(0,217,255,0.28)]" : "shadow-[0_0_36px_rgba(110,91,255,0.28)]") : ""
           }`}
         >
           <div
@@ -354,11 +354,11 @@ export function ProjectsOverlay({
     <div id="overlay-container-projects" ref={containerRef} className="w-full relative z-10 pointer-events-none">
       <section className="projects-section relative w-full min-h-[100svh] flex flex-col items-center justify-center text-center px-4 py-20">
         <div
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(5,6,13,0.85)_0%,rgba(5,6,13,0.45)_65%,transparent_100%)]"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(5,6,13,0.28)_0%,rgba(5,6,13,0.12)_65%,transparent_100%)]"
           aria-hidden="true"
         />
-        <div className="relative group max-w-4xl w-full rounded-2xl md:rounded-3xl p-[1px] transition-all duration-300 pointer-events-auto bg-gradient-to-b from-white/15 to-white/5 hover:from-white/25 hover:to-white/10">
-          <div className="w-full rounded-[15px] md:rounded-[23px] bg-[#05060d]/[0.72] backdrop-blur-none md:backdrop-blur-xl p-8 sm:p-12 md:p-14 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08),0_16px_40px_rgba(0,0,0,0.6)] flex flex-col items-center">
+        <div className="relative group max-w-4xl w-full rounded-2xl md:rounded-3xl p-[1px] transition-all duration-300 pointer-events-auto bg-gradient-to-b from-white/25 to-white/5 hover:from-white/35 hover:to-white/10">
+          <div className="w-full rounded-[15px] md:rounded-[23px] bg-gradient-to-br from-white/[0.10] via-[#101c3c]/20 to-[#060a18]/28 border border-white/25 backdrop-blur-none md:backdrop-blur-xl p-8 sm:p-12 md:p-14 shadow-[inset_0_1px_1px_rgba(255,255,255,0.28),0_18px_48px_rgba(0,0,0,0.38)] flex flex-col items-center">
             {/* Inline accessible breadcrumbs */}
             <nav aria-label="Breadcrumb" className="inline-flex items-center gap-1.5 text-xs font-mono text-[#BFC7D5] mb-6">
               <Link href="/" className="hover:text-white transition-colors">Home</Link>
@@ -467,11 +467,11 @@ export function ProjectsOverlay({
 
       <section className="projects-section relative w-full min-h-[55vh] flex flex-col items-center justify-center text-center px-4 sm:px-6 py-24">
         <div
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(5,6,13,0.85)_0%,rgba(5,6,13,0.45)_65%,transparent_100%)]"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(5,6,13,0.28)_0%,rgba(5,6,13,0.12)_65%,transparent_100%)]"
           aria-hidden="true"
         />
-        <div className="relative group max-w-3xl w-full rounded-2xl md:rounded-3xl p-[1px] transition-all duration-300 pointer-events-auto bg-gradient-to-b from-white/15 to-white/5 hover:from-[#00D9FF]/40 hover:to-[#6E5BFF]/40">
-          <div className="w-full rounded-[15px] md:rounded-[23px] bg-gradient-to-br from-white/[0.08] via-[#0e1a36]/45 to-[#050814]/55 border border-[#00D9FF]/30 backdrop-blur-none md:backdrop-blur-xl p-8 sm:p-12 shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),0_16px_44px_rgba(0,0,0,0.55)] flex flex-col items-center">
+        <div className="relative group max-w-3xl w-full rounded-2xl md:rounded-3xl p-[1px] transition-all duration-300 pointer-events-auto bg-gradient-to-b from-white/25 to-white/5 hover:from-[#00D9FF]/45 hover:to-[#6E5BFF]/45">
+          <div className="w-full rounded-[15px] md:rounded-[23px] bg-gradient-to-br from-white/[0.10] via-[#101d3c]/20 to-[#060a18]/28 border border-[#00D9FF]/35 backdrop-blur-none md:backdrop-blur-xl p-8 sm:p-12 shadow-[inset_0_1px_1px_rgba(255,255,255,0.28),0_16px_44px_rgba(0,0,0,0.38)] flex flex-col items-center">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
               Need a Custom Platform?
             </h2>

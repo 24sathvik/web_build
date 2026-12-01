@@ -58,9 +58,9 @@ export default function Projects({
         )}
       </div>
 
-      {/* Ambient background gradient scrim so 3D never clashes with text */}
+      {/* Ambient background gradient scrim so 3D shines cleanly while keeping text crisp */}
       <div
-        className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-[#050505]/75 via-[#050505]/45 to-[#050505]/80"
+        className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-[#050505]/25 via-transparent to-[#050505]/30"
         aria-hidden="true"
       />
 
