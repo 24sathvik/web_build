@@ -124,11 +124,11 @@ canvas {
 
 /* Glassmorphism utilities */
 .glass-panel {
-  background: linear-gradient(145deg, rgba(16, 22, 38, 0.92) 0%, rgba(9, 12, 24, 0.96) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 12px 36px -6px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(14, 24, 48, 0.38) 50%, rgba(6, 10, 22, 0.48) 100%);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 14px 36px -6px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.22);
 }
 
 /* Blog article typography (server-rendered markdown) */
@@ -290,9 +290,11 @@ canvas {
 .precision-card {
   position: relative;
   border-radius: var(--radius-card);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: linear-gradient(145deg, rgba(16, 20, 36, 0.94) 0%, rgba(9, 12, 22, 0.97) 100%);
-  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(14, 24, 48, 0.36) 50%, rgba(6, 10, 22, 0.46) 100%);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 14px 36px -6px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.2);
   transition: transform var(--duration-normal) var(--ease-precision),
     border-color var(--duration-normal) var(--ease-precision),
     box-shadow var(--duration-normal) var(--ease-precision);

@@ -46,7 +46,7 @@ function SectionHeadingPanel({
       <div
         className={`relative group max-w-3xl w-full rounded-2xl md:rounded-3xl p-[1px] transition-all duration-300 pointer-events-auto bg-gradient-to-b from-white/15 to-white/5 ${borderHoverClass}`}
       >
-        <div className="w-full rounded-[15px] md:rounded-[23px] bg-gradient-to-br from-[#0c1428]/95 via-[#080d1c]/95 to-[#050814]/95 border border-white/15 backdrop-blur-none md:backdrop-blur-xl p-8 sm:p-10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.12),0_16px_40px_rgba(0,0,0,0.7)] flex flex-col items-center">
+        <div className="w-full rounded-[15px] md:rounded-[23px] bg-gradient-to-br from-white/[0.08] via-[#0e1934]/45 to-[#050814]/55 border border-white/20 backdrop-blur-none md:backdrop-blur-xl p-8 sm:p-10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),0_16px_40px_rgba(0,0,0,0.55)] flex flex-col items-center">
           <span className={`text-xs font-mono uppercase tracking-[0.25em] px-3.5 py-1 rounded-full mb-4 ${badgeClass}`}>
             {badgeText}
           </span>
@@ -65,7 +65,7 @@ function SectionHeadingPanel({
 function ProjectPlaceholder({ project }: { project: ProjectItem }) {
   const isAv = project.group === "aviation";
   return (
-    <div className="w-full rounded-2xl border border-white/15 bg-gradient-to-br from-[#0b1224]/95 via-[#070c18]/95 to-[#040710]/95 p-4 md:p-6 shadow-2xl font-sans backdrop-blur-none md:backdrop-blur-md">
+    <div className="w-full rounded-2xl border border-white/20 bg-gradient-to-br from-white/[0.06] via-[#0b152c]/45 to-[#040710]/55 p-4 md:p-6 shadow-[inset_0_1px_1px_rgba(255,255,255,0.18),0_14px_32px_rgba(0,0,0,0.5)] font-sans backdrop-blur-none md:backdrop-blur-md">
       <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-4">
         <div className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-red-500/70" />
@@ -181,12 +181,12 @@ function ProjectCard({
           aria-hidden="true"
         />
         <div
-          className={`relative w-full rounded-[15px] md:rounded-[23px] backdrop-blur-none md:backdrop-blur-xl p-6 sm:p-8 md:p-10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.12),0_16px_40px_rgba(0,0,0,0.7)] ${
+          className={`relative w-full rounded-[15px] md:rounded-[23px] backdrop-blur-none md:backdrop-blur-xl p-6 sm:p-8 md:p-10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),0_16px_44px_rgba(0,0,0,0.55)] ${
             isAviation
-              ? "bg-gradient-to-br from-[#0c162d]/95 via-[#080e1e]/95 to-[#050814]/95 border border-[#00D9FF]/30"
+              ? "bg-gradient-to-br from-[#00D9FF]/[0.10] via-[#0c1936]/45 to-[#050814]/55 border border-[#00D9FF]/30"
               : project.id === "pharma-quotation-system"
-                ? "bg-gradient-to-br from-[#091d18]/95 via-[#061413]/95 to-[#040c0b]/95 border border-[#00FFB2]/30"
-                : "bg-gradient-to-br from-[#16102c]/95 via-[#0e0a20]/95 to-[#080614]/95 border border-[#6E5BFF]/30"
+                ? "bg-gradient-to-br from-[#00FFB2]/[0.09] via-[#09211b]/45 to-[#040c0b]/55 border border-[#00FFB2]/30"
+                : "bg-gradient-to-br from-[#6E5BFF]/[0.11] via-[#161032]/45 to-[#080614]/55 border border-[#6E5BFF]/30"
           } ${
             isHighlighted ? (isAviation ? "shadow-[0_0_36px_rgba(0,217,255,0.25)]" : "shadow-[0_0_36px_rgba(110,91,255,0.25)]") : ""
           }`}
@@ -471,7 +471,7 @@ export function ProjectsOverlay({
           aria-hidden="true"
         />
         <div className="relative group max-w-3xl w-full rounded-2xl md:rounded-3xl p-[1px] transition-all duration-300 pointer-events-auto bg-gradient-to-b from-white/15 to-white/5 hover:from-[#00D9FF]/40 hover:to-[#6E5BFF]/40">
-          <div className="w-full rounded-[15px] md:rounded-[23px] bg-gradient-to-br from-[#0d152a]/95 via-[#080d1c]/95 to-[#050814]/95 border border-[#00D9FF]/25 backdrop-blur-none md:backdrop-blur-xl p-8 sm:p-12 shadow-[inset_0_1px_1px_rgba(255,255,255,0.12),0_16px_40px_rgba(0,0,0,0.7)] flex flex-col items-center">
+          <div className="w-full rounded-[15px] md:rounded-[23px] bg-gradient-to-br from-white/[0.08] via-[#0e1a36]/45 to-[#050814]/55 border border-[#00D9FF]/30 backdrop-blur-none md:backdrop-blur-xl p-8 sm:p-12 shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),0_16px_44px_rgba(0,0,0,0.55)] flex flex-col items-center">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
               Need a Custom Platform?
             </h2>
