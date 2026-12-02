@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { clone as cloneSkeleton } from "three/examples/jsm/utils/SkeletonUtils.js";
 import type { QualityTier } from "@/hooks/useQualityTier";
 import {
+  founderPointer,
   subscribeFounderCommand,
   type FounderId,
   type FounderActionCommand,
@@ -100,11 +101,26 @@ function FounderFigure({
     return cloned;
   }, [gltf.scene]);
 
+  const groupRef = useRef<THREE.Group>(null);
   const mixerRef = useRef<THREE.AnimationMixer | null>(null);
   const actionsRef = useRef<Partial<Record<ClipName, THREE.AnimationAction>>>({});
   const stateRef = useRef<{ busy: "idle" | "wave" | "handshake" }>({ busy: "idle" });
+  const bonesRef = useRef<{
+    head: THREE.Object3D | null;
+    neck: THREE.Object3D | null;
+    spine: THREE.Object3D | null;
+  }>({ head: null, neck: null, spine: null });
+  const lookStateRef = useRef({ yaw: 0, pitch: 0, weight: 1 });
+  const tempQuat = useMemo(() => new THREE.Quaternion(), []);
+  const tempEuler = useMemo(() => new THREE.Euler(0, 0, 0, "YXZ"), []);
 
   useEffect(() => {
+    bonesRef.current = {
+      head: clonedScene.getObjectByName("head") ?? null,
+      neck: clonedScene.getObjectByName("neck_01") ?? null,
+      spine: clonedScene.getObjectByName("spine_03") ?? null,
+    };
+
     const mixer = new THREE.AnimationMixer(clonedScene);
     mixerRef.current = mixer;
 
@@ -127,7 +143,6 @@ function FounderFigure({
     });
     actionsRef.current = actions;
 
-    // Slight phase offset between Nishanth & Sathvik idle breathing so they never look mirrored
     const idle = actions.idle;
     if (idle) {
       idle.reset();
@@ -143,8 +158,8 @@ function FounderFigure({
       if (finishedAct === actionsRef.current.wave && stateRef.current.busy === "wave") {
         stateRef.current.busy = "idle";
         if (idleAct) {
-          idleAct.reset().setEffectiveWeight(1).fadeIn(0.32).play();
-          finishedAct.fadeOut(0.32);
+          idleAct.reset().setEffectiveWeight(1).fadeIn(0.30).play();
+          finishedAct.fadeOut(0.30);
         }
       } else if (
         finishedAct === actionsRef.current.handshake &&
@@ -152,8 +167,8 @@ function FounderFigure({
       ) {
         stateRef.current.busy = "idle";
         if (idleAct) {
-          idleAct.reset().setEffectiveWeight(1).fadeIn(0.36).play();
-          finishedAct.fadeOut(0.36);
+          idleAct.reset().setEffectiveWeight(1).fadeIn(0.34).play();
+          finishedAct.fadeOut(0.34);
         }
         const cb = handshakeDoneCb;
         handshakeDoneCb = undefined;
@@ -200,13 +215,53 @@ function FounderFigure({
     };
   }, [clonedScene, gltf.animations, id, registerHandle]);
 
-  useFrame((_, delta) => {
+  useFrame((_, rawDelta) => {
     if (paused) return;
-    mixerRef.current?.update(Math.min(delta, 0.2));
+    const dt = Math.min(rawDelta, 0.2);
+    mixerRef.current?.update(dt);
+
+    // Smoothly turn head, neck, torso, and stance toward visitor's cursor outside handshake clasp
+    const isHandshaking = stateRef.current.busy === "handshake";
+    const look = lookStateRef.current;
+    look.weight = THREE.MathUtils.damp(look.weight, isHandshaking ? 0 : 1, 6, dt);
+
+    const anchorX = id === "nishanth" ? -0.16 : 0.16;
+    const relX = THREE.MathUtils.clamp(founderPointer.x - anchorX, -1.1, 1.1);
+    const targetYaw = THREE.MathUtils.clamp(relX * 0.42, -0.44, 0.44);
+    const targetPitch = THREE.MathUtils.clamp(founderPointer.y * 0.18, -0.16, 0.18);
+
+    look.yaw = THREE.MathUtils.damp(look.yaw, targetYaw, 6.5, dt);
+    look.pitch = THREE.MathUtils.damp(look.pitch, targetPitch, 6.5, dt);
+
+    const w = look.weight;
+    if (w > 0.005) {
+      if (groupRef.current) {
+        groupRef.current.rotation.y = look.yaw * 0.28 * w;
+      }
+      const { spine, neck, head } = bonesRef.current;
+      if (spine) {
+        tempEuler.set(look.pitch * 0.15 * w, look.yaw * 0.22 * w, 0, "YXZ");
+        tempQuat.setFromEuler(tempEuler);
+        spine.quaternion.multiply(tempQuat);
+      }
+      if (neck) {
+        tempEuler.set(look.pitch * 0.30 * w, look.yaw * 0.26 * w, 0, "YXZ");
+        tempQuat.setFromEuler(tempEuler);
+        neck.quaternion.multiply(tempQuat);
+      }
+      if (head) {
+        tempEuler.set(look.pitch * 0.55 * w, look.yaw * 0.48 * w, 0, "YXZ");
+        tempQuat.setFromEuler(tempEuler);
+        head.quaternion.multiply(tempQuat);
+      }
+    } else if (groupRef.current) {
+      groupRef.current.rotation.y = 0;
+    }
   });
 
   return (
     <group
+      ref={groupRef}
       position={[restX, 0, 0]}
       onPointerOver={(e) => {
         e.stopPropagation();
@@ -218,10 +273,6 @@ function FounderFigure({
       onPointerOut={(e) => {
         e.stopPropagation();
         onHoverChange(null);
-      }}
-      onClick={(e) => {
-        e.stopPropagation();
-        onWaveTrigger(id);
       }}
     >
       <primitive object={clonedScene} />
@@ -241,7 +292,6 @@ function ArchitecturalPlinth({ hovered }: { hovered: FounderId | null }) {
 
   return (
     <group position={[0, -0.014, 0]}>
-      {/* Matte obsidian circular stage framed completely inside studio viewport */}
       <mesh receiveShadow position={[0, -0.024, 0]}>
         <cylinderGeometry args={[0.96, 1.0, 0.044, 64]} />
         <meshStandardMaterial
@@ -251,7 +301,6 @@ function ArchitecturalPlinth({ hovered }: { hovered: FounderId | null }) {
           envMapIntensity={0.38}
         />
       </mesh>
-      {/* Brushed silver-cyan architectural rim */}
       <mesh ref={ringRef} rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.001, 0]}>
         <ringGeometry args={[0.938, 0.96, 64]} />
         <meshStandardMaterial
@@ -272,7 +321,6 @@ function ResponsiveStudioCamera() {
   useEffect(() => {
     const cam = camera as THREE.PerspectiveCamera;
     const aspect = size.width / Math.max(1, size.height);
-    // Frame both figures, outstretched waving hands, and circular plinth cleanly inside stage bounds
     const zDist = aspect < 1.05 ? 3.58 / Math.max(aspect, 0.72) : 3.62;
     cam.position.set(0, 1.04, zDist);
     cam.lookAt(0, 0.88, 0);
@@ -445,7 +493,7 @@ export function Founders3DCanvas({
   return (
     <CanvasErrorBoundary fallback={fallback}>
       <Canvas
-        shadows
+        shadows={{ type: THREE.PCFShadowMap }}
         dpr={tier === "full" ? [1, 1.75] : [1, 1.25]}
         frameloop={inView ? "always" : "never"}
         camera={{ fov: 34, near: 0.1, far: 30, position: [0, 1.04, 3.62] }}

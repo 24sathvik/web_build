@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useQualityTier } from "@/hooks/useQualityTier";
-import { emitFounderCommand, type FounderId } from "./foundersEvents";
+import { emitFounderCommand, founderPointer, type FounderId } from "./foundersEvents";
 
 const emptySubscribe = () => () => {};
 const useIsHydrated = () => useSyncExternalStore(emptySubscribe, () => true, () => false);
@@ -74,13 +74,26 @@ export function Founders3DStage({
 
   const handleReady = useCallback(() => setIsReady(true), []);
 
-  // Lazy load + offscreen pause bound cleanly to #scroll-container-about
+  // Pre-warm chunk + models during post-hydration idle time, and also trigger immediately when scrolling near
   useEffect(() => {
     if (!hydrated || tier === "static") return;
     const target = stageRef.current;
     if (!target) return;
 
     const scroller = document.getElementById("scroll-container-about");
+
+    const prefetch = () => {
+      void import("./Founders3DCanvas");
+    };
+
+    let cancelPrefetch: () => void;
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(prefetch, { timeout: 1200 });
+      cancelPrefetch = () => window.cancelIdleCallback(id);
+    } else {
+      const id = globalThis.setTimeout(prefetch, 800);
+      cancelPrefetch = () => globalThis.clearTimeout(id);
+    }
 
     const loadObserver = new IntersectionObserver(
       (entries) => {
@@ -89,7 +102,7 @@ export function Founders3DStage({
           loadObserver.disconnect();
         }
       },
-      { root: scroller ?? null, rootMargin: "360px 0px", threshold: 0.01 }
+      { root: scroller ?? null, rootMargin: "900px 0px", threshold: 0.01 }
     );
     loadObserver.observe(target);
 
@@ -104,16 +117,34 @@ export function Founders3DStage({
     viewObserver.observe(target);
 
     return () => {
+      cancelPrefetch();
       loadObserver.disconnect();
       viewObserver.disconnect();
     };
   }, [hydrated, tier]);
 
-  // Connect founder plates hover/tap cues cleanly without altering card DOM structure
+  // Connect founder plates hover + global #the-founders pointer tracking for live gaze/turn follow
   useEffect(() => {
-    if (!hydrated || tier === "static" || !shouldLoad) return;
+    if (!hydrated || tier === "static") return;
     const section = document.getElementById("the-founders");
     if (!section) return;
+
+    const onSectionPointerMove = (e: PointerEvent) => {
+      const rect = section.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      founderPointer.x = Math.max(-1, Math.min(1, nx));
+      founderPointer.y = Math.max(-1, Math.min(1, ny));
+    };
+
+    const onSectionPointerLeave = () => {
+      founderPointer.x = 0;
+      founderPointer.y = 0;
+    };
+
+    section.addEventListener("pointermove", onSectionPointerMove, { passive: true });
+    section.addEventListener("pointerleave", onSectionPointerLeave);
 
     const plates = section.querySelectorAll<HTMLElement>("[data-founder-plate]");
     const cleanups: Array<() => void> = [];
@@ -137,7 +168,6 @@ export function Founders3DStage({
 
       const onTouchClick = (e: MouseEvent) => {
         if (typeof window !== "undefined" && window.matchMedia("(hover: none)").matches) {
-          // Do not interfere if clicking inside text selection or future links
           if ((e.target as HTMLElement)?.closest("a,button")) return;
           emitFounderCommand({ type: "wave", founder });
         }
@@ -155,9 +185,16 @@ export function Founders3DStage({
     });
 
     return () => {
+      section.removeEventListener("pointermove", onSectionPointerMove);
+      section.removeEventListener("pointerleave", onSectionPointerLeave);
       for (const fn of cleanups) fn();
     };
-  }, [hydrated, tier, shouldLoad]);
+  }, [hydrated, tier]);
+
+  const triggerHandshake = useCallback(() => {
+    if (!isReady || handshaking) return;
+    emitFounderCommand({ type: "handshake" });
+  }, [isReady, handshaking]);
 
   const fallbackNode = <StaticArchitecturalBridge coordinatesLabel={coordinatesLabel} />;
 
@@ -181,10 +218,20 @@ export function Founders3DStage({
         </div>
       </div>
 
-      {/* Interactive Miniature Founders Stage */}
+      {/* Interactive Miniature Founders Stage — click anywhere in or around figures to interact */}
       <div
-        className="relative w-full max-w-[440px] lg:max-w-none h-[290px] sm:h-[330px] lg:h-[360px] xl:h-[385px]"
-        aria-label="Interactive miniature showcase of ZYXEN founders Nishanth Pallay and Sathvik Devanapalli"
+        role="button"
+        tabIndex={0}
+        data-cursor="pointer"
+        onClick={triggerHandshake}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            triggerHandshake();
+          }
+        }}
+        className="pointer-events-auto relative w-full max-w-[440px] lg:max-w-none h-[290px] sm:h-[330px] lg:h-[360px] xl:h-[385px] cursor-pointer focus:outline-none"
+        aria-label="Interactive founders showcase. Click anywhere around Nishanth Pallay and Sathvik Devanapalli to trigger handshake."
       >
         {/* Subtle studio radial ambient glow behind figures */}
         <div
@@ -192,13 +239,13 @@ export function Founders3DStage({
           className="pointer-events-none absolute inset-x-4 bottom-8 top-4 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,217,255,0.12)_0%,rgba(167,139,250,0.08)_45%,transparent_72%)] blur-xl transition-opacity duration-500"
         />
 
-        {/* Quiet architectural shimmer before models stream in */}
+        {/* Quiet architectural shimmer before models finish loading */}
         {!isReady && (
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
             <div className="flex flex-col items-center gap-2 text-center">
-              <div className="w-10 h-10 rounded-full border border-[#00D9FF]/35 border-t-[#00D9FF] animate-spin" />
+              <div className="w-9 h-9 rounded-full border border-[#00D9FF]/35 border-t-[#00D9FF] animate-spin" />
               <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#BFC7D5]/80">
-                Preparing studio view
+                Loading founders
               </span>
             </div>
           </div>
@@ -206,7 +253,7 @@ export function Founders3DStage({
 
         {shouldLoad && (
           <div
-            className={`w-full h-full transition-opacity duration-500 ${
+            className={`w-full h-full transition-opacity duration-300 ${
               isReady ? "opacity-100" : "opacity-0"
             }`}
           >
@@ -222,37 +269,30 @@ export function Founders3DStage({
         )}
       </div>
 
-      {/* Synchronized Handshake Action Bar + Studio Coordinates */}
-      <div className="mt-1 flex flex-col items-center gap-2">
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            data-cursor="pointer"
-            disabled={!isReady || handshaking}
-            onClick={() => emitFounderCommand({ type: "handshake" })}
-            aria-label="Play coordinated handshake between Nishanth Pallay and Sathvik Devanapalli"
-            className="pointer-events-auto group relative inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/20 bg-[#070913]/90 hover:border-[#00D9FF]/70 hover:bg-[#0b1020] disabled:opacity-50 disabled:pointer-events-none transition-all duration-300 shadow-[0_0_20px_rgba(0,0,0,0.5)]"
-          >
-            <span
-              className={`w-1.5 h-1.5 rounded-full transition-colors ${
-                handshaking
-                  ? "bg-[#D4AF37] shadow-[0_0_10px_#D4AF37]"
-                  : "bg-[#00D9FF] group-hover:bg-[#68E3FF]"
-              }`}
-              aria-hidden="true"
-            />
-            <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#E5EBF5] group-hover:text-white">
-              {handshaking ? "Shaking Hands" : "Shake Hands"}
-            </span>
-          </button>
-        </div>
+      {/* Subtle Interaction Hint + Studio Coordinates */}
+      <div className="mt-1 flex flex-col items-center gap-1.5">
+        <p className="inline-flex items-center gap-2 text-[10.5px] font-mono uppercase tracking-[0.2em] text-[#D8DFEC]/85">
+          <span
+            className={`w-1.5 h-1.5 rounded-full transition-colors ${
+              handshaking
+                ? "bg-[#D4AF37] shadow-[0_0_8px_#D4AF37]"
+                : "bg-[#00D9FF] shadow-[0_0_8px_#00D9FF]"
+            }`}
+            aria-hidden="true"
+          />
+          <span>
+            {handshaking
+              ? "Handshaking..."
+              : hoveredFounder === "nishanth"
+              ? "Nishanth Pallay · Click to interact"
+              : hoveredFounder === "sathvik"
+              ? "Sathvik Devanapalli · Click to interact"
+              : "Click to interact"}
+          </span>
+        </p>
 
-        <p className="text-[9.5px] font-mono tracking-[0.06em] text-[#BFC7D5]/90 text-center">
-          {hoveredFounder === "nishanth"
-            ? "Nishanth Pallay · Greeting"
-            : hoveredFounder === "sathvik"
-            ? "Sathvik Devanapalli · Greeting"
-            : coordinatesLabel}
+        <p className="text-[9.5px] font-mono tracking-[0.06em] text-[#BFC7D5]/85 text-center">
+          {coordinatesLabel}
         </p>
       </div>
     </div>
