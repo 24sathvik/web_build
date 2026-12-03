@@ -351,7 +351,7 @@ export function ProjectsOverlay({
 
   return (
     <div id="overlay-container-projects" ref={containerRef} className="w-full relative z-10 pointer-events-none">
-      <section className="projects-section relative w-full min-h-[100svh] flex flex-col items-center justify-center text-center px-4 py-20">
+      <section className="projects-section relative w-full min-h-[100svh] flex flex-col items-center justify-center text-center px-3.5 sm:px-4 pt-16 pb-32 sm:py-20">
         <div
           className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(5,6,13,0.28)_0%,rgba(5,6,13,0.12)_65%,transparent_100%)]"
           aria-hidden="true"
@@ -359,30 +359,30 @@ export function ProjectsOverlay({
         <div className="relative group max-w-4xl w-full rounded-2xl md:rounded-3xl p-[1px] transition-all duration-300 pointer-events-auto bg-gradient-to-b from-white/20 to-white/5 hover:from-white/30 hover:to-white/10">
           <div
             data-spotlight="true"
-            className="precision-card w-full rounded-[15px] md:rounded-[23px] backdrop-blur-none md:backdrop-blur-xl p-8 sm:p-12 md:p-14 flex flex-col items-center"
+            className="precision-card w-full rounded-[15px] md:rounded-[23px] backdrop-blur-none md:backdrop-blur-xl p-5 sm:p-10 md:p-14 flex flex-col items-center"
           >
             {/* Inline accessible breadcrumbs */}
-            <nav aria-label="Breadcrumb" className="inline-flex items-center gap-1.5 text-xs font-mono text-[#BFC7D5] mb-6">
+            <nav aria-label="Breadcrumb" className="inline-flex items-center gap-1.5 text-xs font-mono text-[#BFC7D5] mb-3 sm:mb-6">
               <Link href="/" className="hover:text-white transition-colors">Home</Link>
               <span className="text-white/40">/</span>
               <span className="text-white">Projects</span>
             </nav>
-            <p className="text-xs sm:text-sm md:text-base text-[#00D9FF] uppercase tracking-[0.25em] font-mono font-bold mb-4">
+            <p className="text-[11px] sm:text-sm md:text-base text-[#00D9FF] uppercase tracking-[0.22em] sm:tracking-[0.25em] font-mono font-bold mb-2.5 sm:mb-4">
               Portfolio &amp; Case Summaries
             </p>
-            <h1 className="text-[clamp(2.25rem,5.5vw,5rem)] font-bold tracking-tighter text-[#FFFFFF] mb-6 leading-tight">
+            <h1 className="text-[clamp(1.85rem,5.5vw,5rem)] font-bold tracking-tighter text-[#FFFFFF] mb-3.5 sm:mb-6 leading-tight">
               SOFTWARE PROJECTS BY ZYXEN
             </h1>
-            <p className="text-base sm:text-lg md:text-xl text-[#D8DFEC] max-w-2xl font-light leading-relaxed mb-8">
+            <p className="text-sm sm:text-lg md:text-xl text-[#D8DFEC] max-w-2xl font-light leading-relaxed mb-5 sm:mb-8">
               Explore selected software projects by ZYXEN built for aviation training academies, pharmaceutical manufacturers, and growing businesses across India.
             </p>
-            <div role="tablist" aria-label="Filter project categories" className="flex flex-wrap gap-2.5 sm:gap-3 justify-center mb-6">
+            <div role="tablist" aria-label="Filter project categories" className="flex flex-wrap gap-2 sm:gap-3 justify-center mb-4 sm:mb-6">
               <button
                 type="button"
                 role="tab"
                 aria-selected={filter === "all"}
                 onClick={() => handleFilterChange("all")}
-                className={`min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF] ${filter === "all" ? "bg-white text-black font-bold shadow-lg" : "bg-white/5 text-white/80 border border-white/15 hover:bg-white/10 hover:text-white"
+                className={`min-h-[40px] sm:min-h-[44px] inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-mono uppercase tracking-wider transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF] ${filter === "all" ? "bg-white text-black font-bold shadow-lg" : "bg-white/5 text-white/80 border border-white/15 hover:bg-white/10 hover:text-white"
                   }`}
               >
                 <span>All</span>
@@ -395,7 +395,7 @@ export function ProjectsOverlay({
                 role="tab"
                 aria-selected={filter === "aviation"}
                 onClick={() => handleFilterChange("aviation")}
-                className={`min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF] ${filter === "aviation" ? "bg-[#00D9FF] text-black font-bold shadow-[0_0_24px_rgba(0,217,255,0.4)]" : "bg-white/5 text-white/80 border border-white/15 hover:bg-white/10 hover:text-white"
+                className={`min-h-[40px] sm:min-h-[44px] inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-mono uppercase tracking-wider transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF] ${filter === "aviation" ? "bg-[#00D9FF] text-black font-bold shadow-[0_0_24px_rgba(0,217,255,0.4)]" : "bg-white/5 text-white/80 border border-white/15 hover:bg-white/10 hover:text-white"
                   }`}
               >
                 <span>For aviation academies</span>
@@ -408,7 +408,7 @@ export function ProjectsOverlay({
                 role="tab"
                 aria-selected={filter === "business"}
                 onClick={() => handleFilterChange("business")}
-                className={`min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF] ${filter === "business" ? "bg-[#6E5BFF] text-white font-bold shadow-[0_0_24px_rgba(110,91,255,0.4)]" : "bg-white/5 text-white/80 border border-white/15 hover:bg-white/10 hover:text-white"
+                className={`min-h-[40px] sm:min-h-[44px] inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-mono uppercase tracking-wider transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF] ${filter === "business" ? "bg-[#6E5BFF] text-white font-bold shadow-[0_0_24px_rgba(110,91,255,0.4)]" : "bg-white/5 text-white/80 border border-white/15 hover:bg-white/10 hover:text-white"
                   }`}
               >
                 <span>For businesses</span>
@@ -417,11 +417,11 @@ export function ProjectsOverlay({
                 </span>
               </button>
             </div>
-            <div className="flex flex-wrap gap-3 justify-center text-xs font-mono">
-              <a href="#aviation-systems" className="min-h-[40px] inline-flex items-center px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white/80 hover:text-white transition-colors">
+            <div className="flex flex-wrap gap-2 sm:gap-3 justify-center text-[11px] sm:text-xs font-mono">
+              <a href="#aviation-systems" className="min-h-[40px] inline-flex items-center px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white/80 hover:text-white transition-colors">
                 Aviation Systems ({aviationCount}) &darr;
               </a>
-              <a href="#business-systems" className="min-h-[40px] inline-flex items-center px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white/80 hover:text-white transition-colors">
+              <a href="#business-systems" className="min-h-[40px] inline-flex items-center px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white/80 hover:text-white transition-colors">
                 Business Systems ({businessCount}) &darr;
               </a>
             </div>

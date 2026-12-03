@@ -23,6 +23,7 @@ export function AboutOverlay({
 
     let cancelled = false;
     let initialized = false;
+    let revealObserver: IntersectionObserver | null = null;
     const scroller = document.getElementById("scroll-container-about");
 
     const initAnimations = () => {
@@ -38,26 +39,48 @@ export function AboutOverlay({
 
           const sections = gsap.utils.toArray(".about-section") as HTMLElement[];
           sections.slice(1).forEach((section) => {
+            if (section.getBoundingClientRect().top < window.innerHeight * 0.92) {
+              return;
+            }
             const texts = section.querySelectorAll(".reveal-text");
+            if (texts.length === 0) return;
             gsap.fromTo(
               texts,
-              { y: 24, opacity: 0 },
+              { y: 20, opacity: 0 },
               {
                 y: 0,
                 opacity: 1,
-                duration: 0.9,
-                stagger: 0.12,
+                duration: 0.75,
+                stagger: 0.08,
                 ease: "power3.out",
+                overwrite: "auto",
                 scrollTrigger: {
                   trigger: section,
                   scroller: "#scroll-container-about",
-                  start: "top 80%",
-                  end: "center center",
-                  scrub: false,
+                  start: "top 92%",
+                  once: true,
                 },
               }
             );
           });
+
+          if (typeof IntersectionObserver !== "undefined") {
+            revealObserver = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    const target = entry.target as HTMLElement;
+                    gsap.to(target, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out", overwrite: "auto" });
+                    revealObserver?.unobserve(target);
+                  }
+                });
+              },
+              { root: scroller, threshold: 0.02 }
+            );
+            sections.slice(1).forEach((section) => {
+              section.querySelectorAll(".reveal-text").forEach((el) => revealObserver?.observe(el));
+            });
+          }
         }
       );
     };
@@ -80,6 +103,7 @@ export function AboutOverlay({
 
     return () => {
       cancelled = true;
+      revealObserver?.disconnect();
       cleanupListeners();
     };
   }, []);
@@ -117,7 +141,7 @@ export function AboutOverlay({
           className="precision-card max-w-5xl w-full p-7 sm:p-10 md:p-12 pointer-events-auto"
         >
           <p className="reveal-text text-xs font-mono uppercase tracking-[0.25em] text-[#00D9FF] mb-2">
-            01 / Overview
+            01 / Our Story
           </p>
           <h2 className="reveal-text text-2xl sm:text-4xl font-bold tracking-tight text-white mb-6 border-l-4 border-[#00D9FF] pl-4">
             {about.whoWeAreTitle}
@@ -127,8 +151,8 @@ export function AboutOverlay({
               <p key={i}>{paragraph}</p>
             ))}
           </div>
-          <blockquote className="reveal-text mt-8 border-l-2 border-[#6E5BFF] pl-4 text-white italic text-lg sm:text-xl font-serif">
-            &ldquo;{about.quote}&rdquo;
+          <blockquote className="reveal-text mt-8 border-l-2 border-[#6E5BFF] pl-4 text-white text-lg sm:text-xl font-semibold tracking-tight">
+            {about.quote}
           </blockquote>
         </div>
       </section>

@@ -65,6 +65,8 @@ export interface AviationModule {
   subtitle: string;
   description: string;
   features: string[];
+  href: string;
+  linkLabel: string;
 }
 
 export interface FounderProfile {
@@ -96,16 +98,25 @@ export interface SiteContent {
     mission: {
       tag: string;
       heading: string;
-      description: string;
+      paragraphs: string[];
+      closingLine: string;
     };
     capabilities: {
       heading: string;
+      linkLabel: string;
       items: {
         title: string;
         description: string;
       }[];
     };
+    partnership: {
+      tag: string;
+      heading: string;
+      paragraphs: string[];
+      closingStatement: string;
+    };
     cta: {
+      eyebrow: string;
       heading: string;
       description: string;
       primaryButton: string;
@@ -148,7 +159,9 @@ export interface SiteContent {
     founders: {
       eyebrow: string;
       heading: string;
+      statementTitle: string;
       vision: string;
+      visionParagraphs: string[];
       closingLine: string;
       coordinatesLabel: string;
       items: FounderProfile[];
@@ -253,38 +266,53 @@ export const siteContent: SiteContent = {
         "ZYXEN is a software development company in Hyderabad building aviation academy software, exam portals, fee systems, admissions tools, ERP, and fast websites across India.",
       primaryCta: "Start a project",
       secondaryCta: "Browse Portfolio",
-      aviationCta: "Aviation Academy Software",
+      aviationCta: "Explore Aviation Solutions",
     },
     mission: {
-      tag: "The Zyxen Standard",
-      heading: "A software development company in Hyderabad bridging reliability and design.",
-      description:
-        "Most business tools force a trade-off between rigid spreadsheets and fragile interfaces. As a web development company Hyderabad teams rely on for custom software development India wide, we deliver clear workflows, strong speed, and tailored operational platforms.",
+      tag: "THE ZYXEN STANDARD",
+      heading: "Technology Should Work Around Your Business. Not the Other Way Around.",
+      paragraphs: [
+        "Every business has its own way of working, its own challenges and its own ambitions. At ZYXEN, we build technology around those realities.",
+        "We bring together thoughtful engineering, intuitive user experiences and dependable systems to create digital solutions that make everyday operations easier and help businesses prepare for what's next.",
+      ],
+      closingLine: "Understand the need. Engineer the solution. Stand behind the result.",
     },
     capabilities: {
       heading: "Capabilities",
+      linkLabel: "Explore Aviation Solutions",
       items: [
         {
           title: "Exam & Admissions Systems",
           description:
-            "Custom test-prep engines, timed mock tests, and student enquiry pipelines tailored to institutional rules.", // VERIFY: Test-prep and enquiry pipelines
+            "Examination platforms, timed assessments, question banks and admission workflows designed around the requirements of training institutions.", // VERIFY: Exam and admission workflows for training institutions
         },
         {
           title: "ERP & Operations",
           description:
-            "Central systems for billing, student fee ledgers, batch inventory, and quotation-to-invoice workflows.", // VERIFY: Billing, fee ledgers, and inventory systems
+            "Connected systems for billing, fee management, inventory, quotations, invoicing and everyday business operations.", // VERIFY: Connected operational workflows
         },
         {
           title: "Modern Web Applications",
           description:
-            "Accessible, responsive websites and interactive 3D interfaces designed for quick loading and strong search visibility.",
+            "Responsive websites and custom web applications designed to deliver intuitive experiences, strong performance and room to grow.",
         },
       ],
     },
+    partnership: {
+      tag: "MORE THAN A VENDOR",
+      heading: "Your Business. Your Goals. Our Team.",
+      paragraphs: [
+        "We don't believe technology should be treated as a one-time delivery. The best solutions come from understanding a business, staying involved and continuously improving what has been built.",
+        "At ZYXEN, we work alongside your people as an extension of your internal development and IT team. We learn how your business operates, understand the challenges you face and help turn your requirements into practical technology.",
+        "Whether you need a new platform, improvements to an existing system, ongoing technical support or a team to help shape your next digital initiative, we're here to work with you.",
+      ],
+      closingStatement: "Not just building for your business. Building with your business.",
+    },
     cta: {
+      eyebrow: "ZYXEN — Intelligence Meets Elegance.",
       heading: "LET'S BUILD TOGETHER.",
       description:
-        "Whether you need specialized aviation academy software, tailored business automation, or an interactive website, partner with our Hyderabad engineering team.",
+        "Whether you need a long-term technology partner for custom software development, specialized aviation academy software, or scalable web applications, collaborate directly with our Hyderabad team.",
       primaryButton: "Start a project",
       secondaryButton: "View Capabilities",
     },
@@ -340,9 +368,11 @@ export const siteContent: SiteContent = {
       "ZYXEN is an independent software and web development company in Hyderabad, Telangana, India. We build dependable websites, custom business software, workflow automation, and specialized aviation academy software for training institutes, manufacturers, and growing teams across India.", // VERIFY: Hyderabad base and agency scope
     whoWeAreTitle: "A Software and Web Development Company in Hyderabad",
     whoWeAreParagraphs: [
-      "ZYXEN did not begin as an effort to build just another technology firm. It grew in Hyderabad from a conviction shared by Nishanth Pallay and Sathvik Devanapalli: software should never stand between capable people and meaningful work.", // VERIFY: Brand origin and founding conviction in Hyderabad
-      "Too often, businesses, institutes, and growing teams settle for rigid systems built without care for the people inside them. Believing purposeful engineering unlocks real opportunity, ZYXEN set out to challenge those limits and craft tools shaped around human effort.", // VERIFY: Purposeful engineering mission
-      "What started as a determination to unite clear engineering with thoughtful design still guides every build—turning ambitious ideas into work that lasts.", // VERIFY: Engineering craftsmanship commitment
+      "Technology is constantly evolving, but what truly matters is how people experience it. We believe great software should be intelligent in the way it works, elegant in the way it feels, and dependable in the value it delivers.", // VERIFY: Our Story opening philosophy
+      "ZYXEN was founded by Nishanth Pallay and Sathvik Devanapalli with a shared vision: to bring intelligence and elegance together through thoughtfully engineered digital experiences.", // VERIFY: Founding vision and founder names
+      "We believe businesses deserve more than solutions that simply fulfil a requirement. They deserve technology that understands their needs, simplifies complexity and grows alongside their ambitions. That's why we focus on creating digital products that combine intuitive design, powerful functionality, scalability and long-term reliability.", // VERIFY: Product engineering values
+      "From custom software and business platforms to specialised digital solutions, we approach every project with the same commitment: understanding the people behind the requirement, solving the right problems and making every interaction meaningful.", // VERIFY: Solution delivery commitment
+      "For us, technology isn't just about what can be built. It's about what can be made better.", // VERIFY: Brand philosophy closing line
     ],
     audiencesTitle: "What We Build & For Whom",
     audiences: [
@@ -420,7 +450,7 @@ export const siteContent: SiteContent = {
           "After launch, the same team remains accessible to update syllabus patterns, refine tax fields, monitor speed, and build additional modules as your organisation grows.", // VERIFY: Post-launch maintenance and rule adjustments
       },
     ],
-    quote: "Purposeful engineering, lasting clarity, and systems built to earn trust.",
+    quote: "ZYXEN — Intelligence Meets Elegance.",
     pillarsTitle: "Why Teams Choose Us",
     pillars: [
       {
@@ -463,9 +493,15 @@ export const siteContent: SiteContent = {
     founders: {
       eyebrow: "THE FOUNDERS",
       heading: "The People & Conviction Behind ZYXEN", // VERIFY: Leadership heading introducing founders section
+      statementTitle: "Built on Purpose. Designed for Progress.", // VERIFY: Founders section editorial heading
       vision:
-        "Built in Hyderabad on the belief that software earns trust when it respects its users. Together, both partners stay close to every build—uniting calm engineering with lasting human clarity.", // VERIFY: Shared leadership philosophy and Hyderabad roots
-      closingLine: "Two founders. One standard.", // VERIFY: Two founders editorial closing statement
+        "Born in Hyderabad, ZYXEN brings together thoughtful engineering, purposeful design and a deep understanding of how businesses work.", // VERIFY: Shared leadership philosophy and Hyderabad roots
+      visionParagraphs: [
+        "Born in Hyderabad, ZYXEN brings together thoughtful engineering, purposeful design and a deep understanding of how businesses work.", // VERIFY: Hyderabad origins and positioning
+        "We stay closely involved in every project, creating digital solutions that are intuitive to use, reliable in performance and ready to scale. Because we believe exceptional technology should not make things more complicated — it should make possibilities greater.", // VERIFY: Hands-on execution and scalability focus
+      ],
+      closingLine:
+        "Intelligence in every solution. Elegance in every experience. Reliability in every detail.", // VERIFY: Founders closing editorial statement
       coordinatesLabel: "17.3850° N, 78.4867° E · HYDERABAD", // VERIFY: Hyderabad studio coordinate marker
       items: [
         {
@@ -853,6 +889,8 @@ export const siteContent: SiteContent = {
           "Configurable negative marking",
           "Subject-wise analytics & review",
         ],
+        href: "/aviation-exam-portal-software",
+        linkLabel: "Explore Exam Portal",
       },
       {
         id: "finance-fee",
@@ -866,6 +904,8 @@ export const siteContent: SiteContent = {
           "Payment receipts & follow-ups",
           "Structured administrative audit trail",
         ],
+        href: "/fee-and-finance-software-for-academies",
+        linkLabel: "Explore Finance System",
       },
       {
         id: "admissions",
@@ -879,6 +919,8 @@ export const siteContent: SiteContent = {
           "Document uploads & verification",
           "Conversion & intake reports",
         ],
+        href: "/admission-management-software",
+        linkLabel: "Explore Admissions System",
       },
       {
         id: "erp",
@@ -892,6 +934,8 @@ export const siteContent: SiteContent = {
           "Inventory & equipment tracking",
           "Multi-centre data synchronization",
         ],
+        href: "/erp-for-educational-institutes",
+        linkLabel: "Explore ERP Platform",
       },
     ],
     authoritiesTitle: "Built for Each Authority's Rules",

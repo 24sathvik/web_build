@@ -53,8 +53,8 @@ canvas {
   }
 }
 
-/* WebKit backdrop-filter support for older Safari and iOS WebViews */
-[class*="backdrop-blur"] {
+/* WebKit backdrop-filter support for older Safari and iOS WebViews without overriding backdrop-blur-none */
+[class*="backdrop-blur-"]:not(.backdrop-blur-none) {
   -webkit-backdrop-filter: blur(16px);
 }
 
@@ -718,14 +718,12 @@ details.faq-item summary::-webkit-details-marker {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    110deg,
-    transparent 20%,
-    rgba(0, 217, 255, 0.45) 48%,
-    rgba(255, 255, 255, 0.55) 50%,
-    rgba(167, 139, 250, 0.45) 52%,
-    transparent 80%
-  );
+  background: linear-gradient(110deg,
+      transparent 20%,
+      rgba(0, 217, 255, 0.45) 48%,
+      rgba(255, 255, 255, 0.55) 50%,
+      rgba(167, 139, 250, 0.45) 52%,
+      transparent 80%);
   transform: translateX(-140%);
   pointer-events: none;
 }
@@ -736,14 +734,17 @@ details.faq-item summary::-webkit-details-marker {
   }
 
   @keyframes founderShineSweep {
+
     0%,
     55% {
       transform: translateX(-140%);
       opacity: 0;
     }
+
     70% {
       opacity: 1;
     }
+
     100% {
       transform: translateX(140%);
       opacity: 0;
@@ -763,6 +764,7 @@ details.faq-item summary::-webkit-details-marker {
       from {
         transform: translateY(28px);
       }
+
       to {
         transform: translateY(-28px);
       }
@@ -778,6 +780,7 @@ details.faq-item summary::-webkit-details-marker {
       from {
         stroke-dashoffset: 100;
       }
+
       to {
         stroke-dashoffset: 0;
       }
@@ -794,6 +797,7 @@ details.faq-item summary::-webkit-details-marker {
         offset-distance: 0%;
         opacity: 0.4;
       }
+
       to {
         offset-distance: 100%;
         opacity: 1;
@@ -810,6 +814,7 @@ details.faq-item summary::-webkit-details-marker {
       from {
         transform: scaleX(0);
       }
+
       to {
         transform: scaleX(1);
       }

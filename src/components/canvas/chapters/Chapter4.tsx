@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Float, Text } from "@react-three/drei";
 import * as THREE from "three";
+import { useQualityTierContext } from "../SceneShell";
 
 function HolographicCard({
   position,
@@ -17,6 +18,8 @@ function HolographicCard({
   scale?: number;
 }) {
   const meshRef = useRef<THREE.Mesh>(null);
+  const tier = useQualityTierContext();
+  const isFull = tier === "full";
 
   useFrame((state) => {
     if (meshRef.current) {
@@ -33,13 +36,13 @@ function HolographicCard({
             color="#080c18"
             metalness={0.9}
             roughness={0.15}
-            transmission={0.85}
-            thickness={0.5}
-            envMapIntensity={2}
-            clearcoat={1}
+            transmission={isFull ? 0.85 : 0}
+            thickness={isFull ? 0.5 : 0}
+            envMapIntensity={isFull ? 2 : 0.8}
+            clearcoat={isFull ? 1 : 0.4}
             clearcoatRoughness={0.1}
             emissive="#00D9FF"
-            emissiveIntensity={0.2}
+            emissiveIntensity={0.22}
             transparent
             opacity={0.88}
           />

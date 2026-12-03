@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import Link from "next/link";
 import { siteContent } from "@/content/site";
 import { Breadcrumbs } from "@/components/dom/Breadcrumbs";
@@ -8,75 +8,6 @@ import { FaqAccordion } from "@/components/dom/FaqAccordion";
 
 export function ServicesOverlay() {
   const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
-
-    let cancelled = false;
-    let initialized = false;
-    const scroller = document.getElementById("scroll-container-services");
-
-    const initAnimations = () => {
-      if (cancelled || initialized) return;
-      initialized = true;
-      cleanupListeners();
-
-      Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
-        ([{ default: gsap }, { ScrollTrigger }]) => {
-          if (cancelled) return;
-          gsap.registerPlugin(ScrollTrigger);
-          ScrollTrigger.config({ ignoreMobileResize: true });
-
-          const sections = gsap.utils.toArray(".services-section") as HTMLElement[];
-          sections.slice(1).forEach((section) => {
-            const texts = section.querySelectorAll(".reveal-text");
-            gsap.fromTo(
-              texts,
-              { x: -40, opacity: 0 },
-              {
-                x: 0,
-                opacity: 1,
-                duration: 1,
-                stagger: 0.15,
-                ease: "power3.out",
-                scrollTrigger: {
-                  trigger: section,
-                  scroller: "#scroll-container-services",
-                  start: "top center",
-                  end: "center center",
-                  scrub: false,
-                },
-              }
-            );
-          });
-        }
-      );
-    };
-
-    const cleanupListeners = () => {
-      scroller?.removeEventListener("scroll", initAnimations);
-      window.removeEventListener("wheel", initAnimations);
-      window.removeEventListener("touchstart", initAnimations);
-      window.removeEventListener("keydown", initAnimations);
-    };
-
-    if (scroller && scroller.scrollTop > 0) {
-      initAnimations();
-    } else {
-      scroller?.addEventListener("scroll", initAnimations, { passive: true, once: true });
-      window.addEventListener("wheel", initAnimations, { passive: true, once: true });
-      window.addEventListener("touchstart", initAnimations, { passive: true, once: true });
-      window.addEventListener("keydown", initAnimations, { passive: true, once: true });
-    }
-
-    return () => {
-      cancelled = true;
-      cleanupListeners();
-    };
-  }, []);
 
   const borderClasses = [
     "border-l-4 border-l-[#00D9FF]",

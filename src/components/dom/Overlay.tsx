@@ -18,6 +18,7 @@ export function Overlay() {
 
     let cancelled = false;
     let initialized = false;
+    let revealObserver: IntersectionObserver | null = null;
     const scroller = document.getElementById("scroll-container");
 
     const initAnimations = () => {
@@ -32,33 +33,49 @@ export function Overlay() {
           ScrollTrigger.config({ ignoreMobileResize: true });
 
           const sections = gsap.utils.toArray(".chapter-section") as HTMLElement[];
-          // Requirement 2: Remove GSAP-controlled initial hidden state from first section (Hero).
-          // Section 0 uses pure CSS animation with initial opacity:1 in server HTML.
-          // Later sections (Chapters 2..5) keep their GSAP scroll reveals (lazy-loaded on first scroll/interaction).
           sections.slice(1).forEach((section) => {
-            if (section.getBoundingClientRect().top < window.innerHeight * 0.75) {
+            if (section.getBoundingClientRect().top < window.innerHeight * 0.95) {
               return;
             }
             const texts = section.querySelectorAll(".reveal-text");
+            if (texts.length === 0) return;
             gsap.fromTo(
               texts,
-              { y: 50, opacity: 0 },
+              { y: 18, opacity: 0.92 },
               {
                 y: 0,
                 opacity: 1,
-                duration: 1,
-                stagger: 0.2,
-                ease: "power3.out",
+                duration: 0.55,
+                stagger: 0.08,
+                ease: "power2.out",
+                overwrite: "auto",
                 scrollTrigger: {
                   trigger: section,
                   scroller: "#scroll-container",
-                  start: "top center",
-                  end: "center center",
-                  scrub: false,
+                  start: "top 95%",
+                  once: true,
                 },
               }
             );
           });
+
+          if (typeof IntersectionObserver !== "undefined") {
+            revealObserver = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+                    const els = entry.target.querySelectorAll(".reveal-text");
+                    if (els.length > 0) {
+                      gsap.to(els, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out", overwrite: "auto" });
+                    }
+                    revealObserver?.unobserve(entry.target);
+                  }
+                });
+              },
+              { root: scroller, threshold: 0.02 }
+            );
+            sections.slice(1).forEach((section) => revealObserver?.observe(section));
+          }
         }
       );
     };
@@ -85,6 +102,7 @@ export function Overlay() {
 
     return () => {
       cancelled = true;
+      revealObserver?.disconnect();
       cleanupListeners();
     };
   }, []);
@@ -92,7 +110,10 @@ export function Overlay() {
   return (
     <div id="overlay-container" ref={containerRef} className="w-full relative z-10 pointer-events-none">
       {/* Chapter 1: Arrival / Hero - server rendered HTML visible immediately with pure CSS entrance */}
-      <section className="chapter-section w-full min-h-[100svh] flex flex-col items-center justify-center text-center px-4 py-20">
+      <section
+        data-scene-y="0"
+        className="chapter-section w-full min-h-[100svh] flex flex-col items-center justify-center text-center px-4 py-20"
+      >
         <h1 className="text-[clamp(2.25rem,6vw,6.5rem)] font-bold tracking-tighter text-white mb-6 pointer-events-auto leading-[1.05] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
           {siteContent.home.hero.headline}
         </h1>
@@ -100,20 +121,20 @@ export function Overlay() {
           {siteContent.home.hero.subHeadline}
         </p>
         <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4 md:gap-6 justify-center items-stretch sm:items-center pointer-events-auto w-full max-w-sm sm:max-w-none mx-auto">
-          <button 
+          <button
             onClick={() => setIsContactOpen(true)}
             className="precision-button min-h-[44px] px-6 sm:px-8 py-3 bg-[#00D9FF] text-black font-bold uppercase tracking-widest text-xs sm:text-sm rounded-full hover:bg-white hover:scale-105 transition-all text-center justify-center inline-flex items-center shadow-[0_0_20px_rgba(0,217,255,0.35)]"
           >
             {siteContent.home.hero.primaryCta}
           </button>
-          <a 
-            href="/aviation-academy-software" 
+          <a
+            href="/aviation-academy-software"
             className="precision-button min-h-[44px] px-6 sm:px-8 py-3 bg-[#0c152a]/80 border border-[#00D9FF]/40 text-[#00D9FF] font-bold uppercase tracking-widest text-xs sm:text-sm rounded-full hover:bg-[#00D9FF]/20 hover:scale-105 transition-all inline-flex items-center justify-center text-center"
           >
             {siteContent.home.hero.aviationCta}
           </a>
-          <a 
-            href="/projects" 
+          <a
+            href="/projects"
             className="precision-button min-h-[44px] px-6 sm:px-8 py-3 bg-[#121626]/80 border border-white/20 text-white font-bold uppercase tracking-widest text-xs sm:text-sm rounded-full hover:bg-white/10 transition-all inline-flex items-center justify-center text-center"
           >
             {siteContent.home.hero.secondaryCta}
@@ -121,28 +142,39 @@ export function Overlay() {
         </div>
       </section>
 
-      {/* Chapter 2: The Mission */}
-      <section className="chapter-section content-visibility-auto w-full min-h-[100svh] flex flex-col items-start justify-center px-6 md:px-24 py-20">
-        <div data-spotlight="true" className="max-w-2xl pointer-events-auto precision-card p-6 md:p-8 rounded-2xl bg-gradient-to-br from-white/[0.08] via-[#0e1c3a]/40 to-[#060b18]/50 backdrop-blur-xl border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.24),0_18px_48px_rgba(0,0,0,0.55)]">
+      {/* Chapter 2: The ZYXEN Standard */}
+      <section
+        data-scene-y="-20"
+        className="chapter-section w-full min-h-[100svh] flex flex-col items-start justify-center px-6 md:px-24 py-20"
+      >
+        <div data-spotlight="true" className="max-w-2xl pointer-events-auto precision-card p-6 sm:p-8 md:p-10 rounded-2xl bg-gradient-to-br from-white/[0.08] via-[#0e1c3a]/40 to-[#060b18]/50 backdrop-blur-xl border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.24),0_18px_48px_rgba(0,0,0,0.55)]">
           <p className="reveal-text text-xs text-[#00D9FF] uppercase tracking-[0.3em] font-bold mb-4 font-mono">
             {siteContent.home.mission.tag}
           </p>
-          <h2 className="reveal-text text-[clamp(1.75rem,4vw,3rem)] font-bold mb-6 leading-tight text-white">
+          <h2 className="reveal-text text-[clamp(1.65rem,3.5vw,2.65rem)] font-bold mb-5 leading-tight text-white">
             {siteContent.home.mission.heading}
           </h2>
-          <p className="reveal-text text-[#BFC7D5] text-[clamp(1rem,1.2vw,1.125rem)] leading-relaxed">
-            {siteContent.home.mission.description}
+          <div className="reveal-text space-y-4 text-[#BFC7D5] text-[clamp(1rem,1.15vw,1.1rem)] leading-relaxed">
+            {siteContent.home.mission.paragraphs.map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
+          </div>
+          <p className="reveal-text mt-6 pt-5 border-t border-white/10 text-sm sm:text-base font-semibold tracking-tight text-white">
+            {siteContent.home.mission.closingLine}
           </p>
         </div>
       </section>
 
       {/* Chapter 3: Core Capabilities */}
-      <section className="chapter-section content-visibility-auto w-full min-h-[100svh] flex flex-col justify-center px-6 md:px-24 py-20">
+      <section
+        data-scene-y="-40"
+        className="chapter-section w-full min-h-[100svh] flex flex-col justify-center px-6 md:px-24 py-20"
+      >
         <div className="pointer-events-auto">
           <h2 className="reveal-text text-[clamp(2rem,5vw,3.75rem)] font-bold mb-10 text-[#6E5BFF] leading-tight">
             {siteContent.home.capabilities.heading}
           </h2>
-          
+
           <div className="flex flex-col gap-6 max-w-3xl">
             {siteContent.home.capabilities.items.map((item, idx) => {
               const borderColors = ["border-[#00D9FF]", "border-[#6E5BFF]", "border-[#FF0055]"];
@@ -158,11 +190,11 @@ export function Overlay() {
           </div>
 
           <div className="reveal-text mt-8">
-            <a 
-              href="/aviation-academy-software" 
+            <a
+              href="/aviation-academy-software"
               className="precision-link min-h-[44px] text-base font-semibold text-[#00D9FF] inline-flex items-center gap-1.5"
             >
-              <span>Explore Aviation Academy Software Modules</span>
+              <span>{siteContent.home.capabilities.linkLabel}</span>
               <span className="link-arrow">&rarr;</span>
             </a>
           </div>
@@ -170,7 +202,10 @@ export function Overlay() {
       </section>
 
       {/* Chapter 4: Service & Category Offerings */}
-      <section className="chapter-section content-visibility-auto w-full min-h-[100svh] flex flex-col items-center justify-center px-6 md:px-16 py-20">
+      <section
+        data-scene-y="-60"
+        className="chapter-section w-full min-h-[100svh] flex flex-col items-center justify-center px-6 md:px-16 py-20"
+      >
         <div className="max-w-6xl w-full pointer-events-auto">
           <div className="text-center mb-10 sm:mb-14">
             <p className="reveal-text text-xs text-[#00D9FF] uppercase tracking-[0.3em] font-mono font-bold mb-3">
@@ -180,7 +215,7 @@ export function Overlay() {
               Core Technical Offerings
             </h2>
             <p className="reveal-text text-[#BFC7D5] max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
-              Resilient cloud infrastructure, automated workflow pipelines, and custom AI systems tailored to enterprise demands.
+              Custom software development, scalable software solutions, and business automation tailored for growing organizations.
             </p>
           </div>
 
@@ -194,7 +229,7 @@ export function Overlay() {
                 </div>
                 <h3 className="text-xl sm:text-2xl font-bold text-white mb-3">Cloud Engineering</h3>
                 <p className="text-sm text-[#BFC7D5] leading-relaxed mb-6 font-light">
-                  Fault-tolerant microservices, high-availability edge deployments, and low-latency API architectures engineered for high performance and continuous uptime.
+                  Reliable cloud engineering, website development hosting, automated backups, and high-availability environments built to keep web applications fast as traffic scales.
                 </p>
               </div>
               <div className="border-t border-white/10 pt-4">
@@ -203,7 +238,7 @@ export function Overlay() {
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-white/80 border border-white/10">Automated Backups</span>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-white/80 border border-white/10">High Availability</span>
                 </div>
-                <a href="/services" className="precision-link inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#00D9FF] hover:text-white transition-colors">
+                <a href="/services" className="precision-link min-h-[44px] py-2 inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#00D9FF] hover:text-white transition-colors">
                   <span>Explore Web Services</span>
                   <span className="link-arrow">&rarr;</span>
                 </a>
@@ -219,16 +254,16 @@ export function Overlay() {
                 </div>
                 <h3 className="text-xl sm:text-2xl font-bold text-white mb-3">AI Development</h3>
                 <p className="text-sm text-[#BFC7D5] leading-relaxed mb-6 font-light">
-                  Custom LLM workflows, automated business reasoning, predictive algorithms, and semantic retrieval systems integrated directly into your operating workflows.
+                  Practical AI development workflows, document intelligence, smart search, and assisted decision support integrated directly into your team&apos;s daily tools.
                 </p>
               </div>
               <div className="border-t border-white/10 pt-4">
                 <div className="flex flex-wrap gap-1.5 mb-5">
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-white/80 border border-white/10">LLM Reasoning</span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-white/80 border border-white/10">Vector Indexing</span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-white/80 border border-white/10">Agents</span>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-white/80 border border-white/10">Smart Search</span>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-white/80 border border-white/10">Document AI</span>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-white/80 border border-white/10">Workflows</span>
                 </div>
-                <a href="/services" className="precision-link inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#A78BFA] hover:text-white transition-colors">
+                <a href="/services" className="precision-link min-h-[44px] py-2 inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#A78BFA] hover:text-white transition-colors">
                   <span>Explore AI Systems</span>
                   <span className="link-arrow">&rarr;</span>
                 </a>
@@ -244,7 +279,7 @@ export function Overlay() {
                 </div>
                 <h3 className="text-xl sm:text-2xl font-bold text-white mb-3">Automation Systems</h3>
                 <p className="text-sm text-[#BFC7D5] leading-relaxed mb-6 font-light">
-                  Real-time batch tracking, digital record management, student assessment pipelines, and quotation-to-invoice automation tailored to complex business logic.
+                  Business management software, ERP and operations software, examination and learning management systems, and automated invoicing built to replace manual spreadsheets.
                 </p>
               </div>
               <div className="border-t border-white/10 pt-4">
@@ -253,7 +288,7 @@ export function Overlay() {
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-white/80 border border-white/10">Fee Ledgers</span>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-white/80 border border-white/10">Exam Engines</span>
                 </div>
-                <a href="/services" className="precision-link inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#00FFB2] hover:text-white transition-colors">
+                <a href="/services" className="precision-link min-h-[44px] py-2 inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#00FFB2] hover:text-white transition-colors">
                   <span>Explore Automation</span>
                   <span className="link-arrow">&rarr;</span>
                 </a>
@@ -263,8 +298,57 @@ export function Overlay() {
         </div>
       </section>
 
+      {/* Chapter 4.25: Partnership / Extended Technology Team */}
+      <section
+        data-scene-y="-70"
+        className="chapter-section w-full min-h-[85svh] flex flex-col items-center justify-center px-6 md:px-16 py-20"
+      >
+        <div
+          data-spotlight="true"
+          className="max-w-5xl w-full pointer-events-auto precision-card rounded-3xl border border-[#6E5BFF]/40 bg-gradient-to-br from-[#101633]/88 via-[#0a1026]/85 to-[#050814]/90 backdrop-blur-none md:backdrop-blur-xl p-7 sm:p-10 md:p-12 shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),0_20px_56px_rgba(0,0,0,0.6)]"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-5 mb-7 border-b border-white/10">
+            <p className="reveal-text text-xs text-[#00D9FF] uppercase tracking-[0.3em] font-mono font-bold">
+              {siteContent.home.partnership.tag}
+            </p>
+            <span className="reveal-text text-[11px] font-mono uppercase tracking-[0.2em] text-[#A78BFA]">
+              Extended Technology Partner
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <div className="lg:col-span-5 space-y-6">
+              <h2 className="reveal-text text-[clamp(1.85rem,3.6vw,2.85rem)] font-bold tracking-tight text-white leading-[1.12]">
+                {siteContent.home.partnership.heading}
+              </h2>
+              <blockquote className="reveal-text border-l-2 border-[#00D9FF] pl-4 text-white font-semibold text-base sm:text-lg leading-snug">
+                {siteContent.home.partnership.closingStatement}
+              </blockquote>
+              <div className="reveal-text pt-1">
+                <a
+                  href="/about"
+                  className="precision-link min-h-[44px] inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#00D9FF] hover:text-white transition-colors"
+                >
+                  <span>See How We Work</span>
+                  <span className="link-arrow">&rarr;</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 space-y-4 text-[#D8DFEC] text-base sm:text-lg leading-relaxed reveal-text">
+              {siteContent.home.partnership.paragraphs.map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Chapter 4.5: Frequently Asked Questions */}
-      <section className="content-visibility-auto w-full py-20 px-6 md:px-16 flex flex-col items-center justify-center">
+      <section
+        data-scene-y="-76"
+        className="w-full py-20 px-6 md:px-16 flex flex-col items-center justify-center"
+      >
         <div className="max-w-4xl w-full pointer-events-auto">
           <FaqAccordion
             faqs={siteContent.home.faqs}
@@ -276,8 +360,14 @@ export function Overlay() {
       </section>
 
       {/* Chapter 5: Future Vision & Contact */}
-      <section className="chapter-section content-visibility-auto w-full min-h-[100svh] flex flex-col items-center justify-center px-4 py-20">
+      <section
+        data-scene-y="-80"
+        className="chapter-section w-full min-h-[100svh] flex flex-col items-center justify-center px-4 py-20"
+      >
         <div data-spotlight="true" className="pointer-events-auto text-center bg-gradient-to-br from-white/[0.08] via-[#0e1b38]/42 to-[#050814]/52 backdrop-blur-xl p-8 sm:p-12 md:p-14 rounded-3xl precision-card border border-[#00D9FF]/30 max-w-3xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.24),0_20px_50px_rgba(0,0,0,0.55)]">
+          <p className="reveal-text text-xs text-[#00D9FF] uppercase tracking-[0.28em] font-mono font-bold mb-4">
+            {siteContent.home.cta.eyebrow}
+          </p>
           <h2 className="reveal-text text-[clamp(2rem,5vw,3.75rem)] font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-white via-[#D8DFEC] to-[#00D9FF] leading-tight">
             {siteContent.home.cta.heading}
           </h2>
@@ -285,13 +375,13 @@ export function Overlay() {
             {siteContent.home.cta.description}
           </p>
           <div className="reveal-text flex flex-col sm:flex-row gap-4 justify-center">
-            <button 
+            <button
               onClick={() => setIsContactOpen(true)}
               className="precision-button min-h-[44px] px-8 py-3.5 bg-[#FFFFFF] text-[#050505] font-bold tracking-widest uppercase text-sm rounded-full hover:bg-[#BFC7D5] hover:scale-105 transition-all duration-300 shadow-xl"
             >
               {siteContent.home.cta.primaryButton}
             </button>
-            <a 
+            <a
               href="/services"
               className="precision-button min-h-[44px] px-8 py-3.5 border border-white/25 bg-white/5 text-white font-bold tracking-widest uppercase text-sm rounded-full hover:bg-white/10 transition-all duration-300 inline-flex items-center justify-center"
             >

@@ -5,13 +5,13 @@ import clsx from "clsx";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { 
-  Home, 
-  Info, 
-  Package, 
-  Briefcase, 
-  Mail, 
-  BookOpen, 
+import {
+  Home,
+  Info,
+  Package,
+  Briefcase,
+  Mail,
+  BookOpen,
   Plane,
   MoreHorizontal,
   X
@@ -32,10 +32,19 @@ export function Header() {
   const pathname = usePathname();
   const [isSheetOpen, setIsSheetOpen] = useState(false);
 
-  // Close sheet on route change
+  // Close sheet on route change or Escape key
   useEffect(() => {
     setIsSheetOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!isSheetOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsSheetOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isSheetOpen]);
 
   const navItems = NAV_ITEMS.map((item) => ({
     name: item.name,
@@ -68,7 +77,7 @@ export function Header() {
           href="/"
           prefetch={false}
           aria-label="ZYXEN Home"
-          className="pointer-events-auto inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-1 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]"
+          className="pointer-events-auto inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-1.5 rounded-xl bg-[#05060b]/75 border border-white/10 backdrop-blur-md shadow-[0_6px_20px_rgba(0,0,0,0.45)] md:bg-transparent md:border-0 md:backdrop-blur-none md:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]"
         >
           <Image
             src="/images/logo-z.png"
@@ -86,7 +95,7 @@ export function Header() {
       {/* Desktop / Tablet Navigation (>= 768px): Liquid Glass Pill */}
       {/* ======================================================== */}
       <header className="hidden md:block fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-auto max-w-[95vw] overflow-x-auto no-scrollbar">
-        <nav 
+        <nav
           className="flex items-center gap-1 p-2 rounded-[2rem] border border-white/10 shadow-[0_10px_40px_rgba(0,0,0,0.5)]"
           style={{
             background: "linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%)",
@@ -119,11 +128,11 @@ export function Header() {
                     boxShadow: "inset 0 1px 1px rgba(0, 217, 255, 0.3)"
                   }}
                 />
-                
-                <IconComponent 
-                  size={20} 
-                  strokeWidth={isActive ? 2 : 1.5} 
-                  className={clsx("mb-1 relative z-10 transition-transform duration-300", isActive && "scale-110 text-[#00D9FF]")} 
+
+                <IconComponent
+                  size={20}
+                  strokeWidth={isActive ? 2 : 1.5}
+                  className={clsx("mb-1 relative z-10 transition-transform duration-300", isActive && "scale-110 text-[#00D9FF]")}
                 />
                 <span className="text-[10px] font-medium tracking-wider relative z-10 truncate max-w-[62px] text-center">
                   {item.name}
@@ -153,7 +162,7 @@ export function Header() {
             role="dialog"
             aria-modal="true"
             aria-label="Additional Navigation"
-            className="fixed bottom-[calc(56px+env(safe-area-inset-bottom,0px))] left-0 right-0 z-50 bg-[#0d0f17]/95 backdrop-blur-2xl border-t border-white/15 rounded-t-2xl p-4 shadow-[0_-15px_40px_rgba(0,0,0,0.8)] animate-in slide-in-from-bottom duration-250 max-h-[75svh] overflow-y-auto"
+            className="fixed bottom-[calc(56px+env(safe-area-inset-bottom,0px))] left-0 right-0 z-50 bg-[#0d0f17]/95 backdrop-blur-2xl border-t border-white/15 rounded-t-2xl p-4 shadow-[0_-15px_40px_rgba(0,0,0,0.8)] animate-in slide-in-from-bottom duration-250 max-h-[75svh] overflow-y-auto overscroll-contain"
           >
             {/* Sheet Handle */}
             <div className="w-10 h-1 bg-white/25 rounded-full mx-auto mb-3" />

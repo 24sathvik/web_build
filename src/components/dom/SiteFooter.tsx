@@ -104,7 +104,7 @@ export function SiteFooter() {
                 href="/"
                 prefetch={false}
                 aria-label="ZYXEN Home"
-                className="hidden md:inline-flex items-center shrink-0 pr-4 border-r border-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF] rounded"
+                className="hidden md:inline-flex items-center shrink-0 min-h-[44px] pr-4 border-r border-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF] rounded"
               >
                 <Image
                   src="/images/logo-full.png"
@@ -381,9 +381,9 @@ export function SiteFooter() {
           </div>
         </div>
       </footer>
-      {/* Mobile bottom bar clearance spacer so fixed bottom navigation never occludes footer content */}
+      {/* Bottom bar clearance spacer so fixed mobile/tablet/desktop bottom navigation never occludes footer content */}
       <div
-        className="h-[calc(4rem+env(safe-area-inset-bottom,0px))] md:hidden pointer-events-none bg-[#030305]"
+        className="h-[calc(4.5rem+env(safe-area-inset-bottom,0px))] md:h-32 pointer-events-none bg-[#030305]"
         aria-hidden="true"
       />
     </>

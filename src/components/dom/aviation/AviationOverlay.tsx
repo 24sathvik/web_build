@@ -63,13 +63,20 @@ export function AviationOverlay() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl w-full pointer-events-auto">
           {aviation.modules.map((mod, idx) => {
-            const accents = ["border-[#00D9FF]/30", "border-[#6E5BFF]/30", "border-[#FF0055]/30", "border-[#00FF9D]/30"];
+            const accents = [
+              "border-[#00D9FF]/30 hover:border-[#00D9FF]/65",
+              "border-[#6E5BFF]/30 hover:border-[#6E5BFF]/65",
+              "border-[#FF0055]/30 hover:border-[#FF0055]/65",
+              "border-[#00FF9D]/30 hover:border-[#00FF9D]/65",
+            ];
             const titleAccents = ["text-[#00D9FF]", "text-[#6E5BFF]", "text-[#FF0055]", "text-[#00FF9D]"];
             return (
-              <div
+              <Link
                 key={mod.id}
+                href={mod.href}
+                prefetch={false}
                 data-spotlight="true"
-                className={`reveal-text precision-card p-6 sm:p-8 rounded-2xl border ${accents[idx % accents.length]} bg-gradient-to-br from-white/[0.07] via-[#0d1934]/42 to-[#050814]/52 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_14px_38px_rgba(0,0,0,0.5)] flex flex-col justify-between`}
+                className={`group reveal-text precision-card p-6 sm:p-8 rounded-2xl border ${accents[idx % accents.length]} bg-gradient-to-br from-white/[0.07] via-[#0d1934]/42 to-[#050814]/52 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_14px_38px_rgba(0,0,0,0.5)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
@@ -78,7 +85,9 @@ export function AviationOverlay() {
                       {mod.subtitle}
                     </span>
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-white mb-4">{mod.title}</h3>
+                  <h3 className="text-xl sm:text-2xl font-bold text-white mb-4 group-hover:text-white transition-colors">
+                    {mod.title}
+                  </h3>
                   <p className="text-[#BFC7D5] text-base leading-relaxed mb-6">
                     {mod.description}
                   </p>
@@ -93,8 +102,16 @@ export function AviationOverlay() {
                       </li>
                     ))}
                   </ul>
+                  <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between min-h-[36px] text-xs font-mono font-bold uppercase tracking-wider">
+                    <span className={`${titleAccents[idx % titleAccents.length]} group-hover:text-white transition-colors`}>
+                      {mod.linkLabel}
+                    </span>
+                    <span className={`${titleAccents[idx % titleAccents.length]} group-hover:text-white group-hover:translate-x-1 transition-all`}>
+                      &rarr;
+                    </span>
+                  </div>
                 </div>
-              </div>
+              </Link>
             );
           })}
         </div>

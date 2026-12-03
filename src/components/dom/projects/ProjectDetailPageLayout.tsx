@@ -331,7 +331,7 @@ export function ProjectDetailPageLayout({
                 <div className="pt-1">
                   <Link
                     href={detail.matchingSolution.path}
-                    className="precision-link text-xs font-mono font-bold uppercase tracking-wider"
+                    className="precision-link min-h-[44px] inline-flex items-center text-xs font-mono font-bold uppercase tracking-wider"
                   >
                     <span>Read Buyer Guide</span>
                     <span className="link-arrow" aria-hidden="true">

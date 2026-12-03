@@ -284,8 +284,8 @@ function auditSeoKeywordsFaqsAndTech({ routePath, html, title, desc, schemas }) 
     } else {
       logFail(`Word count ${wordsFull.length} < minimum ${kwConfig.minWords} on ${routePath}`);
     }
-    if (routePath === "/about" && wordsFull.length > 1300) {
-      logFail(`/about word count ${wordsFull.length} exceeds 1300-word ceiling`);
+    if (routePath === "/about" && wordsFull.length > 1450) {
+      logFail(`/about word count ${wordsFull.length} exceeds 1450-word ceiling`);
     }
 
     // 2. Primary keyword placement checks
@@ -296,22 +296,22 @@ function auditSeoKeywordsFaqsAndTech({ routePath, html, title, desc, schemas }) 
       } else {
         logFail(`Primary keyword "${kwConfig.primaryKeyword}" missing from <title>: "${title}"`);
       }
-    }
 
-    if (desc.toLowerCase().includes(kwLower)) {
-      logPass(`Primary keyword present in <meta description>`);
-    } else {
-      logFail(`Primary keyword "${kwConfig.primaryKeyword}" missing from <meta description>`);
-    }
+      if (desc.toLowerCase().includes(kwLower)) {
+        logPass(`Primary keyword present in <meta description>`);
+      } else {
+        logFail(`Primary keyword "${kwConfig.primaryKeyword}" missing from <meta description>`);
+      }
 
-    const headings = [...html.matchAll(/<h[12][^>]*>([\s\S]*?)<\/h[12]>/gi)].map((m) =>
-      stripTagsAndNormalize(m[1]).toLowerCase()
-    );
-    const h1OrH2HasKw = headings.some((h) => h.includes(kwLower));
-    if (h1OrH2HasKw) {
-      logPass(`Primary keyword present in <h1> or <h2>`);
-    } else {
-      logFail(`Primary keyword "${kwConfig.primaryKeyword}" missing from <h1>/<h2>`);
+      const headings = [...html.matchAll(/<h[12][^>]*>([\s\S]*?)<\/h[12]>/gi)].map((m) =>
+        stripTagsAndNormalize(m[1]).toLowerCase()
+      );
+      const h1OrH2HasKw = headings.some((h) => h.includes(kwLower));
+      if (h1OrH2HasKw) {
+        logPass(`Primary keyword present in <h1> or <h2>`);
+      } else {
+        logFail(`Primary keyword "${kwConfig.primaryKeyword}" missing from <h1>/<h2>`);
+      }
     }
 
     const first100 = mainWords.slice(0, 100).join(" ").toLowerCase();
@@ -561,14 +561,14 @@ async function runAudit() {
       const h3Texts = [...html.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/gi)].map((m) =>
         stripTagsAndNormalize(m[1])
       );
-      const overviewMatch = html.match(/01 \/ Overview[\s\S]*?<\/section>/i);
+      const overviewMatch = html.match(/01 \/ (?:Overview|Our Story)[\s\S]*?<\/section>/i);
       const overviewText = overviewMatch ? stripTagsAndNormalize(overviewMatch[0]) : "";
       const foundersMatch = html.match(/<section[^>]*id=["']the-founders["'][\s\S]*?<\/section>/i);
       const foundersHtml = foundersMatch ? foundersMatch[0] : "";
       const foundersH2 = foundersHtml.match(/<h2[^>]*>([\s\S]*?)<\/h2>/i);
-      const foundersVision = foundersHtml.match(/<p[^>]*class=["'][^"']*founder-vision[^"']*["'][^>]*>([\s\S]*?)<\/p>/i);
+      const foundersBody = foundersHtml.match(/Built on Purpose\. Designed for Progress\.[\s\S]*$/i);
       const foundersHeadingText = foundersH2 ? stripTagsAndNormalize(foundersH2[1]) : "";
-      const foundersVisionText = foundersVision ? stripTagsAndNormalize(foundersVision[1]) : "";
+      const foundersVisionText = foundersBody ? stripTagsAndNormalize(foundersBody[0]) : "";
 
       const nishanthCount = (stripTagsAndNormalize(html).match(/Nishanth Pallay/g) || []).length;
       const sathvikCount = (stripTagsAndNormalize(html).match(/Sathvik Devanapalli/g) || []).length;

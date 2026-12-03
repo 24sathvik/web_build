@@ -5,9 +5,10 @@ type FoundersData = SiteContent["about"]["founders"];
 
 function renderVisionWithHighlights(vision: string) {
   const phrases = [
-    "in Hyderabad",
-    "earns trust",
-    "human clarity",
+    "Born in Hyderabad",
+    "thoughtful engineering",
+    "ready to scale",
+    "possibilities greater",
   ];
 
   // Split text cleanly into highlighted and plain segments without duplicating copy
@@ -16,7 +17,7 @@ function renderVisionWithHighlights(vision: string) {
 
   return parts.map((part, idx) =>
     phrases.includes(part) ? (
-      <span key={idx} className="founder-highlight-phrase whitespace-nowrap text-white font-normal">
+      <span key={idx} className="founder-highlight-phrase sm:whitespace-nowrap text-white font-normal">
         {part}
       </span>
     ) : (
@@ -147,11 +148,16 @@ export function AboutFoundersSection({ founders }: { founders: FoundersData }) {
           </div>
         </div>
 
-        {/* Large Editorial Vision Statement with Animated Underlines */}
+        {/* Large Editorial Heading & Positioning Copy with Animated Underlines */}
         <div className="mt-16 sm:mt-20 max-w-5xl mx-auto text-center">
-          <p className="founder-vision text-[#D8DFEC] font-light leading-[1.35] tracking-tight">
-            {renderVisionWithHighlights(founders.vision)}
-          </p>
+          <h3 className="founder-vision text-white font-semibold leading-[1.2] tracking-tight mb-6">
+            {founders.statementTitle}
+          </h3>
+          <div className="max-w-4xl mx-auto space-y-4 text-[#D8DFEC] text-base sm:text-xl md:text-2xl font-light leading-[1.55] tracking-tight">
+            {founders.visionParagraphs.map((paragraph, idx) => (
+              <p key={idx}>{renderVisionWithHighlights(paragraph)}</p>
+            ))}
+          </div>
         </div>
 
         {/* Three Operating Principles with Index Numbers and Hairline Dividers */}
@@ -171,7 +177,7 @@ export function AboutFoundersSection({ founders }: { founders: FoundersData }) {
 
         {/* Closing Line with Slow Shine Sweep */}
         <div className="mt-12 text-center">
-          <p className="founder-closing-shine inline-block relative overflow-hidden font-mono text-sm sm:text-base uppercase tracking-[0.28em] font-bold text-white">
+          <p className="founder-closing-shine inline-block relative overflow-hidden font-mono text-xs sm:text-sm md:text-base uppercase tracking-[0.16em] sm:tracking-[0.22em] leading-relaxed font-bold text-white max-w-4xl">
             <span>{founders.closingLine}</span>
           </p>
         </div>

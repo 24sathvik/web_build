@@ -13,18 +13,66 @@ export const metadata = pageMetadata({
   absoluteTitle: true,
 });
 
-const faqJsonLd = {
+const homeJsonLd = {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "@id": `${SITE_URL}/#faq`,
-  mainEntity: siteContent.home.faqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: faq.answer,
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": `${SITE_URL}/#services`,
+      name: "Custom Software Development & Digital Solutions",
+      serviceType: "Custom Software Development, Business Automation & Web Applications",
+      description:
+        "ZYXEN builds custom software development solutions, business management software, ERP and operations software, examination and learning management systems, AI workflows, and fast websites.",
+      provider: { "@id": `${SITE_URL}/#organization` },
+      areaServed: {
+        "@type": "Country",
+        name: "India",
+      },
+      url: SITE_URL,
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "ZYXEN Core Digital Solutions",
+        itemListElement: [
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Custom Software & Business Management Systems",
+              description: "Tailored ERP, operations, billing, and business automation software built around organizational workflows.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Examination & Learning Management Systems",
+              description: "Configurable online exam portals, question banks, timed assessments, and admissions platforms.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Website Development, Cloud Engineering & AI Development",
+              description: "Responsive websites, custom web applications, practical AI workflows, and scalable cloud systems.",
+            },
+          },
+        ],
+      },
     },
-  })),
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/#faq`,
+      mainEntity: siteContent.home.faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    },
+  ],
 };
 
 export default function Page() {
@@ -32,7 +80,7 @@ export default function Page() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
       />
       <Home />
     </>
