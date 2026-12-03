@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Environment } from "@react-three/drei";
+import { Environment, Lightformer } from "@react-three/drei";
 import { EffectComposer, Bloom, Noise, ChromaticAberration, Vignette } from "@react-three/postprocessing";
 import { BlendFunction } from "postprocessing";
 import * as THREE from "three";
@@ -80,10 +80,11 @@ function DeferredScrollChapters({ isAndroid }: { isAndroid: boolean }) {
     };
 
     if (isAndroid) {
+      // On Android, wait until scroll starts or brief idle so Hero settles smoothly first
       const scroller = document.getElementById("scroll-container");
       const onScroll = () => activate();
       scroller?.addEventListener("scroll", onScroll, { passive: true, once: true });
-      const timer = setTimeout(activate, 1200);
+      const timer = setTimeout(activate, 1400);
       return () => {
         cancelled = true;
         scroller?.removeEventListener("scroll", onScroll);
@@ -158,9 +159,9 @@ function FirstFrameNotifier({ triggerTime }: { triggerTime?: number | null }) {
   return null;
 }
 
-const SceneEffects = memo(function SceneEffects() {
+const SceneEffects = memo(function SceneEffects({ isAndroid }: { isAndroid: boolean }) {
   return (
-    <EffectComposer multisampling={0}>
+    <EffectComposer multisampling={0} resolutionScale={isAndroid ? 0.6 : 1}>
       <Bloom
         luminanceThreshold={0.2}
         luminanceSmoothing={0.9}
@@ -185,23 +186,13 @@ function SceneComponent({ triggerTime }: { triggerTime?: number | null }) {
     []
   );
 
-  // On Android Chrome, render straight to WebGL with native antialias and zero FBO passes
-  // (avoids Chromium Viz/Adreno/Mali EffectComposer & Environment cubemap blinking).
-  // Desktop and iOS keep the exact original first-version pipeline untouched.
   const glConfig = useMemo(
-    () =>
-      isAndroid
-        ? {
-            powerPreference: "default" as const,
-            antialias: true,
-            failIfMajorPerformanceCaveat: false,
-          }
-        : {
-            powerPreference: "high-performance" as const,
-            antialias: false,
-            stencil: false,
-            depth: true,
-          },
+    () => ({
+      powerPreference: (isAndroid ? "default" : "high-performance") as "default" | "high-performance",
+      antialias: false,
+      preserveDrawingBuffer: isAndroid,
+      failIfMajorPerformanceCaveat: false,
+    }),
     [isAndroid]
   );
 
@@ -209,7 +200,7 @@ function SceneComponent({ triggerTime }: { triggerTime?: number | null }) {
     <Canvas
       camera={CAMERA_CONFIG}
       gl={glConfig}
-      dpr={isAndroid ? [1, 1.5] : [1, 2]}
+      dpr={isAndroid ? [1, 1.25] : [1, 2]}
       onCreated={({ gl }) => {
         gl.domElement.addEventListener("webglcontextlost", (e) => e.preventDefault(), false);
       }}
@@ -218,14 +209,21 @@ function SceneComponent({ triggerTime }: { triggerTime?: number | null }) {
       <color attach="background" args={BG_ARGS} />
       <fog attach="fog" args={FOG_ARGS} />
 
-      {/* Lighting */}
-      <ambientLight intensity={isAndroid ? 0.85 : 0.5} />
-      <directionalLight position={[10, 10, 5]} intensity={isAndroid ? 1.25 : 1} color="#ffffff" />
+      {/* Exact First-Version Lighting */}
+      <ambientLight intensity={0.5} />
+      <directionalLight position={[10, 10, 5]} intensity={1} color="#ffffff" />
       <spotLight position={[-10, 10, -5]} intensity={2} color="#00D9FF" angle={0.5} penumbra={1} />
-      {isAndroid && <pointLight position={[6, -4, 4]} intensity={1.5} color="#6E5BFF" />}
 
-      {/* Desktop & iOS: exact first-version HDR reflections. Android: crisp direct lights without FBO cubemap */}
-      {!isAndroid && (
+      {/* On Android: zero-download local Lightformer environment so 1.54MB HDR never stalls or pops */}
+      {/* On Desktop & iOS: exact first-version /environments/city.hdr untouched */}
+      {isAndroid ? (
+        <Environment resolution={32} frames={1}>
+          <Lightformer form="rect" intensity={2} position={[0, 10, 2]} scale={[20, 10, 1]} target={[0, 0, 0]} />
+          <Lightformer form="rect" intensity={2.5} color="#ffffff" position={[12, 6, 2]} scale={[12, 6, 1]} target={[0, 0, 0]} />
+          <Lightformer form="rect" intensity={3} color="#00D9FF" position={[-12, 6, -2]} scale={[12, 6, 1]} target={[0, 0, 0]} />
+          <Lightformer form="ring" color="#6E5BFF" intensity={2} position={[0, -6, 4]} scale={14} />
+        </Environment>
+      ) : (
         <SceneAssetErrorBoundary>
           <Suspense fallback={null}>
             <Environment files="/environments/city.hdr" />
@@ -240,11 +238,10 @@ function SceneComponent({ triggerTime }: { triggerTime?: number | null }) {
         <Chapter1 isAndroid={isAndroid} />
       </DistanceVisibilityGroup>
 
-      {/* Self-contained deferred chapters never cause Canvas or Effects to re-render */}
+      {/* Self-contained deferred chapters never cause EffectComposer or Canvas to re-render */}
       <DeferredScrollChapters isAndroid={isAndroid} />
 
-      {/* Desktop & iOS keep full EffectComposer; Android renders natively cleanly without FBO flicker */}
-      {!isAndroid && <SceneEffects />}
+      <SceneEffects isAndroid={isAndroid} />
     </Canvas>
   );
 }
