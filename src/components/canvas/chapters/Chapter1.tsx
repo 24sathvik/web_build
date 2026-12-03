@@ -5,7 +5,7 @@ import { useFrame } from "@react-three/fiber";
 import { Float, Sparkles, MeshDistortMaterial } from "@react-three/drei";
 import * as THREE from "three";
 
-export default function Chapter1() {
+export default function Chapter1({ isAndroid = false }: { isAndroid?: boolean }) {
   const coreRef = useRef<THREE.Mesh>(null);
   const ringRef = useRef<THREE.Mesh>(null);
 
@@ -53,7 +53,7 @@ export default function Chapter1() {
       </Float>
 
       {/* Particle System */}
-      <Sparkles count={500} scale={10} size={2} speed={0.4} opacity={0.5} color="#BFC7D5" />
+      <Sparkles count={isAndroid ? 180 : 500} scale={10} size={2} speed={0.4} opacity={0.5} color="#BFC7D5" />
     </group>
   );
 }

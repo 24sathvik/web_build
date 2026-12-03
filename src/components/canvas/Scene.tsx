@@ -1,11 +1,11 @@
 "use client";
 
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment } from "@react-three/drei";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Environment, Lightformer } from "@react-three/drei";
 import { EffectComposer, Bloom, Noise, ChromaticAberration, Vignette } from "@react-three/postprocessing";
 import { BlendFunction } from "postprocessing";
 import * as THREE from "three";
-import { Component, Suspense, type ReactNode, useEffect, useRef, useState } from "react";
+import { Component, Suspense, memo, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { debugStore } from "@/lib/debugState";
 
 import Chapter1 from "./chapters/Chapter1";
@@ -18,6 +18,12 @@ import LuxuryHorizon from "./chapters/LuxuryHorizon";
 import PrecisionChronometer from "./chapters/PrecisionChronometer";
 import AmbientLoom from "./chapters/AmbientLoom";
 import CameraRig from "./CameraRig";
+
+// Static constants outside React render to prevent EffectComposer from rebuilding passes
+const CHROMATIC_OFFSET = new THREE.Vector2(0.002, 0.002);
+const BG_ARGS: [string] = ["#050505"];
+const FOG_ARGS: [string, number, number] = ["#050505", 5, 30];
+const CAMERA_CONFIG = { position: [0, 0, 5] as [number, number, number], fov: 45, near: 0.1, far: 1000 };
 
 class SceneAssetErrorBoundary extends Component<
   { children: ReactNode },
@@ -33,13 +39,103 @@ class SceneAssetErrorBoundary extends Component<
   }
 }
 
-function FirstFrameNotifier({
-  triggerTime,
-  onFirstFrame,
+/**
+ * Keeps only nearby scroll chapters visible in Three.js so Hero (y=0) does not execute
+ * GPU work for 8 offscreen scenes simultaneously on mobile chipsets.
+ */
+function DistanceVisibilityGroup({
+  sceneY,
+  children,
 }: {
-  triggerTime?: number | null;
-  onFirstFrame: () => void;
+  sceneY: number;
+  children: ReactNode;
 }) {
+  const groupRef = useRef<THREE.Group>(null);
+  const { camera } = useThree();
+
+  useFrame(() => {
+    if (groupRef.current) {
+      groupRef.current.visible = Math.abs(camera.position.y - sceneY) <= 28;
+    }
+  });
+
+  return (
+    <group ref={groupRef} position={[0, sceneY, 0]}>
+      {children}
+    </group>
+  );
+}
+
+/**
+ * Self-contained loader for offscreen scroll chapters so its state update NEVER re-renders
+ * the parent <Canvas> or <EffectComposer>.
+ */
+function DeferredScrollChapters({ isAndroid }: { isAndroid: boolean }) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    const activate = () => {
+      if (!cancelled) setMounted(true);
+    };
+
+    if (isAndroid) {
+      // On Android, wait until scroll starts or brief idle so Hero settles smoothly first
+      const scroller = document.getElementById("scroll-container");
+      const onScroll = () => activate();
+      scroller?.addEventListener("scroll", onScroll, { passive: true, once: true });
+      const timer = setTimeout(activate, 1400);
+      return () => {
+        cancelled = true;
+        scroller?.removeEventListener("scroll", onScroll);
+        clearTimeout(timer);
+      };
+    }
+
+    const rafId = requestAnimationFrame(activate);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(rafId);
+    };
+  }, [isAndroid]);
+
+  if (!mounted) return null;
+
+  return (
+    <>
+      <DistanceVisibilityGroup sceneY={-20}>
+        <Chapter2 />
+      </DistanceVisibilityGroup>
+      <DistanceVisibilityGroup sceneY={-40}>
+        <Chapter3 />
+      </DistanceVisibilityGroup>
+      <SceneAssetErrorBoundary>
+        <Suspense fallback={null}>
+          <DistanceVisibilityGroup sceneY={-60}>
+            <Chapter4 />
+          </DistanceVisibilityGroup>
+        </Suspense>
+      </SceneAssetErrorBoundary>
+      <DistanceVisibilityGroup sceneY={-80}>
+        <PartnershipBridge />
+      </DistanceVisibilityGroup>
+      <DistanceVisibilityGroup sceneY={-100}>
+        <LuxuryHorizon />
+      </DistanceVisibilityGroup>
+      <DistanceVisibilityGroup sceneY={-120}>
+        <PrecisionChronometer />
+      </DistanceVisibilityGroup>
+      <DistanceVisibilityGroup sceneY={-140}>
+        <AmbientLoom />
+      </DistanceVisibilityGroup>
+      <DistanceVisibilityGroup sceneY={-160}>
+        <Chapter5 />
+      </DistanceVisibilityGroup>
+    </>
+  );
+}
+
+function FirstFrameNotifier({ triggerTime }: { triggerTime?: number | null }) {
   const notifiedRef = useRef(false);
 
   useEffect(() => {
@@ -58,123 +154,98 @@ function FirstFrameNotifier({
     if (!notifiedRef.current && typeof window !== "undefined") {
       notifiedRef.current = true;
       debugStore.setTimeline("firstFrame", performance.now());
-      onFirstFrame();
     }
   });
   return null;
 }
 
-/**
- * Offscreen scroll chapters mounted right after Frame 1 paints.
- * Every async subtree (like Chapter4's Troika <Text>) is strictly isolated in its own
- * <Suspense fallback={null}> inside <Canvas> so it never suspends up to client.tsx and
- * tears down / blinks the active WebGL canvas.
- */
-function DeferredScrollChapters({ mounted }: { mounted: boolean }) {
-  if (!mounted) return null;
-
+const SceneEffects = memo(function SceneEffects({ isAndroid }: { isAndroid: boolean }) {
   return (
-    <>
-      <group position={[0, -20, 0]}>
-        <Chapter2 />
-      </group>
-      <group position={[0, -40, 0]}>
-        <Chapter3 />
-      </group>
-      <SceneAssetErrorBoundary>
-        <Suspense fallback={null}>
-          <group position={[0, -60, 0]}>
-            <Chapter4 />
-          </group>
-        </Suspense>
-      </SceneAssetErrorBoundary>
-      <group position={[0, -80, 0]}>
-        <PartnershipBridge />
-      </group>
-      <group position={[0, -100, 0]}>
-        <LuxuryHorizon />
-      </group>
-      <group position={[0, -120, 0]}>
-        <PrecisionChronometer />
-      </group>
-      <group position={[0, -140, 0]}>
-        <AmbientLoom />
-      </group>
-      <group position={[0, -160, 0]}>
-        <Chapter5 />
-      </group>
-    </>
+    <EffectComposer multisampling={0} resolutionScale={isAndroid ? 0.6 : 1}>
+      <Bloom
+        luminanceThreshold={0.2}
+        luminanceSmoothing={0.9}
+        intensity={1.5}
+        mipmapBlur
+      />
+      <ChromaticAberration
+        blendFunction={BlendFunction.NORMAL}
+        offset={CHROMATIC_OFFSET}
+        radialModulation={false}
+        modulationOffset={0}
+      />
+      <Noise opacity={0.02} blendFunction={BlendFunction.OVERLAY} />
+      <Vignette eskil={false} offset={0.1} darkness={1.1} />
+    </EffectComposer>
   );
-}
+});
 
-export default function Scene({ triggerTime }: { triggerTime?: number | null } = {}) {
-  const [deferredReady, setDeferredReady] = useState(false);
-  const isAndroid =
-    typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent);
+function SceneComponent({ triggerTime }: { triggerTime?: number | null }) {
+  const isAndroid = useMemo(
+    () => typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent),
+    []
+  );
+
+  const glConfig = useMemo(
+    () => ({
+      powerPreference: (isAndroid ? "default" : "high-performance") as "default" | "high-performance",
+      antialias: false,
+      preserveDrawingBuffer: isAndroid,
+      failIfMajorPerformanceCaveat: false,
+    }),
+    [isAndroid]
+  );
 
   return (
     <Canvas
-      camera={{ position: [0, 0, 5], fov: 45, near: 0.1, far: 1000 }}
-      gl={{
-        powerPreference: isAndroid ? "default" : "high-performance",
-        antialias: false,
-        stencil: false,
-        depth: true,
-        failIfMajorPerformanceCaveat: false,
-      }}
-      dpr={isAndroid ? [1, 1.5] : [1, 2]}
+      camera={CAMERA_CONFIG}
+      gl={glConfig}
+      dpr={isAndroid ? [1, 1.25] : [1, 2]}
       onCreated={({ gl }) => {
         gl.domElement.addEventListener("webglcontextlost", (e) => e.preventDefault(), false);
       }}
     >
-      <FirstFrameNotifier
-        triggerTime={triggerTime}
-        onFirstFrame={() => {
-          requestAnimationFrame(() => setDeferredReady(true));
-        }}
-      />
-      <color attach="background" args={["#050505"]} />
-      <fog attach="fog" args={["#050505", 5, 30]} />
+      <FirstFrameNotifier triggerTime={triggerTime} />
+      <color attach="background" args={BG_ARGS} />
+      <fog attach="fog" args={FOG_ARGS} />
 
       {/* Exact First-Version Lighting */}
       <ambientLight intensity={0.5} />
       <directionalLight position={[10, 10, 5]} intensity={1} color="#ffffff" />
       <spotLight position={[-10, 10, -5]} intensity={2} color="#00D9FF" angle={0.5} penumbra={1} />
 
-      {/* Isolated HDR Environment — never suspends parent Canvas */}
-      <SceneAssetErrorBoundary>
-        <Suspense fallback={null}>
-          <Environment files="/environments/city.hdr" />
-        </Suspense>
-      </SceneAssetErrorBoundary>
+      {/* On Android: zero-download local Lightformer environment so 1.54MB HDR never stalls or pops */}
+      {/* On Desktop & iOS: exact first-version /environments/city.hdr untouched */}
+      {isAndroid ? (
+        <Environment resolution={32} frames={1}>
+          <Lightformer form="rect" intensity={2} position={[0, 10, 2]} scale={[20, 10, 1]} target={[0, 0, 0]} />
+          <Lightformer form="rect" intensity={2.5} color="#ffffff" position={[12, 6, 2]} scale={[12, 6, 1]} target={[0, 0, 0]} />
+          <Lightformer form="rect" intensity={3} color="#00D9FF" position={[-12, 6, -2]} scale={[12, 6, 1]} target={[0, 0, 0]} />
+          <Lightformer form="ring" color="#6E5BFF" intensity={2} position={[0, -6, 4]} scale={14} />
+        </Environment>
+      ) : (
+        <SceneAssetErrorBoundary>
+          <Suspense fallback={null}>
+            <Environment files="/environments/city.hdr" />
+          </Suspense>
+        </SceneAssetErrorBoundary>
+      )}
 
       <CameraRig />
 
       {/* Hero Chapter renders immediately on Frame 1 */}
-      <group position={[0, 0, 0]}>
-        <Chapter1 />
-      </group>
+      <DistanceVisibilityGroup sceneY={0}>
+        <Chapter1 isAndroid={isAndroid} />
+      </DistanceVisibilityGroup>
 
-      {/* Remaining Chapters mount cleanly after Frame 1 without toggling EffectComposer */}
-      <DeferredScrollChapters mounted={deferredReady} />
+      {/* Self-contained deferred chapters never cause EffectComposer or Canvas to re-render */}
+      <DeferredScrollChapters isAndroid={isAndroid} />
 
-      {/* EffectComposer active from Frame 1 so Hero framebuffer never swaps or blinks */}
-      <EffectComposer multisampling={0}>
-        <Bloom
-          luminanceThreshold={0.2}
-          luminanceSmoothing={0.9}
-          intensity={1.5}
-          mipmapBlur
-        />
-        <ChromaticAberration
-          blendFunction={BlendFunction.NORMAL}
-          offset={new THREE.Vector2(0.002, 0.002)}
-          radialModulation={false}
-          modulationOffset={0}
-        />
-        <Noise opacity={0.02} blendFunction={BlendFunction.OVERLAY} />
-        <Vignette eskil={false} offset={0.1} darkness={1.1} />
-      </EffectComposer>
+      <SceneEffects isAndroid={isAndroid} />
     </Canvas>
   );
 }
+
+// Prevent parent re-renders (e.g. triggerTime prop update after mount) from re-running Scene
+const Scene = memo(SceneComponent, () => true);
+export default Scene;
