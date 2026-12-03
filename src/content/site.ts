@@ -706,14 +706,14 @@ export const siteContent: SiteContent = {
   },
   services: [
     {
-      id: "website-development",
+      id: "custom-software",
       number: "01",
-      name: "Website Development & SEO Services",
+      name: "Custom Software & Web Apps",
       description:
-        "Fast, mobile-friendly website development and technical SEO services built to present your brand clearly, rank cleanly in search, and convert visitors into genuine buyer enquiries.",
-      highlights: ["Fast Loading Pages", "Search Visibility", "Mobile-First Layout", "Easy Team Updates"],
-      linkUrl: "/web-development-hyderabad",
-      linkText: "Explore Website Development",
+        "Tailored web applications built around your exact operational workflows, department permissions, and internal business rules without rigid template compromises.", // VERIFY: Custom operational software
+      highlights: ["Role-Based Access", "Operational Portals", "Custom Dashboards", "Structured Reports"], // VERIFY: Custom operational portals
+      linkUrl: "/projects#zyops",
+      linkText: "Explore Custom Systems",
     },
     {
       id: "interactive-3d",
@@ -726,18 +726,8 @@ export const siteContent: SiteContent = {
       linkText: "View Interactive Sites",
     },
     {
-      id: "custom-software",
-      number: "03",
-      name: "Custom Software & Web Apps",
-      description:
-        "Tailored web applications built around your exact operational workflows, department permissions, and internal business rules without rigid template compromises.", // VERIFY: Custom operational software
-      highlights: ["Role-Based Access", "Operational Portals", "Custom Dashboards", "Structured Reports"], // VERIFY: Custom operational portals
-      linkUrl: "/projects#zyops",
-      linkText: "Explore Custom Systems",
-    },
-    {
       id: "business-automation",
-      number: "04",
+      number: "03",
       name: "Business Automation Systems",
       description:
         "Practical business automation workflows that connect quotations, billing, batch records, and notifications to reduce repetitive manual data entry.", // VERIFY: Automation pipelines
@@ -747,7 +737,7 @@ export const siteContent: SiteContent = {
     },
     {
       id: "exam-admissions",
-      number: "05",
+      number: "04",
       name: "Exam Portals, LMS & CO Systems",
       description:
         "Online Learning Management Systems (LMS), Course Outcome (CO) mapping and attainment components, test-prep engines, and admission pipelines configured around regulatory syllabi and institutional rules.", // VERIFY: Pilot mock exam portals, LMS modules, CO mapping, and admissions deployments
@@ -757,13 +747,23 @@ export const siteContent: SiteContent = {
     },
     {
       id: "erp-finance",
-      number: "06",
+      number: "05",
       name: "ERP, Finance & Fee Management",
       description:
         "Centralized platforms for student fee collection, instalment billing, faculty payslip software, quotation generation, inventory sync, and GST-formatted invoicing.", // VERIFY: Academy fee collection and quotation system implementation
       highlights: ["Student Fee Ledgers", "GST Invoice Layouts", "Stock & Inventory", "Audit Trail"], // VERIFY: Fee ledgers and invoicing layouts
       linkUrl: "/fee-and-finance-software-for-academies",
       linkText: "View Fee & ERP Modules",
+    },
+    {
+      id: "website-development",
+      number: "06",
+      name: "Website Development & SEO Services",
+      description:
+        "Fast, mobile-friendly website development and technical SEO services built to present your brand clearly, rank cleanly in search, and convert visitors into genuine buyer enquiries.",
+      highlights: ["Fast Loading Pages", "Search Visibility", "Mobile-First Layout", "Easy Team Updates"],
+      linkUrl: "/web-development-hyderabad",
+      linkText: "Explore Website Development",
     },
   ],
   servicesFaqs: [

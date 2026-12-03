@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, type MouseEvent } from "react";
 import clsx from "clsx";
 import Link from "next/link";
 import Image from "next/image";
@@ -69,6 +69,31 @@ export function Header() {
 
   const isMoreActive = mobileSheetItems.some((item) => item.path === pathname);
 
+  const scrollPageToTop = () => {
+    const scroller = document.querySelector<HTMLElement>('[id^="scroll-container"]');
+    if (scroller && scroller.scrollTop > 0) {
+      scroller.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const handleNavClick = (
+    e: MouseEvent<HTMLAnchorElement>,
+    targetPath: string,
+    closeSheet = false
+  ) => {
+    if (closeSheet) {
+      setIsSheetOpen(false);
+    }
+    if (pathname === targetPath) {
+      e.preventDefault();
+      scrollPageToTop();
+    }
+  };
+
   return (
     <>
       {/* Top Left Logo */}
@@ -77,6 +102,7 @@ export function Header() {
           href="/"
           prefetch={false}
           aria-label="ZYXEN Home"
+          onClick={(e) => handleNavClick(e, "/")}
           className="pointer-events-auto inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-1.5 rounded-xl bg-[#05060b]/75 border border-white/10 backdrop-blur-md shadow-[0_6px_20px_rgba(0,0,0,0.45)] md:bg-transparent md:border-0 md:backdrop-blur-none md:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]"
         >
           <Image
@@ -112,6 +138,7 @@ export function Header() {
                 key={item.name}
                 href={item.path}
                 prefetch={false}
+                onClick={(e) => handleNavClick(e, item.path)}
                 className={clsx(
                   "relative flex flex-col items-center justify-center w-[68px] md:w-[72px] h-[68px] md:h-[72px] rounded-[1.2rem] md:rounded-[1.5rem] transition-all duration-300 overflow-hidden flex-shrink-0",
                   isActive ? "text-[#FFFFFF]" : "text-[#BFC7D5] hover:text-[#FFFFFF] hover:bg-white/[0.06]"
@@ -190,7 +217,7 @@ export function Header() {
                     key={item.path}
                     href={item.path}
                     prefetch={false}
-                    onClick={() => setIsSheetOpen(false)}
+                    onClick={(e) => handleNavClick(e, item.path, true)}
                     className={clsx(
                       "min-h-[48px] flex items-center gap-3.5 p-3 rounded-xl border transition-all duration-200",
                       isActive
@@ -235,6 +262,7 @@ export function Header() {
                   key={item.path}
                   href={item.path}
                   prefetch={false}
+                  onClick={(e) => handleNavClick(e, item.path)}
                   className={clsx(
                     "min-w-[44px] min-h-[44px] flex flex-col items-center justify-center flex-1 py-1 rounded-lg transition-colors",
                     isActive ? "text-[#00D9FF]" : "text-[#8F9CAE] hover:text-white"
