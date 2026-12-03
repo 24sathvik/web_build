@@ -821,3 +821,44 @@ details.faq-item summary::-webkit-details-marker {
     }
   }
 }
+
+/* Luxury Homepage Transition Accents (GPU-composited) */
+.luxury-card-sheen {
+  position: relative;
+}
+
+.luxury-card-sheen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 65%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.85), rgba(167, 139, 250, 0.8), transparent);
+  pointer-events: none;
+  transition: left 0.85s var(--ease-precision);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .luxury-card-sheen:hover::after {
+    left: 120%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .zy-pulse-dot {
+    animation: zyPulseGlow 3.2s ease-in-out infinite;
+  }
+
+  @keyframes zyPulseGlow {
+    0%,
+    100% {
+      opacity: 0.65;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.25);
+    }
+  }
+}

@@ -115,6 +115,35 @@ export interface SiteContent {
       paragraphs: string[];
       closingStatement: string;
     };
+    industries: {
+      tag: string;
+      heading: string;
+      intro: string;
+      items: {
+        code: string;
+        category: string;
+        title: string;
+        description: string;
+        href: string;
+        linkLabel: string;
+        highlights: string[];
+      }[];
+      principles: {
+        title: string;
+        detail: string;
+      }[];
+    };
+    delivery: {
+      tag: string;
+      heading: string;
+      intro: string;
+      steps: {
+        number: string;
+        title: string;
+        description: string;
+      }[];
+      standards: string[];
+    };
     cta: {
       eyebrow: string;
       heading: string;
@@ -307,6 +336,106 @@ export const siteContent: SiteContent = {
         "Whether you need a new platform, improvements to an existing system, ongoing technical support or a team to help shape your next digital initiative, we're here to work with you.",
       ],
       closingStatement: "Not just building for your business. Building with your business.",
+    },
+    industries: {
+      tag: "INDUSTRIES WE ENGINEER FOR",
+      heading: "Focused Digital Solutions Shaped Around Real Operations.",
+      intro:
+        "As an engineering-led software development company in Hyderabad, ZYXEN builds bespoke systems for organizations whose daily operations require more clarity, reliability, and control than generic templates allow.",
+      items: [
+        {
+          code: "01 / AVIATION",
+          category: "Flight & Ground Training",
+          title: "Aviation Training Academies & Flight Schools",
+          description:
+            "Dedicated aviation academy software covering student admission onboarding, ground-class attendance, fee instalment ledgers, document validity alerts, and structured training administration across India.",
+          href: "/aviation-academy-software",
+          linkLabel: "Explore Aviation Software",
+          highlights: ["Student Rosters", "Fee Ledgers", "Expiry Tracking"],
+        },
+        {
+          code: "02 / ASSESSMENT",
+          category: "Exam & Testing Engines",
+          title: "Examination Boards & Training Institutes",
+          description:
+            "Configurable examination management systems and learning management systems featuring timed mock assessments, structured question banks, instant scorecards, and cohort readiness analytics.",
+          href: "/aviation-exam-portal-software",
+          linkLabel: "Explore Exam Portals",
+          highlights: ["Timed Assessments", "Question Banks", "Instant Results"],
+        },
+        {
+          code: "03 / MANUFACTURING",
+          category: "Pharma & Production",
+          title: "Pharmaceutical & Industrial Manufacturing",
+          description:
+            "Tailored production management software that brings formulation schedules, batch traceability, raw-material stock logs, purchase tracking, and dispatch documentation into one dependable workspace.",
+          href: "/production-management-software-pharma",
+          linkLabel: "View Production Software",
+          highlights: ["Batch Traceability", "Stock Control", "Dispatch Ready"],
+        },
+        {
+          code: "04 / ENTERPRISE",
+          category: "Business Systems & Web",
+          title: "Growing Businesses & Multi-Team Organizations",
+          description:
+            "Connected business management software, ERP and operations software, multi-currency quotation builders, GST-ready billing workflows, and high-speed websites tailored cleanly to how your staff already work.",
+          href: "/projects",
+          linkLabel: "Browse Built Systems",
+          highlights: ["ERP & Billing", "Quotation Tools", "Custom Web Apps"],
+        },
+      ],
+      principles: [
+        {
+          title: "Built Around Your Rules",
+          detail: "Every screen, approval step, and ledger calculation follows your exact business policy rather than rigid generic software constraints.",
+        },
+        {
+          title: "Zero Ongoing Per-Seat Surprises",
+          detail: "Expand across additional batches, branches, and internal staff members without escalating monthly per-user licensing fees.",
+        },
+        {
+          title: "Direct Hyderabad Engineering",
+          detail: "Collaborate directly with the founders and engineers building your system—with structured video walkthroughs and written specifications.",
+        },
+      ],
+    },
+    delivery: {
+      tag: "HOW ZYXEN DELIVERS",
+      heading: "Structured Clarity From Discovery to Daily Production.",
+      intro:
+        "Good custom software development feels predictable and grounded at every stage. We follow a four-step collaborative rhythm built around clarity before code.",
+      steps: [
+        {
+          number: "01",
+          title: "Operational Discovery",
+          description:
+            "We review your current spreadsheets, paper logs, and manual handoffs alongside your administrators and operations leads to identify what truly slows teams down.",
+        },
+        {
+          number: "02",
+          title: "Architecture & Itemized Estimate",
+          description:
+            "Before engineering begins, you receive a plain-language specification mapping user roles, key workflows, and an itemized milestone estimate in INR.",
+        },
+        {
+          number: "03",
+          title: "Iterative Staged Previews",
+          description:
+            "Each milestone deploys to a private staging link so your team can click through live forms, reports, and mobile views early—eliminating late surprises.",
+        },
+        {
+          number: "04",
+          title: "Rollout & Continuous Evolution",
+          description:
+            "After launch, our team stays engaged to onboard staff smoothly, refine dashboards, and build new capabilities as your organization scales forward.",
+        },
+      ],
+      standards: [
+        "Role-Based Permissions & Clean Audit Trails",
+        "Responsive Desktop, Tablet & Mobile Ergonomics",
+        "Automated Daily Backup & Recovery Hygiene",
+        "Clear Written Handover & Practical Training",
+      ],
     },
     cta: {
       eyebrow: "ZYXEN — Intelligence Meets Elegance.",

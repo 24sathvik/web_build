@@ -57,6 +57,22 @@ const homeJsonLd = {
               description: "Responsive websites, custom web applications, practical AI workflows, and scalable cloud systems.",
             },
           },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Aviation Academy & Training Institute Software",
+              description: "Pilot training management systems, DGCA exam mock portals, admissions pipelines, and student fee ledgers.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Pharma Production & Manufacturing Software",
+              description: "Batch traceability, raw-material inventory control, supplier procurement workflows, and dispatch tracking systems.",
+            },
+          },
         ],
       },
     },
