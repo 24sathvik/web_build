@@ -131,6 +131,12 @@ canvas {
   box-shadow: 0 14px 36px -6px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.22);
 }
 
+@media (max-width: 767px) {
+  .glass-panel {
+    background: linear-gradient(145deg, rgba(20, 32, 62, 0.84) 0%, rgba(11, 17, 36, 0.89) 55%, rgba(6, 9, 20, 0.94) 100%);
+  }
+}
+
 /* Blog article typography (server-rendered markdown) */
 .zy-prose {
   color: #BFC7D5;
@@ -291,7 +297,7 @@ canvas {
   position: relative;
   border-radius: var(--radius-card);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(14, 24, 48, 0.36) 50%, rgba(6, 10, 22, 0.46) 100%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(14, 24, 48, 0.44) 50%, rgba(6, 10, 22, 0.54) 100%);
   backdrop-filter: blur(16px) saturate(140%);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   box-shadow: 0 14px 36px -6px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.2);
@@ -299,6 +305,16 @@ canvas {
     border-color var(--duration-normal) var(--ease-precision),
     box-shadow var(--duration-normal) var(--ease-precision);
   overflow: hidden;
+}
+
+/* Android Chrome frequently skips backdrop-filter blurring over a WebGL canvas;
+   preserve rich smoked-obsidian glass depth on phones (< 768px) regardless of compositor support */
+@media (max-width: 767px) {
+  .precision-card {
+    background: linear-gradient(145deg, rgba(20, 32, 62, 0.84) 0%, rgba(11, 17, 36, 0.89) 55%, rgba(6, 9, 20, 0.94) 100%);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 14px 36px -6px rgba(0, 0, 0, 0.72), inset 0 1px 1px rgba(255, 255, 255, 0.24);
+  }
 }
 
 /* Corner ticks (precision instrument crosshairs) */

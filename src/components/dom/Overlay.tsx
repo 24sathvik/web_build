@@ -138,9 +138,9 @@ export function Overlay() {
       {/* Chapter 1 (y = 0): Original Hero */}
       <section
         data-scene-y="0"
-        className="chapter-section w-full min-h-[100svh] flex flex-col items-center justify-center text-center px-4 py-20"
+        className="chapter-section w-full min-h-[100svh] flex flex-col items-center justify-center text-center px-4 sm:px-6 pt-20 pb-24 sm:py-20"
       >
-        <h1 className="hero-entrance text-[clamp(2.25rem,6vw,6.5rem)] font-bold tracking-tighter text-white mb-6 pointer-events-auto leading-[1.05] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
+        <h1 className="hero-entrance max-w-full break-words text-[clamp(1.75rem,7vw,6.5rem)] font-bold tracking-tighter text-white mb-6 pointer-events-auto leading-[1.05] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
           {siteContent.home.hero.headline}
         </h1>
         <p className="hero-entrance-delay mt-4 text-[#BFC7D5] max-w-2xl text-[clamp(1rem,1.2vw,1.125rem)] font-light tracking-wide pointer-events-auto mx-auto leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
@@ -171,11 +171,11 @@ export function Overlay() {
       {/* Chapter 2 (y = -20): The ZYXEN Standard */}
       <section
         data-scene-y="-20"
-        className="chapter-section w-full min-h-[100svh] flex flex-col items-start justify-center px-6 md:px-24 py-20"
+        className="chapter-section w-full min-h-[100svh] flex flex-col items-start justify-center px-4 sm:px-6 md:px-24 pt-20 pb-24 sm:py-20"
       >
         <div
           data-spotlight="true"
-          className="max-w-2xl pointer-events-auto precision-card luxury-card-sheen p-6 sm:p-8 md:p-10 rounded-2xl bg-gradient-to-br from-white/[0.08] via-[#0e1c3a]/40 to-[#060b18]/50 backdrop-blur-xl border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.24),0_18px_48px_rgba(0,0,0,0.55)]"
+          className="max-w-2xl w-full pointer-events-auto precision-card luxury-card-sheen p-5 sm:p-8 md:p-10 rounded-2xl bg-gradient-to-br from-[#142246]/86 via-[#0c152e]/90 to-[#060a18]/94 md:from-white/[0.08] md:via-[#0e1c3a]/40 md:to-[#060b18]/50 backdrop-blur-xl border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.24),0_18px_48px_rgba(0,0,0,0.55)]"
         >
           <p className="reveal-text text-xs text-[#00D9FF] uppercase tracking-[0.3em] font-bold mb-4 font-mono">
             {siteContent.home.mission.tag}
@@ -197,14 +197,14 @@ export function Overlay() {
       {/* Chapter 3 (y = -40): Capabilities */}
       <section
         data-scene-y="-40"
-        className="chapter-section w-full min-h-[100svh] flex flex-col justify-center px-6 md:px-24 py-20"
+        className="chapter-section w-full min-h-[100svh] flex flex-col justify-center px-4 sm:px-6 md:px-24 pt-20 pb-24 sm:py-20"
       >
         <div className="pointer-events-auto">
-          <h2 className="reveal-text text-[clamp(2rem,5vw,3.75rem)] font-bold mb-10 text-[#6E5BFF] leading-tight">
+          <h2 className="reveal-text text-[clamp(1.75rem,5vw,3.75rem)] font-bold mb-8 sm:mb-10 text-[#6E5BFF] leading-tight">
             {siteContent.home.capabilities.heading}
           </h2>
 
-          <div className="flex flex-col gap-6 max-w-3xl">
+          <div className="flex flex-col gap-5 sm:gap-6 max-w-3xl">
             {siteContent.home.capabilities.items.map((item, idx) => {
               const borderColors = ["border-[#00D9FF]", "border-[#6E5BFF]", "border-[#FF0055]"];
               const margins = ["", "ml-0 md:ml-8", "ml-0 md:ml-16"];
@@ -212,7 +212,7 @@ export function Overlay() {
                 <div
                   key={item.title}
                   data-spotlight="true"
-                  className={`reveal-text precision-card luxury-card-sheen p-5 sm:p-6 rounded-2xl border border-white/15 border-l-4 ${borderColors[idx % borderColors.length]} bg-gradient-to-br from-white/[0.07] via-[#0d1834]/38 to-[#060a16]/48 backdrop-blur-xl ${margins[idx % margins.length]} shadow-[inset_0_1px_1px_rgba(255,255,255,0.18),0_14px_36px_rgba(0,0,0,0.5)]`}
+                  className={`reveal-text precision-card luxury-card-sheen p-4 sm:p-6 rounded-2xl border border-white/15 border-l-4 ${borderColors[idx % borderColors.length]} bg-gradient-to-br from-[#121d3b]/86 via-[#0b1329]/90 to-[#060916]/94 md:from-white/[0.07] md:via-[#0d1834]/38 md:to-[#060a16]/48 backdrop-blur-xl ${margins[idx % margins.length]} shadow-[inset_0_1px_1px_rgba(255,255,255,0.18),0_14px_36px_rgba(0,0,0,0.5)]`}
                 >
                   <div className="font-mono text-xs text-[#00D9FF] tracking-widest uppercase mb-1">
                     0{idx + 1}
@@ -241,14 +241,14 @@ export function Overlay() {
       {/* Chapter 4 (y = -60): Core Technical Offerings */}
       <section
         data-scene-y="-60"
-        className="chapter-section w-full min-h-[100svh] flex flex-col items-center justify-center px-6 md:px-16 py-20"
+        className="chapter-section w-full min-h-[100svh] flex flex-col items-center justify-center px-4 sm:px-6 md:px-16 pt-20 pb-24 sm:py-20"
       >
         <div className="max-w-6xl w-full pointer-events-auto">
           <div className="text-center mb-10 sm:mb-14">
             <p className="reveal-text text-xs text-[#00D9FF] uppercase tracking-[0.3em] font-mono font-bold mb-3">
               Disciplines &amp; Engineering
             </p>
-            <h2 className="reveal-text text-[clamp(2rem,5vw,3.75rem)] font-bold text-white mb-4">
+            <h2 className="reveal-text text-[clamp(1.75rem,5vw,3.75rem)] font-bold text-white mb-4">
               Core Technical Offerings
             </h2>
             <p className="reveal-text text-[#BFC7D5] max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
@@ -256,11 +256,11 @@ export function Overlay() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
             {/* Card 1: Cloud Engineering */}
             <div
               data-spotlight="true"
-              className="reveal-text precision-card luxury-card-sheen p-6 sm:p-8 rounded-2xl flex flex-col justify-between bg-gradient-to-br from-[#00D9FF]/[0.10] via-[#0c1d38]/40 to-[#050914]/50 backdrop-blur-xl border border-[#00D9FF]/30 shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),0_16px_40px_rgba(0,0,0,0.5)]"
+              className="reveal-text precision-card luxury-card-sheen p-5 sm:p-8 rounded-2xl flex flex-col justify-between bg-gradient-to-br from-[#0c2742]/88 via-[#0a1932]/90 to-[#050914]/94 md:from-[#00D9FF]/[0.10] md:via-[#0c1d38]/40 md:to-[#050914]/50 backdrop-blur-xl border border-[#00D9FF]/30 shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),0_16px_40px_rgba(0,0,0,0.5)]"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
@@ -301,7 +301,7 @@ export function Overlay() {
             {/* Card 2: AI Development */}
             <div
               data-spotlight="true"
-              className="reveal-text precision-card luxury-card-sheen p-6 sm:p-8 rounded-2xl flex flex-col justify-between bg-gradient-to-br from-[#6E5BFF]/[0.12] via-[#171238]/40 to-[#080616]/50 backdrop-blur-xl border border-[#6E5BFF]/30 shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),0_16px_40px_rgba(0,0,0,0.5)]"
+              className="reveal-text precision-card luxury-card-sheen p-5 sm:p-8 rounded-2xl flex flex-col justify-between bg-gradient-to-br from-[#1b1544]/88 via-[#120e30]/90 to-[#070614]/94 md:from-[#6E5BFF]/[0.12] md:via-[#171238]/40 md:to-[#080616]/50 backdrop-blur-xl border border-[#6E5BFF]/30 shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),0_16px_40px_rgba(0,0,0,0.5)]"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
@@ -342,7 +342,7 @@ export function Overlay() {
             {/* Card 3: Automation Systems */}
             <div
               data-spotlight="true"
-              className="reveal-text precision-card luxury-card-sheen p-6 sm:p-8 rounded-2xl flex flex-col justify-between bg-gradient-to-br from-[#00FFB2]/[0.09] via-[#0a221d]/40 to-[#040c0b]/50 backdrop-blur-xl border border-[#00FFB2]/30 shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),0_16px_40px_rgba(0,0,0,0.5)]"
+              className="reveal-text precision-card luxury-card-sheen p-5 sm:p-8 rounded-2xl flex flex-col justify-between bg-gradient-to-br from-[#0c2d27]/88 via-[#081d19]/90 to-[#040c0b]/94 md:from-[#00FFB2]/[0.09] md:via-[#0a221d]/40 md:to-[#040c0b]/50 backdrop-blur-xl border border-[#00FFB2]/30 shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),0_16px_40px_rgba(0,0,0,0.5)]"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
@@ -386,11 +386,11 @@ export function Overlay() {
       {/* Chapter 4.5 (y = -80): PartnershipBridge — More Than A Vendor */}
       <section
         data-scene-y="-80"
-        className="chapter-section w-full min-h-[95svh] flex flex-col items-center justify-center px-6 md:px-16 py-20"
+        className="chapter-section w-full min-h-[95svh] flex flex-col items-center justify-center px-4 sm:px-6 md:px-16 pt-20 pb-24 sm:py-20"
       >
         <div
           data-spotlight="true"
-          className="max-w-5xl w-full pointer-events-auto precision-card luxury-card-sheen rounded-3xl border border-[#6E5BFF]/40 bg-gradient-to-br from-[#101633]/72 via-[#0a1026]/65 to-[#050814]/78 backdrop-blur-xl p-7 sm:p-10 md:p-12 shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),0_20px_56px_rgba(0,0,0,0.6)]"
+          className="max-w-5xl w-full pointer-events-auto precision-card luxury-card-sheen rounded-3xl border border-[#6E5BFF]/40 bg-gradient-to-br from-[#131a3a]/88 via-[#0b1128]/90 to-[#050814]/94 md:from-[#101633]/72 md:via-[#0a1026]/65 md:to-[#050814]/78 backdrop-blur-xl p-5 sm:p-10 md:p-12 shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),0_20px_56px_rgba(0,0,0,0.6)]"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 pb-5 mb-7 border-b border-white/10">
             <p className="reveal-text inline-flex items-center gap-2 text-xs text-[#00D9FF] uppercase tracking-[0.3em] font-mono font-bold">
@@ -433,14 +433,14 @@ export function Overlay() {
       {/* Chapter 4.75 (y = -100): LuxuryHorizon — Industries & Systems We Engineer */}
       <section
         data-scene-y="-100"
-        className="chapter-section w-full min-h-[100svh] flex flex-col items-center justify-center px-6 md:px-16 pt-16 pb-24"
+        className="chapter-section w-full min-h-[100svh] flex flex-col items-center justify-center px-4 sm:px-6 md:px-16 pt-20 pb-24 sm:pt-16 sm:pb-24"
       >
         <div className="max-w-6xl w-full pointer-events-auto">
           <div className="max-w-3xl mb-6 sm:mb-8">
             <p className="reveal-text text-xs text-[#00D9FF] uppercase tracking-[0.3em] font-mono font-bold mb-2">
               {siteContent.home.industries.tag}
             </p>
-            <h2 className="reveal-text text-[clamp(1.6rem,3.4vw,2.65rem)] font-bold text-white leading-[1.12] mb-2">
+            <h2 className="reveal-text text-[clamp(1.55rem,3.4vw,2.65rem)] font-bold text-white leading-[1.12] mb-2">
               {siteContent.home.industries.heading}
             </h2>
             <p className="reveal-text text-[#BFC7D5] text-sm sm:text-[15px] leading-relaxed">
@@ -461,7 +461,7 @@ export function Overlay() {
                 <div
                   key={item.code}
                   data-spotlight="true"
-                  className={`reveal-text precision-card luxury-card-sheen p-5 sm:p-6 rounded-2xl flex flex-col justify-between bg-gradient-to-br from-white/[0.06] via-[#0c1830]/42 to-[#050814]/55 backdrop-blur-xl border ${style.border} shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_16px_42px_rgba(0,0,0,0.52)]`}
+                  className={`reveal-text precision-card luxury-card-sheen p-5 sm:p-6 rounded-2xl flex flex-col justify-between bg-gradient-to-br from-[#131e3d]/86 via-[#0c1630]/90 to-[#050814]/94 md:from-white/[0.06] md:via-[#0c1830]/42 md:to-[#050814]/55 backdrop-blur-xl border ${style.border} shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_16px_42px_rgba(0,0,0,0.52)]`}
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
@@ -507,14 +507,14 @@ export function Overlay() {
       {/* Chapter 4.85 (y = -120): PrecisionChronometer — How ZYXEN Delivers */}
       <section
         data-scene-y="-120"
-        className="chapter-section w-full min-h-[95svh] flex flex-col items-center justify-center px-6 md:px-16 py-20"
+        className="chapter-section w-full min-h-[95svh] flex flex-col items-center justify-center px-4 sm:px-6 md:px-16 pt-20 pb-24 sm:py-20"
       >
         <div className="max-w-6xl w-full pointer-events-auto">
-          <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
             <p className="reveal-text text-xs text-[#A78BFA] uppercase tracking-[0.3em] font-mono font-bold mb-3">
               {siteContent.home.delivery.tag}
             </p>
-            <h2 className="reveal-text text-[clamp(1.85rem,4.4vw,3.35rem)] font-bold text-white leading-[1.1] mb-4">
+            <h2 className="reveal-text text-[clamp(1.6rem,4.4vw,3.35rem)] font-bold text-white leading-[1.1] mb-4">
               {siteContent.home.delivery.heading}
             </h2>
             <p className="reveal-text text-[#BFC7D5] text-sm sm:text-base leading-relaxed">
@@ -522,12 +522,12 @@ export function Overlay() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {siteContent.home.delivery.steps.map((step) => (
               <div
                 key={step.number}
                 data-spotlight="true"
-                className="reveal-text precision-card luxury-card-sheen p-6 rounded-2xl bg-gradient-to-b from-white/[0.07] via-[#0c1428]/45 to-[#050814]/55 backdrop-blur-xl border border-white/15 flex flex-col justify-between"
+                className="reveal-text precision-card luxury-card-sheen p-5 sm:p-6 rounded-2xl bg-gradient-to-b from-[#131d3b]/86 via-[#0c1428]/90 to-[#050814]/94 md:from-white/[0.07] md:via-[#0c1428]/45 md:to-[#050814]/55 backdrop-blur-xl border border-white/15 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
@@ -562,7 +562,7 @@ export function Overlay() {
       {/* Chapter 4.95 (y = -140): AmbientLoom — Frequently Asked Questions */}
       <section
         data-scene-y="-140"
-        className="chapter-section w-full min-h-[90svh] py-20 pb-24 px-6 md:px-16 flex flex-col items-center justify-center"
+        className="chapter-section w-full min-h-[90svh] pt-20 pb-24 px-4 sm:px-6 md:px-16 flex flex-col items-center justify-center"
       >
         <div className="max-w-4xl w-full pointer-events-auto">
           <FaqAccordion
@@ -577,16 +577,16 @@ export function Overlay() {
       {/* Chapter 5 (y = -160): Future Vision & Contact */}
       <section
         data-scene-y="-160"
-        className="chapter-section w-full min-h-[100svh] flex flex-col items-center justify-center px-4 py-20"
+        className="chapter-section w-full min-h-[100svh] flex flex-col items-center justify-center px-4 sm:px-6 pt-20 pb-24 sm:py-20"
       >
         <div
           data-spotlight="true"
-          className="pointer-events-auto text-center bg-gradient-to-br from-white/[0.08] via-[#0e1b38]/42 to-[#050814]/52 backdrop-blur-xl p-8 sm:p-12 md:p-14 rounded-3xl precision-card luxury-card-sheen border border-[#00D9FF]/30 max-w-3xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.24),0_20px_50px_rgba(0,0,0,0.55)]"
+          className="pointer-events-auto w-full text-center bg-gradient-to-br from-[#131e3d]/88 via-[#0c1834]/90 to-[#050814]/94 md:from-white/[0.08] md:via-[#0e1b38]/42 md:to-[#050814]/52 backdrop-blur-xl p-6 sm:p-12 md:p-14 rounded-3xl precision-card luxury-card-sheen border border-[#00D9FF]/30 max-w-3xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.24),0_20px_50px_rgba(0,0,0,0.55)]"
         >
           <p className="reveal-text text-xs text-[#00D9FF] uppercase tracking-[0.28em] font-mono font-bold mb-4">
             {siteContent.home.cta.eyebrow}
           </p>
-          <h2 className="reveal-text text-[clamp(2rem,5vw,3.75rem)] font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-white via-[#D8DFEC] to-[#00D9FF] leading-tight">
+          <h2 className="reveal-text text-[clamp(1.75rem,5vw,3.75rem)] font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-white via-[#D8DFEC] to-[#00D9FF] leading-tight">
             {siteContent.home.cta.heading}
           </h2>
           <p className="reveal-text text-[#BFC7D5] text-[clamp(1rem,1.2vw,1.125rem)] mb-10 leading-relaxed max-w-2xl mx-auto">

@@ -76,7 +76,7 @@ export function AviationOverlay() {
                 href={mod.href}
                 prefetch={false}
                 data-spotlight="true"
-                className={`group reveal-text precision-card p-6 sm:p-8 rounded-2xl border ${accents[idx % accents.length]} bg-gradient-to-br from-white/[0.07] via-[#0d1934]/42 to-[#050814]/52 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_14px_38px_rgba(0,0,0,0.5)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]`}
+                className={`group reveal-text precision-card p-5 sm:p-8 rounded-2xl border ${accents[idx % accents.length]} bg-gradient-to-br from-[#131e3d]/86 via-[#0b1329]/90 to-[#050814]/94 md:from-white/[0.07] md:via-[#0d1934]/42 md:to-[#050814]/52 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_14px_38px_rgba(0,0,0,0.5)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF]`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
@@ -142,7 +142,7 @@ export function AviationOverlay() {
                 onMouseLeave={() => aviationStore.set({ domHoveredCode: null })}
                 onFocus={() => aviationStore.set({ domHoveredCode: auth.code })}
                 onBlur={() => aviationStore.set({ domHoveredCode: null })}
-                className={`reveal-text precision-card p-8 rounded-2xl border bg-gradient-to-br from-white/[0.07] via-[#0e1b38]/42 to-[#050914]/52 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_14px_38px_rgba(0,0,0,0.5)] flex flex-col justify-between transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF] ${
+                className={`reveal-text precision-card p-6 sm:p-8 rounded-2xl border bg-gradient-to-br from-[#131e3d]/86 via-[#0c1630]/90 to-[#050914]/94 md:from-white/[0.07] md:via-[#0e1b38]/42 md:to-[#050914]/52 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_14px_38px_rgba(0,0,0,0.5)] flex flex-col justify-between transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D9FF] ${
                   isHighlighted
                     ? "border-[#00D9FF]/80 shadow-[0_0_28px_rgba(0,217,255,0.25)]"
                     : "border-white/20 hover:border-[#00D9FF]/45"
@@ -195,7 +195,7 @@ export function AviationOverlay() {
 
       {/* (4) For Other Institutes */}
       <section className="aviation-section content-visibility-auto w-full min-h-[80vh] flex flex-col items-center justify-center px-6 md:px-16 py-20">
-        <div className="max-w-4xl w-full glass-panel p-8 md:p-12 rounded-3xl border border-[#00D9FF]/30 backdrop-blur-xl bg-gradient-to-br from-white/[0.07] via-[#0c1934]/45 to-[#040810]/55 shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),0_16px_42px_rgba(0,0,0,0.55)] pointer-events-auto text-center">
+        <div className="max-w-4xl w-full glass-panel p-6 sm:p-8 md:p-12 rounded-3xl border border-[#00D9FF]/30 backdrop-blur-xl bg-gradient-to-br from-[#131e3d]/88 via-[#0b152d]/92 to-[#040810]/95 md:from-white/[0.07] md:via-[#0c1934]/45 md:to-[#040810]/55 shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),0_16px_42px_rgba(0,0,0,0.55)] pointer-events-auto text-center">
           <h2 className="reveal-text text-2xl sm:text-4xl font-bold text-white mb-4">
             {aviation.otherInstitutes.title}
           </h2>
@@ -227,7 +227,7 @@ export function AviationOverlay() {
 
       {/* (5) Call to Action to /contact */}
       <section className="aviation-section content-visibility-auto w-full min-h-[70vh] flex flex-col items-center justify-center px-4 sm:px-6 text-center">
-        <div className="max-w-3xl w-full pointer-events-auto bg-gradient-to-br from-white/[0.08] via-[#0e1a36]/45 to-[#050814]/55 p-6 sm:p-10 md:p-14 rounded-3xl border border-[#6E5BFF]/40 backdrop-blur-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),0_20px_50px_rgba(0,0,0,0.6)]">
+        <div className="max-w-3xl w-full pointer-events-auto bg-gradient-to-br from-[#131d3d]/88 via-[#0c152e]/92 to-[#050814]/95 md:from-white/[0.08] md:via-[#0e1a36]/45 md:to-[#050814]/55 p-6 sm:p-10 md:p-14 rounded-3xl border border-[#6E5BFF]/40 backdrop-blur-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),0_20px_50px_rgba(0,0,0,0.6)]">
           <h2 className="reveal-text text-3xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-[#00D9FF] mb-4">
             {aviation.cta.heading}
           </h2>

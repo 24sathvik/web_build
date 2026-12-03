@@ -97,7 +97,7 @@ export function ContactOverlay() {
 
         {/* Right side form */}
         <div className="w-full lg:w-1/2 flex justify-end items-center pointer-events-auto">
-          <div className="hero-entrance-delay-2 w-full max-w-lg precision-card p-6 md:p-8 rounded-3xl border border-[#00D9FF]/30 bg-gradient-to-br from-white/[0.08] via-[#0e1a36]/45 to-[#050814]/55 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),0_20px_50px_rgba(0,0,0,0.6)]">
+          <div className="hero-entrance-delay-2 w-full max-w-lg precision-card p-6 md:p-8 rounded-3xl border border-[#00D9FF]/30 bg-gradient-to-br from-[#131d3d]/88 via-[#0c1630]/92 to-[#050814]/95 md:from-white/[0.08] md:via-[#0e1a36]/45 md:to-[#050814]/55 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),0_20px_50px_rgba(0,0,0,0.6)]">
             <ContactFormView />
           </div>
         </div>

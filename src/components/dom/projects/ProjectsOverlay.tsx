@@ -50,7 +50,7 @@ function SectionHeadingPanel({
       >
         <div
           data-spotlight="true"
-          className="precision-card w-full rounded-[15px] md:rounded-[23px] backdrop-blur-none md:backdrop-blur-xl p-8 sm:p-10 flex flex-col items-center"
+          className="precision-card w-full rounded-[15px] md:rounded-[23px] backdrop-blur-xl p-6 sm:p-10 flex flex-col items-center"
         >
           <span className={`text-xs font-mono uppercase tracking-[0.25em] px-3.5 py-1 rounded-full mb-4 ${badgeClass}`}>
             {badgeText}
@@ -70,42 +70,42 @@ function SectionHeadingPanel({
 function ProjectPlaceholder({ project }: { project: ProjectItem }) {
   const isAv = project.group === "aviation";
   return (
-    <div className="w-full rounded-2xl border border-white/15 bg-white/[0.04] p-4 md:p-6 shadow-[inset_0_1px_1px_rgba(255,255,255,0.16)] font-sans backdrop-blur-none md:backdrop-blur-md">
-      <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-4">
-        <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-red-500/70" />
-          <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/70" />
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/70" />
-          <span className="ml-2 text-xs font-mono text-white/50 hidden sm:inline">
+    <div className="w-full min-w-0 rounded-2xl border border-white/15 bg-gradient-to-br from-[#121c38]/85 via-[#0a1024]/90 to-[#050814]/94 md:from-white/[0.04] md:via-white/[0.04] md:to-white/[0.04] p-4 md:p-6 shadow-[inset_0_1px_1px_rgba(255,255,255,0.16)] font-sans backdrop-blur-xl overflow-hidden">
+      <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/10 mb-4 min-w-0">
+        <div className="flex items-center gap-1.5 min-w-0">
+          <span className="w-2.5 h-2.5 rounded-full bg-red-500/70 shrink-0" />
+          <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/70 shrink-0" />
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/70 shrink-0" />
+          <span className="ml-2 text-xs font-mono text-white/50 hidden sm:inline truncate">
             zyxen.in/systems/{project.id}
           </span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
           <span className="text-[10px] font-mono tracking-wider uppercase text-emerald-400 font-bold">
             SYSTEM ACTIVE
           </span>
         </div>
       </div>
-      <div className="space-y-3">
-        <div className="flex items-center justify-between bg-white/[0.04] p-3 rounded-xl border border-white/10">
-          <div>
+      <div className="space-y-3 min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-2 bg-white/[0.04] p-3 rounded-xl border border-white/10 min-w-0">
+          <div className="min-w-0">
             <p className="text-[10px] font-mono text-white/60 uppercase">SYSTEM ARCHITECTURE</p>
-            <p className="text-sm font-bold text-white">{project.name}</p>
+            <p className="text-sm font-bold text-white break-words">{project.name}</p>
           </div>
-          <span className={`px-2.5 py-0.5 rounded text-[10px] font-mono bg-white/10 font-bold ${isAv ? "text-[#00D9FF]" : "text-emerald-400"}`}>
+          <span className={`px-2.5 py-0.5 rounded text-[10px] font-mono bg-white/10 font-bold shrink-0 ${isAv ? "text-[#00D9FF]" : "text-emerald-400"}`}>
             {project.badge}
           </span>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs font-mono">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs font-mono min-w-0">
           {project.features.slice(0, 3).map((feat, i) => (
-            <div key={feat} className="bg-white/[0.03] p-2 rounded-xl border border-white/10">
+            <div key={feat} className="bg-white/[0.03] p-2.5 rounded-xl border border-white/10 min-w-0">
               <p className="text-[10px] text-white/60">MODULE 0{i + 1}</p>
-              <p className="font-bold mt-0.5 text-white truncate">{feat}</p>
+              <p className="font-bold mt-0.5 text-white break-words leading-snug">{feat}</p>
             </div>
           ))}
         </div>
-        <p className="text-[11px] font-mono text-white/70 pt-1 border-t border-white/10 truncate">
+        <p className="text-[11px] font-mono text-white/75 pt-1 border-t border-white/10 break-words leading-relaxed">
           {project.tagline}
         </p>
       </div>
@@ -187,7 +187,7 @@ function ProjectCard({
         />
         <div
           data-spotlight="true"
-          className={`precision-card relative w-full rounded-[15px] md:rounded-[23px] backdrop-blur-none md:backdrop-blur-xl p-6 sm:p-8 md:p-10 ${isHighlighted ? (isAviation ? "shadow-[0_0_36px_rgba(0,217,255,0.28)] border-[#00D9FF]/45" : "shadow-[0_0_36px_rgba(110,91,255,0.28)] border-[#6E5BFF]/45") : ""
+          className={`precision-card relative w-full min-w-0 rounded-[15px] md:rounded-[23px] backdrop-blur-xl p-5 sm:p-8 md:p-10 ${isHighlighted ? (isAviation ? "shadow-[0_0_36px_rgba(0,217,255,0.28)] border-[#00D9FF]/45" : "shadow-[0_0_36px_rgba(110,91,255,0.28)] border-[#6E5BFF]/45") : ""
             }`}
         >
           <div
@@ -198,8 +198,8 @@ function ProjectCard({
             }}
             aria-hidden="true"
           />
-          <div className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center ${isEven ? "" : "lg:[&>*:first-child]:order-2"}`}>
-            <div className="lg:col-span-5 relative z-10">
+          <div className={`grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center min-w-0 ${isEven ? "" : "lg:[&>*:first-child]:order-2"}`}>
+            <div className="lg:col-span-5 relative z-10 min-w-0">
               <div className="flex items-center gap-3 mb-4">
                 <span className={`inline-block text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full border ${accentBadgeClass}`}>
                   {project.badge}
@@ -246,7 +246,7 @@ function ProjectCard({
                 </button>
               </div>
             </div>
-            <div className="lg:col-span-7 relative z-10">
+            <div className="lg:col-span-7 relative z-10 min-w-0">
               <ProjectPlaceholder project={project} />
             </div>
           </div>
@@ -359,7 +359,7 @@ export function ProjectsOverlay({
         <div className="relative group max-w-4xl w-full rounded-2xl md:rounded-3xl p-[1px] transition-all duration-300 pointer-events-auto bg-gradient-to-b from-white/20 to-white/5 hover:from-white/30 hover:to-white/10">
           <div
             data-spotlight="true"
-            className="precision-card w-full rounded-[15px] md:rounded-[23px] backdrop-blur-none md:backdrop-blur-xl p-5 sm:p-10 md:p-14 flex flex-col items-center"
+            className="precision-card w-full rounded-[15px] md:rounded-[23px] backdrop-blur-xl p-5 sm:p-10 md:p-14 flex flex-col items-center"
           >
             {/* Inline accessible breadcrumbs */}
             <nav aria-label="Breadcrumb" className="inline-flex items-center gap-1.5 text-xs font-mono text-[#BFC7D5] mb-3 sm:mb-6">
@@ -487,7 +487,7 @@ export function ProjectsOverlay({
         <div className="relative group max-w-3xl w-full rounded-2xl md:rounded-3xl p-[1px] transition-all duration-300 pointer-events-auto bg-gradient-to-b from-white/20 to-white/5 hover:from-[#00D9FF]/45 hover:to-[#6E5BFF]/45">
           <div
             data-spotlight="true"
-            className="precision-card w-full rounded-[15px] md:rounded-[23px] backdrop-blur-none md:backdrop-blur-xl p-8 sm:p-12 flex flex-col items-center"
+            className="precision-card w-full rounded-[15px] md:rounded-[23px] backdrop-blur-xl p-6 sm:p-12 flex flex-col items-center"
           >
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
               Need a Custom Platform?

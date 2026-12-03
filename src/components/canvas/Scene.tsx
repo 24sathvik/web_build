@@ -5,7 +5,7 @@ import { Environment } from "@react-three/drei";
 import { EffectComposer, Bloom, Noise, ChromaticAberration, Vignette } from "@react-three/postprocessing";
 import { BlendFunction } from "postprocessing";
 import * as THREE from "three";
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Component, Suspense, type ReactNode, useEffect, useRef, useState } from "react";
 import { debugStore } from "@/lib/debugState";
 
 import Chapter1 from "./chapters/Chapter1";
@@ -18,6 +18,20 @@ import LuxuryHorizon from "./chapters/LuxuryHorizon";
 import PrecisionChronometer from "./chapters/PrecisionChronometer";
 import AmbientLoom from "./chapters/AmbientLoom";
 import CameraRig from "./CameraRig";
+
+class EnvironmentErrorBoundary extends Component<
+  { children: ReactNode },
+  { hasError: boolean }
+> {
+  state = { hasError: false };
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  render() {
+    if (this.state.hasError) return null;
+    return this.props.children;
+  }
+}
 
 function FirstFrameNotifier({
   triggerTime,
@@ -56,9 +70,11 @@ function DeferredOriginalLayers({ stage }: { stage: number }) {
   return (
     <>
       {/* Exact Original Environment Reflections & Post-Processing */}
-      <Suspense fallback={null}>
-        <Environment files="/environments/city.hdr" />
-      </Suspense>
+      <EnvironmentErrorBoundary>
+        <Suspense fallback={null}>
+          <Environment files="/environments/city.hdr" />
+        </Suspense>
+      </EnvironmentErrorBoundary>
 
       <EffectComposer multisampling={0}>
         <Bloom
@@ -113,6 +129,9 @@ function DeferredOriginalLayers({ stage }: { stage: number }) {
 
 export default function Scene({ triggerTime }: { triggerTime?: number | null } = {}) {
   const [stage, setStage] = useState(0);
+  const isCoarse =
+    typeof window !== "undefined" &&
+    window.matchMedia("(pointer: coarse)").matches;
 
   useEffect(() => {
     if (stage !== 1) return;
@@ -122,15 +141,18 @@ export default function Scene({ triggerTime }: { triggerTime?: number | null } =
 
   return (
     <Canvas
-      shadows
       camera={{ position: [0, 0, 5], fov: 45, near: 0.1, far: 1000 }}
       gl={{
-        powerPreference: "high-performance",
+        powerPreference: isCoarse ? "default" : "high-performance",
         antialias: false, // Disabled because of post-processing
         stencil: false,
         depth: true,
+        failIfMajorPerformanceCaveat: false,
       }}
-      dpr={[1, 2]} // Support high-DPI displays
+      dpr={isCoarse ? [1, 1.5] : [1, 2]}
+      onCreated={({ gl }) => {
+        gl.domElement.addEventListener("webglcontextlost", (e) => e.preventDefault(), false);
+      }}
     >
       <FirstFrameNotifier triggerTime={triggerTime} onFirstFrame={() => setStage((s) => (s < 1 ? 1 : s))} />
       <color attach="background" args={["#050505"]} />

@@ -79,7 +79,7 @@ export function BlogsOverlay({ posts }: { posts: BlogCard[] }) {
                 >
                   <div
                     data-spotlight="true"
-                    className={`reveal-blog precision-card p-6 md:p-8 rounded-2xl flex flex-col md:flex-row gap-6 border bg-gradient-to-br from-white/[0.07] via-[#0e1934]/42 to-[#050814]/52 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_14px_36px_rgba(0,0,0,0.5)] transition-all duration-300 ${
+                    className={`reveal-blog precision-card p-6 md:p-8 rounded-2xl flex flex-col md:flex-row gap-6 border bg-gradient-to-br from-[#131e3d]/86 via-[#0c1630]/90 to-[#050814]/94 md:from-white/[0.07] md:via-[#0e1934]/42 md:to-[#050814]/52 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_14px_36px_rgba(0,0,0,0.5)] transition-all duration-300 ${
                       isHighlighted
                         ? "border-[#00D9FF]/80 shadow-[0_0_28px_rgba(0,217,255,0.25)]"
                         : "border-white/20 hover:border-[#6E5BFF]/50"

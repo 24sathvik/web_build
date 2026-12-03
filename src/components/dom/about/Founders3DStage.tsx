@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { useQualityTier } from "@/hooks/useQualityTier";
 import { emitFounderCommand, founderPointer, type FounderId } from "./foundersEvents";
 
-const emptySubscribe = () => () => {};
+const emptySubscribe = () => () => { };
 const useIsHydrated = () => useSyncExternalStore(emptySubscribe, () => true, () => false);
 
 const DynamicFounders3DCanvas = dynamic(
@@ -51,7 +51,7 @@ function StaticArchitecturalBridge({ coordinatesLabel }: { coordinatesLabel: str
           </span>
         </div>
       </div>
-      <p className="mt-1 text-[9.5px] font-mono tracking-[0.06em] text-[#BFC7D5] text-center whitespace-nowrap">
+      <p className="mt-1 text-[9.5px] font-mono tracking-[0.06em] text-[#BFC7D5] text-center break-words">
         {coordinatesLabel}
       </p>
     </div>
@@ -253,9 +253,8 @@ export function Founders3DStage({
 
         {shouldLoad && (
           <div
-            className={`w-full h-full transition-opacity duration-300 ${
-              isReady ? "opacity-100" : "opacity-0"
-            }`}
+            className={`w-full h-full transition-opacity duration-300 ${isReady ? "opacity-100" : "opacity-0"
+              }`}
           >
             <DynamicFounders3DCanvas
               tier={tier}
@@ -273,21 +272,20 @@ export function Founders3DStage({
       <div className="mt-1 flex flex-col items-center gap-1.5">
         <p className="inline-flex items-center gap-2 text-[10.5px] font-mono uppercase tracking-[0.2em] text-[#D8DFEC]/85">
           <span
-            className={`w-1.5 h-1.5 rounded-full transition-colors ${
-              handshaking
-                ? "bg-[#D4AF37] shadow-[0_0_8px_#D4AF37]"
-                : "bg-[#00D9FF] shadow-[0_0_8px_#00D9FF]"
-            }`}
+            className={`w-1.5 h-1.5 rounded-full transition-colors ${handshaking
+              ? "bg-[#D4AF37] shadow-[0_0_8px_#D4AF37]"
+              : "bg-[#00D9FF] shadow-[0_0_8px_#00D9FF]"
+              }`}
             aria-hidden="true"
           />
           <span>
             {handshaking
               ? "Handshaking..."
               : hoveredFounder === "nishanth"
-              ? "Nishanth Pallay · Click to interact"
-              : hoveredFounder === "sathvik"
-              ? "Sathvik Devanapalli · Click to interact"
-              : "Click to interact"}
+                ? "Nishanth Pallay · Click to interact"
+                : hoveredFounder === "sathvik"
+                  ? "Sathvik Devanapalli · Click to interact"
+                  : "Click to interact"}
           </span>
         </p>
 

@@ -23,14 +23,12 @@ export function detectQualityTier(): QualityTier {
     // Ignore if URLSearchParams is unavailable
   }
 
-  // 1. Check "static" conditions (skip on Save-Data and slow 2g/3g connections)
+  // 1. Check "static" conditions (only skip when user disabled motion, saved-data requested, or WebGL unsupported)
+  // Note: Android Chrome often fluctuates navigator.connection.effectiveType to "3g" on cellular/Wi-Fi;
+  // do not kill 3D environments for "3g" connections.
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const connection = getNetworkConnection();
   const saveData = connection.saveData;
-  const isSlowNetwork =
-    connection.effectiveType === "slow-2g" ||
-    connection.effectiveType === "2g" ||
-    connection.effectiveType === "3g";
 
   let hasWebGL = false;
   try {
@@ -45,7 +43,7 @@ export function detectQualityTier(): QualityTier {
     hasWebGL = false;
   }
 
-  if (prefersReducedMotion || !hasWebGL || saveData || isSlowNetwork) {
+  if (prefersReducedMotion || !hasWebGL || saveData) {
     cachedTier = "static";
     return "static";
   }

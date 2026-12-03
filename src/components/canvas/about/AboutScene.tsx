@@ -121,10 +121,22 @@ function FirstFrameNotifier({ triggerTime }: { triggerTime?: number | null }) {
 }
 
 export default function AboutScene({ triggerTime }: { triggerTime?: number | null } = {}) {
+  const isCoarse =
+    typeof window !== "undefined" &&
+    window.matchMedia("(pointer: coarse)").matches;
+
   return (
     <Canvas
       camera={{ position: [0, 40, 0], fov: 60, near: 0.1, far: 200 }}
-      gl={{ powerPreference: "high-performance", antialias: false }}
+      dpr={isCoarse ? [1, 1.5] : [1, 2]}
+      gl={{
+        powerPreference: isCoarse ? "default" : "high-performance",
+        antialias: false,
+        failIfMajorPerformanceCaveat: false,
+      }}
+      onCreated={({ gl }) => {
+        gl.domElement.addEventListener("webglcontextlost", (e) => e.preventDefault(), false);
+      }}
     >
       <FirstFrameNotifier triggerTime={triggerTime} />
       <color attach="background" args={["#050505"]} />

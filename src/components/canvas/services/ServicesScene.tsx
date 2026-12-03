@@ -70,20 +70,24 @@ function Carousel() {
     };
   }, []);
 
+  const isCoarse =
+    typeof window !== "undefined" &&
+    window.matchMedia("(pointer: coarse)").matches;
+
   const material = useMemo(
     () =>
       new THREE.MeshPhysicalMaterial({
-        color: "#050505",
+        color: isCoarse ? "#0a1026" : "#050505",
         metalness: 0.9,
         roughness: 0.1,
-        transmission: 0.9,
-        thickness: 1,
+        transmission: isCoarse ? 0 : 0.9,
+        thickness: isCoarse ? 0 : 1,
         envMapIntensity: 2,
         emissive: "#6E5BFF",
-        emissiveIntensity: 0.2,
+        emissiveIntensity: isCoarse ? 0.35 : 0.2,
         wireframe: true,
       }),
-    []
+    [isCoarse]
   );
 
   useEffect(() => {
@@ -113,10 +117,22 @@ function Carousel() {
 }
 
 export default function ServicesScene({ triggerTime }: { triggerTime?: number | null } = {}) {
+  const isCoarse =
+    typeof window !== "undefined" &&
+    window.matchMedia("(pointer: coarse)").matches;
+
   return (
     <Canvas
       camera={{ position: [0, 2, 10], fov: 45 }}
-      gl={{ powerPreference: "high-performance", antialias: false }}
+      dpr={isCoarse ? [1, 1.5] : [1, 2]}
+      gl={{
+        powerPreference: isCoarse ? "default" : "high-performance",
+        antialias: false,
+        failIfMajorPerformanceCaveat: false,
+      }}
+      onCreated={({ gl }) => {
+        gl.domElement.addEventListener("webglcontextlost", (e) => e.preventDefault(), false);
+      }}
     >
       <FirstFrameNotifier triggerTime={triggerTime} />
       <color attach="background" args={["#050505"]} />
