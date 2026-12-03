@@ -608,12 +608,12 @@ export const solutionsData: SolutionPageConfig[] = [
     metaTitle: "ERP for Educational Institutes India | ZYXEN",
     metaDescription:
       "Modular ERP for educational institutes India: institute management software uniting admissions, fee ledgers, timetables, attendance, and faculty tools.", // VERIFY: Institute ERP
-    heroHeadline: "ERP for Educational Institutes India & Training Academies",
+    heroHeadline: "ERP for Educational Institutes India with LMS & CO Components",
     heroSub:
-      "Tailored institute management software uniting student admissions, fee ledgers, batch timetables, faculty rosters, and assessment logs in one fast workspace.", // VERIFY: Academy ERP
+      "Tailored institute management software uniting a Learning Management System (LMS), Course Outcome (CO) mapping components, student admissions, fee ledgers, batch timetables, and assessments in one fast workspace.", // VERIFY: Academy ERP & LMS
     overview: [
-      "Adopting a purpose-built ERP for educational institutes India wide removes the daily friction of juggling disconnected apps. Many training academies rely on one tool for attendance, spreadsheets for schedules, separate forms for student admissions, and isolated documents for fee tracking—creating duplicate work and conflicting figures.",
-      "ZYXEN builds modular institute management software tailored around your real academic calendar and administrative roles. Rather than forcing faculty into cluttered commercial school packages packed with irrelevant modules, we connect admissions pipelines, student profiles, class timetables, fee ledgers, and mock testing cleanly inside one consistent system.", // VERIFY: Tailored educational ERP modules
+      "Adopting a purpose-built ERP for educational institutes India wide removes the daily friction of juggling disconnected apps. Many colleges and training academies rely on one tool for attendance, spreadsheets for Course Outcome (CO) attainment calculations, separate file links for LMS study modules, and isolated ledgers for student fees.",
+      "ZYXEN builds modular institute management software tailored around your real academic calendar, Learning Management System (LMS) workflows, and outcome-based education (CO) tracking components. Rather than forcing faculty into cluttered commercial packages, we connect admissions, LMS course units, CO assessment mapping, timetables, fee ledgers, and mock exams inside one unified platform.", // VERIFY: Tailored educational ERP, LMS & CO modules
       "Built for crisp speed across office desktops and faculty smartphones, granular access permissions keep directors, accountants, instructors, and cadets focused strictly on their own tools and records." // VERIFY: Role-based ERP permissions
     ],
     problemSummary: "Why generic commercial ERPs frustrate specialized institutes and academies.",
@@ -652,6 +652,11 @@ export const solutionsData: SolutionPageConfig[] = [
           "ZYXEN delivers custom systems scoped transparently upfront rather than taxing every additional student enrolment forever." // VERIFY: Custom deployment model
       },
       {
+        title: "Integrated LMS & CO Components",
+        description:
+          "Deliver curriculum units, faculty notes, assignments, and structured Course Outcome (CO) mapping and attainment reports alongside daily attendance." // VERIFY: LMS & CO component configuration
+      },
+      {
         title: "Aligned With Ground & Practical Rosters",
         description:
           "Model classroom theory batches, lab sessions, simulator slots, and instructor allocations cleanly around your curriculum." // VERIFY: Operational pattern modeling
@@ -682,6 +687,16 @@ export const solutionsData: SolutionPageConfig[] = [
         title: "Faculty Teaching Workspace",
         description:
           "Instructor hub for checking assigned lectures, recording daily attendance, posting batch notices, and logging internal marks." // VERIFY: Faculty portal
+      },
+      {
+        title: "LMS Curriculum & Assignment Hub",
+        description:
+          "Structured subject modules allowing faculty to share lecture resources, recorded walkthroughs, practice worksheets, and tracked batch assignments." // VERIFY: LMS delivery module
+      },
+      {
+        title: "Course Outcome (CO) Mapping & Attainment Engine",
+        description:
+          "Configure subject-wise CO definitions, map test and assignment questions directly to each CO, and view automated batch attainment summaries cleanly." // VERIFY: CO attainment tracker
       },
       {
         title: "Granular Role Permissions",
@@ -754,6 +769,12 @@ export const solutionsData: SolutionPageConfig[] = [
         question: "Where is institutional data hosted and how are backups handled?",
         answer:
           "Platforms are hosted on reliable cloud environments aligned cleanly with your institutional policies, featuring encrypted connections, strict user access boundaries, daily automated snapshot backups, and verified restore routines so student histories remain recoverable and safe. Explore our full project principles on the software projects page.", // VERIFY: Cloud hosting options
+        links: [{ label: "software projects page", href: "/projects" }],
+      },
+      {
+        question: "Does the ERP include Learning Management System (LMS) and Course Outcome (CO) components?",
+        answer:
+          "Yes. Our education platform includes structured LMS modules for unit-wise course content delivery, study downloads, and assignment tracking, paired with Course Outcome (CO) components that let faculty map exam questions and internal rubric marks to defined COs for clear batch attainment visibility without manual spreadsheet formulas. Review our built exam workflows on the software projects page.", // VERIFY: LMS and CO component workflows
         links: [{ label: "software projects page", href: "/projects" }],
       },
       {

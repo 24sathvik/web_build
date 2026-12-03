@@ -121,16 +121,15 @@ function FirstFrameNotifier({ triggerTime }: { triggerTime?: number | null }) {
 }
 
 export default function AboutScene({ triggerTime }: { triggerTime?: number | null } = {}) {
-  const isCoarse =
-    typeof window !== "undefined" &&
-    window.matchMedia("(pointer: coarse)").matches;
+  const isAndroid =
+    typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent);
 
   return (
     <Canvas
       camera={{ position: [0, 40, 0], fov: 60, near: 0.1, far: 200 }}
-      dpr={isCoarse ? [1, 1.5] : [1, 2]}
+      dpr={isAndroid ? [1, 1.5] : [1, 2]}
       gl={{
-        powerPreference: isCoarse ? "default" : "high-performance",
+        powerPreference: isAndroid ? "default" : "high-performance",
         antialias: false,
         failIfMajorPerformanceCaveat: false,
       }}

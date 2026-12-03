@@ -354,14 +354,14 @@ export const siteContent: SiteContent = {
           highlights: ["Student Rosters", "Fee Ledgers", "Expiry Tracking"],
         },
         {
-          code: "02 / ASSESSMENT",
-          category: "Exam & Testing Engines",
-          title: "Examination Boards & Training Institutes",
+          code: "02 / EDUCATION & LMS",
+          category: "LMS, CO & Assessment",
+          title: "Educational Institutes, LMS & CO Platforms",
           description:
-            "Configurable examination management systems and learning management systems featuring timed mock assessments, structured question banks, instant scorecards, and cohort readiness analytics.",
-          href: "/aviation-exam-portal-software",
-          linkLabel: "Explore Exam Portals",
-          highlights: ["Timed Assessments", "Question Banks", "Instant Results"],
+            "Custom Learning Management Systems (LMS) with structured Course Outcome (CO) components, syllabus-aligned lesson libraries, CO mapping and attainment tracking, question banks, and timed exam portals for colleges, coaching centres, and training academies.",
+          href: "/erp-for-educational-institutes",
+          linkLabel: "Explore LMS & Institute ERP",
+          highlights: ["LMS Course Delivery", "CO Mapping & Attainment", "Exam Engines"],
         },
         {
           code: "03 / MANUFACTURING",
@@ -748,12 +748,12 @@ export const siteContent: SiteContent = {
     {
       id: "exam-admissions",
       number: "05",
-      name: "Exam Portals & Admissions Systems",
+      name: "Exam Portals, LMS & CO Systems",
       description:
-        "Online test-prep engines and student admission pipelines configured to follow aviation regulatory exam patterns and institutional document review steps.", // VERIFY: Pilot mock exam portals and academy admissions deployments
-      highlights: ["Regulatory Exam Patterns", "Timed Simulations", "Enquiry Pipeline", "Student Scorecards"], // VERIFY: Exam simulation and intake highlights
-      linkUrl: "/aviation-academy-software",
-      linkText: "View Aviation & Exam Systems",
+        "Online Learning Management Systems (LMS), Course Outcome (CO) mapping and attainment components, test-prep engines, and admission pipelines configured around regulatory syllabi and institutional rules.", // VERIFY: Pilot mock exam portals, LMS modules, CO mapping, and admissions deployments
+      highlights: ["LMS Course Modules", "CO Attainment Tracking", "Timed Simulations", "Enquiry Pipeline"], // VERIFY: Exam simulation, LMS, and intake highlights
+      linkUrl: "/erp-for-educational-institutes",
+      linkText: "View LMS, CO & Exam Systems",
     },
     {
       id: "erp-finance",
@@ -1132,14 +1132,14 @@ export const siteContent: SiteContent = {
     regulatorNote:
       "Configured to follow the exam pattern and rules of DGCA (India), FAA (USA), EASA (Europe). Other authorities on request.", // VERIFY: Regulatory pattern configuration
     otherInstitutes: {
-      title: "Adapted for Other Educational Institutes",
+      title: "Adapted for Colleges, LMS & Educational Institutes",
       description:
-        "The same modular pilot training institute software architecture supports digital operations for schools, undergraduate colleges, coaching centres, and competitive exam academies.", // VERIFY: Modular architecture across institute types
+        "The same modular education architecture powers complete Learning Management Systems (LMS), Course Outcome (CO) mapping components, fee ledgers, and operational workflows for schools, engineering colleges, coaching centres, and competitive exam academies.", // VERIFY: Modular architecture across institute types
       types: [
-        "Schools & Junior Colleges (Student Fee Schedules, Admissions, Notices)",
-        "Competitive Exam Coaching Centres (Mock Test Engines, Timers, Negative Marking)",
-        "Professional Training Institutes (Course Enrolment, Batch Scheduling, Invoicing)",
-        "Corporate & Technical Academies (Skill Assessments, Progress Analytics, Certifications)",
+        "Schools & Colleges (LMS Study Modules, Course Outcome (CO) Mapping & Attainment, Attendance)",
+        "Competitive Exam Coaching Centres (LMS Batch Portals, Mock Test Engines, Negative Marking)",
+        "Professional Training Institutes (Course Enrolment, Curriculum Units, Fee Invoicing)",
+        "Corporate & Technical Academies (Skill Assessments, CO Competency Rubrics, Progress Analytics)",
       ],
     },
     cta: {

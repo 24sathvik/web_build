@@ -45,8 +45,8 @@ const homeJsonLd = {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "Examination & Learning Management Systems",
-              description: "Configurable online exam portals, question banks, timed assessments, and admissions platforms.",
+              name: "LMS, Course Outcome (CO) & Examination Systems",
+              description: "Custom Learning Management Systems (LMS), Course Outcome (CO) mapping and attainment components, online exam portals, question banks, timed assessments, and admissions platforms.",
             },
           },
           {

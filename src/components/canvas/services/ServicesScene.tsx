@@ -70,24 +70,23 @@ function Carousel() {
     };
   }, []);
 
-  const isCoarse =
-    typeof window !== "undefined" &&
-    window.matchMedia("(pointer: coarse)").matches;
+  const isAndroid =
+    typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent);
 
   const material = useMemo(
     () =>
       new THREE.MeshPhysicalMaterial({
-        color: isCoarse ? "#0a1026" : "#050505",
+        color: isAndroid ? "#0a1026" : "#050505",
         metalness: 0.9,
         roughness: 0.1,
-        transmission: isCoarse ? 0 : 0.9,
-        thickness: isCoarse ? 0 : 1,
+        transmission: isAndroid ? 0 : 0.9,
+        thickness: isAndroid ? 0 : 1,
         envMapIntensity: 2,
         emissive: "#6E5BFF",
-        emissiveIntensity: isCoarse ? 0.35 : 0.2,
+        emissiveIntensity: isAndroid ? 0.35 : 0.2,
         wireframe: true,
       }),
-    [isCoarse]
+    [isAndroid]
   );
 
   useEffect(() => {
@@ -117,16 +116,15 @@ function Carousel() {
 }
 
 export default function ServicesScene({ triggerTime }: { triggerTime?: number | null } = {}) {
-  const isCoarse =
-    typeof window !== "undefined" &&
-    window.matchMedia("(pointer: coarse)").matches;
+  const isAndroid =
+    typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent);
 
   return (
     <Canvas
       camera={{ position: [0, 2, 10], fov: 45 }}
-      dpr={isCoarse ? [1, 1.5] : [1, 2]}
+      dpr={isAndroid ? [1, 1.5] : [1, 2]}
       gl={{
-        powerPreference: isCoarse ? "default" : "high-performance",
+        powerPreference: isAndroid ? "default" : "high-performance",
         antialias: false,
         failIfMajorPerformanceCaveat: false,
       }}

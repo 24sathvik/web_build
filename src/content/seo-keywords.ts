@@ -31,6 +31,8 @@ export const SEO_KEYWORDS: Record<string, PageKeywordEntry> = {
       "ERP and operations software",
       "examination management systems",
       "learning management systems",
+      "LMS and CO components",
+      "course outcome tracking software",
       "website development",
       "web applications",
       "AI development",
@@ -68,6 +70,8 @@ export const SEO_KEYWORDS: Record<string, PageKeywordEntry> = {
       "business automation",
       "website development",
       "SEO services",
+      "learning management systems",
+      "LMS and CO components",
     ],
     title: "Web Development and Custom Software Services in Hyderabad",
     description:
@@ -132,10 +136,13 @@ export const SEO_KEYWORDS: Record<string, PageKeywordEntry> = {
     primaryKeyword: "ERP for educational institutes India",
     secondaryKeywords: [
       "institute management software",
+      "learning management system",
+      "LMS and CO components",
+      "course outcome attainment software",
     ],
-    title: "ERP for Educational Institutes India | ZYXEN",
+    title: "ERP for Educational Institutes India | LMS & CO | ZYXEN",
     description:
-      "Modular ERP for educational institutes India: institute management software uniting admissions, fee ledgers, timetables, attendance, and faculty tools.",
+      "Modular ERP for educational institutes India with LMS and CO components, student admissions, fee ledgers, timetables, and attendance tracking.",
     minWords: 800,
     minFaqs: 7,
   },
