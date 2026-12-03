@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Environment, Lightformer } from "@react-three/drei";
+import { Environment } from "@react-three/drei";
 import { EffectComposer, Bloom, Noise, ChromaticAberration, Vignette } from "@react-three/postprocessing";
 import { BlendFunction } from "postprocessing";
 import * as THREE from "three";
@@ -19,7 +19,6 @@ import PrecisionChronometer from "./chapters/PrecisionChronometer";
 import AmbientLoom from "./chapters/AmbientLoom";
 import CameraRig from "./CameraRig";
 
-// Static constants outside React render to prevent EffectComposer from rebuilding passes
 const CHROMATIC_OFFSET = new THREE.Vector2(0.002, 0.002);
 const BG_ARGS: [string] = ["#050505"];
 const FOG_ARGS: [string, number, number] = ["#050505", 5, 30];
@@ -39,10 +38,6 @@ class SceneAssetErrorBoundary extends Component<
   }
 }
 
-/**
- * Keeps only nearby scroll chapters visible in Three.js so Hero (y=0) does not execute
- * GPU work for 8 offscreen scenes simultaneously on mobile chipsets.
- */
 function DistanceVisibilityGroup({
   sceneY,
   children,
@@ -66,10 +61,6 @@ function DistanceVisibilityGroup({
   );
 }
 
-/**
- * Self-contained loader for offscreen scroll chapters so its state update NEVER re-renders
- * the parent <Canvas> or <EffectComposer>.
- */
 function DeferredScrollChapters({ isAndroid }: { isAndroid: boolean }) {
   const [mounted, setMounted] = useState(false);
 
@@ -80,15 +71,21 @@ function DeferredScrollChapters({ isAndroid }: { isAndroid: boolean }) {
     };
 
     if (isAndroid) {
-      // On Android, wait until scroll starts or brief idle so Hero settles smoothly first
+      // On Android, keep Hero clean with zero delayed shader mounts until the user starts scrolling
       const scroller = document.getElementById("scroll-container");
-      const onScroll = () => activate();
-      scroller?.addEventListener("scroll", onScroll, { passive: true, once: true });
-      const timer = setTimeout(activate, 1400);
+      const checkScroll = () => {
+        if (!scroller || scroller.scrollTop > 8) activate();
+      };
+      if (scroller && scroller.scrollTop > 8) {
+        activate();
+        return;
+      }
+      scroller?.addEventListener("scroll", checkScroll, { passive: true });
+      window.addEventListener("touchmove", activate, { passive: true, once: true });
       return () => {
         cancelled = true;
-        scroller?.removeEventListener("scroll", onScroll);
-        clearTimeout(timer);
+        scroller?.removeEventListener("scroll", checkScroll);
+        window.removeEventListener("touchmove", activate);
       };
     }
 
@@ -160,8 +157,23 @@ function FirstFrameNotifier({ triggerTime }: { triggerTime?: number | null }) {
 }
 
 const SceneEffects = memo(function SceneEffects({ isAndroid }: { isAndroid: boolean }) {
+  // On Android, match AboutScene's proven EffectComposer stack (no resolutionScale/preserveDrawingBuffer conflicts)
+  if (isAndroid) {
+    return (
+      <EffectComposer multisampling={0}>
+        <Bloom
+          luminanceThreshold={0.2}
+          luminanceSmoothing={0.9}
+          intensity={1.5}
+          mipmapBlur
+        />
+        <Noise opacity={0.02} blendFunction={BlendFunction.OVERLAY} />
+      </EffectComposer>
+    );
+  }
+
   return (
-    <EffectComposer multisampling={0} resolutionScale={isAndroid ? 0.6 : 1}>
+    <EffectComposer multisampling={0}>
       <Bloom
         luminanceThreshold={0.2}
         luminanceSmoothing={0.9}
@@ -186,13 +198,22 @@ function SceneComponent({ triggerTime }: { triggerTime?: number | null }) {
     []
   );
 
+  // Match AboutScene/ServicesScene WebGL config cleanly on Android
   const glConfig = useMemo(
-    () => ({
-      powerPreference: (isAndroid ? "default" : "high-performance") as "default" | "high-performance",
-      antialias: false,
-      preserveDrawingBuffer: isAndroid,
-      failIfMajorPerformanceCaveat: false,
-    }),
+    () =>
+      isAndroid
+        ? {
+            powerPreference: "default" as const,
+            antialias: false,
+            failIfMajorPerformanceCaveat: false,
+          }
+        : {
+            powerPreference: "high-performance" as const,
+            antialias: false,
+            stencil: false,
+            depth: true,
+            failIfMajorPerformanceCaveat: false,
+          },
     [isAndroid]
   );
 
@@ -200,7 +221,7 @@ function SceneComponent({ triggerTime }: { triggerTime?: number | null }) {
     <Canvas
       camera={CAMERA_CONFIG}
       gl={glConfig}
-      dpr={isAndroid ? [1, 1.25] : [1, 2]}
+      dpr={isAndroid ? [1, 1.5] : [1, 2]}
       onCreated={({ gl }) => {
         gl.domElement.addEventListener("webglcontextlost", (e) => e.preventDefault(), false);
       }}
@@ -214,16 +235,8 @@ function SceneComponent({ triggerTime }: { triggerTime?: number | null }) {
       <directionalLight position={[10, 10, 5]} intensity={1} color="#ffffff" />
       <spotLight position={[-10, 10, -5]} intensity={2} color="#00D9FF" angle={0.5} penumbra={1} />
 
-      {/* On Android: zero-download local Lightformer environment so 1.54MB HDR never stalls or pops */}
-      {/* On Desktop & iOS: exact first-version /environments/city.hdr untouched */}
-      {isAndroid ? (
-        <Environment resolution={32} frames={1}>
-          <Lightformer form="rect" intensity={2} position={[0, 10, 2]} scale={[20, 10, 1]} target={[0, 0, 0]} />
-          <Lightformer form="rect" intensity={2.5} color="#ffffff" position={[12, 6, 2]} scale={[12, 6, 1]} target={[0, 0, 0]} />
-          <Lightformer form="rect" intensity={3} color="#00D9FF" position={[-12, 6, -2]} scale={[12, 6, 1]} target={[0, 0, 0]} />
-          <Lightformer form="ring" color="#6E5BFF" intensity={2} position={[0, -6, 4]} scale={14} />
-        </Environment>
-      ) : (
+      {/* Desktop & iOS use /environments/city.hdr untouched; Android skips PMREM cubemap allocation so Hero never stalls */}
+      {!isAndroid && (
         <SceneAssetErrorBoundary>
           <Suspense fallback={null}>
             <Environment files="/environments/city.hdr" />
@@ -238,7 +251,7 @@ function SceneComponent({ triggerTime }: { triggerTime?: number | null }) {
         <Chapter1 isAndroid={isAndroid} />
       </DistanceVisibilityGroup>
 
-      {/* Self-contained deferred chapters never cause EffectComposer or Canvas to re-render */}
+      {/* Self-contained deferred chapters */}
       <DeferredScrollChapters isAndroid={isAndroid} />
 
       <SceneEffects isAndroid={isAndroid} />
@@ -246,6 +259,5 @@ function SceneComponent({ triggerTime }: { triggerTime?: number | null }) {
   );
 }
 
-// Prevent parent re-renders (e.g. triggerTime prop update after mount) from re-running Scene
 const Scene = memo(SceneComponent, () => true);
 export default Scene;
